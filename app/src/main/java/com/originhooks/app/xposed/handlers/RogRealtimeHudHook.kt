@@ -25,7 +25,9 @@ import android.graphics.drawable.Drawable
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.IBinder
 import android.os.Looper
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.util.Log
 import android.view.Gravity
@@ -40,9 +42,9 @@ import android.widget.Toast
 import com.originhooks.app.data.HookPreferences
 import com.originhooks.app.model.FeatureRegistry
 import io.github.libxposed.api.XposedInterface
-import io.github.libxposed.api.XposedModule
 import java.io.BufferedReader
 import java.io.File
+import java.io.FileInputStream
 import java.io.FileReader
 import java.io.InputStreamReader
 import java.lang.ref.WeakReference
@@ -51,6 +53,8 @@ import java.lang.reflect.Method
 import java.util.Collections
 import java.util.Locale
 import java.util.WeakHashMap
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -72,7 +76,7 @@ import kotlin.math.roundToInt
  * - Pauses 100% when hidden, when screen turns off, or when leaving a game.
  */
 class RogRealtimeHudHook(
-    private val module: XposedModule,
+    private val module: XposedInterface,
     private val prefsProvider: () -> SharedPreferences?,
 ) {
     private val enabledKey = HookPreferences.featureEnabledKey(FeatureRegistry.FEATURE_ROG_REALTIME_HUD)
@@ -88,12 +92,19 @@ class RogRealtimeHudHook(
     @Volatile private var refreshMs: Int = 1000
     @Volatile private var touchThrough: Boolean = false
     @Volatile private var powerUnit: String = HookPreferences.ROG_POWER_UNIT_W
+    @Volatile private var showTime: Boolean = false
     @Volatile private var showFps: Boolean = true
     @Volatile private var showCpu: Boolean = true
+    @Volatile private var showCpuFreq: Boolean = false
     @Volatile private var showGpu: Boolean = true
+    @Volatile private var showGpuFreq: Boolean = false
     @Volatile private var showTemp: Boolean = true
+    @Volatile private var showCpuTemp: Boolean = false
     @Volatile private var showBattery: Boolean = true
+    @Volatile private var showPower: Boolean = true
     @Volatile private var showRam: Boolean = false
+    @Volatile private var batFull: Boolean = false
+    @Volatile private var batPlugged: Boolean = false
 
     @Volatile private var appContext: Context? = null
     @Volatile private var currentGamePkg: String = ""
@@ -112,14 +123,16 @@ class RogRealtimeHudHook(
 
     private var hudView: RogHudCanvasView? = null
     private var hudParams: WindowManager.LayoutParams? = null
-    private val trackedAdapters = Collections.newSetFromMap(WeakHashMap<Any, Boolean>())
-    @Volatile private var rogSentinelItem: Any? = null
-    @Volatile private var itemModelClass: Class<*>? = null
-    @Volatile private var adapterInitBgMethod: Method? = null
-    @Volatile private var adapterBgFields: Pair<Field, Field>? = null
-    @Volatile private var adapterNotifyMethod: Method? = null
-    @Volatile private var holderItemViewField: Field? = null
-    private val rogBoundViews = Collections.newSetFromMap(WeakHashMap<View, Boolean>())
+    private val rogTileProvider = object : GameCubeSidebarInjector.TileProvider {
+        override val id: String = "rog_realtime_hud"
+        override fun isVisible(): Boolean = enabled && showSidebarBtn
+        override fun bindTile(adapter: Any, itemView: View, bgOn: Drawable?, bgOff: Drawable?) {
+            bindRogGameToolsTile(itemView, bgOn, bgOff)
+        }
+        override fun clearTile(itemView: View) {
+            GameCubeSidebarInjector.clearDefaultTileListeners(itemView)
+        }
+    }
 
     private var savedPortraitX: Int = Int.MIN_VALUE
     private var savedPortraitY: Int = Int.MIN_VALUE
@@ -139,6 +152,8 @@ class RogRealtimeHudHook(
     private var cachedSurfaceLayerPkg: String = ""
     private var lastLayerScanMs: Long = 0L
     private var lastFrameVsyncNs: Long = 0L
+    @Volatile private var sfBinderCache: IBinder? = null
+    @Volatile private var sfDumpExecutor: ExecutorService? = null
     private var cachedCpuThermalPath: String? = null
     private var thermalScanned: Boolean = false
     private var cachedCpuMaxFreqs: IntArray? = null
@@ -254,7 +269,7 @@ class RogRealtimeHudHook(
             mainHandler.post {
                 hudView?.updateSnapshot(data, copyFpsHistory())
             }
-            val delay = refreshMs.coerceIn(500, 2000).toLong()
+            val delay = refreshMs.coerceIn(500, 3000).toLong()
             workerHandler?.postDelayed(this, delay)
         }
     }
@@ -310,17 +325,22 @@ class RogRealtimeHudHook(
         }.getOrNull().orEmpty().ifEmpty { HookPreferences.ROG_THEME_RED }
         hudRgbSpeed = runCatching { prefs.getInt(HookPreferences.KEY_ROG_HUD_RGB_SPEED, 5) }.getOrDefault(5).coerceIn(1, 10)
         hudOpacity = runCatching { prefs.getInt(HookPreferences.KEY_ROG_HUD_OPACITY, 78) }.getOrDefault(78).coerceIn(20, 95)
-        hudScale = runCatching { prefs.getInt(HookPreferences.KEY_ROG_HUD_SCALE, 100) }.getOrDefault(100).coerceIn(80, 130)
-        refreshMs = runCatching { prefs.getInt(HookPreferences.KEY_ROG_HUD_REFRESH_MS, 1000) }.getOrDefault(1000).coerceIn(500, 2000)
+        hudScale = runCatching { prefs.getInt(HookPreferences.KEY_ROG_HUD_SCALE, 100) }.getOrDefault(100).coerceIn(60, 130)
+        refreshMs = runCatching { prefs.getInt(HookPreferences.KEY_ROG_HUD_REFRESH_MS, 1000) }.getOrDefault(1000).coerceIn(500, 3000)
         touchThrough = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_TOUCH_THROUGH, false) }.getOrDefault(false)
         powerUnit = runCatching {
             prefs.getString(HookPreferences.KEY_ROG_HUD_POWER_UNIT, HookPreferences.ROG_POWER_UNIT_W)
         }.getOrNull().orEmpty().ifEmpty { HookPreferences.ROG_POWER_UNIT_W }
+        showTime = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_TIME, false) }.getOrDefault(false)
         showFps = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_FPS, true) }.getOrDefault(true)
         showCpu = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_CPU, true) }.getOrDefault(true)
+        showCpuFreq = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_CPU_FREQ, false) }.getOrDefault(false)
         showGpu = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_GPU, true) }.getOrDefault(true)
+        showGpuFreq = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_GPU_FREQ, false) }.getOrDefault(false)
         showTemp = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_TEMP, true) }.getOrDefault(true)
+        showCpuTemp = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_CPU_TEMP, false) }.getOrDefault(false)
         showBattery = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_BATTERY, true) }.getOrDefault(true)
+        showPower = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_POWER, true) }.getOrDefault(true)
         showRam = runCatching { prefs.getBoolean(HookPreferences.KEY_ROG_HUD_SHOW_RAM, false) }.getOrDefault(false)
     }
 
@@ -491,12 +511,17 @@ class RogRealtimeHudHook(
             val fpsCls = Class.forName("com.vivo.gameassistant.framedisplay.FpsManager", false, cl)
             for (method in fpsCls.declaredMethods) {
                 val params = method.parameterTypes
-                if (params.size == 1 && params[0] == String::class.java && method.returnType == Void.TYPE) {
+                if (params.size == 1 &&
+                    params[0] == String::class.java &&
+                    (method.returnType == Void.TYPE || method.returnType == Float::class.javaPrimitiveType)
+                ) {
                     module.hook(method)
                         .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
                         .intercept { chain ->
                             val pkg = chain.getArg(0) as? String
                             if (!pkg.isNullOrEmpty() &&
+                                pkg.contains('.') &&
+                                !pkg.contains(' ') &&
                                 pkg != FeatureRegistry.PKG_VIVO_GAMECUBE &&
                                 !isNonGameSystemPackage(pkg)
                             ) {
@@ -540,214 +565,19 @@ class RogRealtimeHudHook(
         }
 
         // 2. Native tile injection directly inside Game Tools grid ("Công cụ trò chơi" -> EdgeFunctionsAdapter)
-        runCatching {
-            val adapterCls = Class.forName(
-                "com.vivo.gameassistant.homegui.sideslide.controlcenter.switches.view.EdgeFunctionsAdapter",
-                false,
-                cl,
-            )
-            val baseAdapterCls = adapterCls.superclass
-            if (baseAdapterCls != null) {
-                val drawFields = baseAdapterCls.declaredFields
-                    .filter { Drawable::class.java.isAssignableFrom(it.type) }
-                    .onEach { it.isAccessible = true }
-                if (drawFields.size >= 2) {
-                    adapterBgFields = drawFields[0] to drawFields[1]
-                }
-                adapterInitBgMethod = baseAdapterCls.declaredMethods.firstOrNull {
-                    it.parameterCount == 0 && it.returnType == Void.TYPE
-                }?.apply { isAccessible = true }
-            }
-            adapterNotifyMethod = findMethodInHierarchy(adapterCls, "notifyDataSetChanged")
-            val getItemMethod = findMethodInHierarchy(adapterCls, "getItem", Int::class.javaPrimitiveType!!)
-
-            // Resolve item model class dynamically from EdgeFunctionsAdapter's typed helper/convert method
-            // (never rely on obfuscated method names like "v" vs "A")
-            for (m in adapterCls.declaredMethods) {
-                val p = m.parameterTypes
-                if (p.size == 2 && m.returnType == Void.TYPE && p[0].simpleName.contains("ViewHolder")) {
-                    if (p[1] != Any::class.java) {
-                        itemModelClass = p[1]
-                        break
-                    }
-                }
-            }
-
-            // Hook constructors EdgeFunctionsAdapter(List)
-            for (ctor in adapterCls.declaredConstructors) {
-                if (ctor.parameterCount == 1 && List::class.java.isAssignableFrom(ctor.parameterTypes[0])) {
-                    module.hook(ctor)
-                        .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
-                        .intercept { chain ->
-                            val rawList = chain.getArg(0) as? List<*>
-                            val modified = injectSentinelIntoList(rawList)
-                            val res = if (modified !== rawList) {
-                                chain.proceed(arrayOf<Any?>(modified))
-                            } else {
-                                chain.proceed()
-                            }
-                            chain.thisObject?.let { synchronized(trackedAdapters) { trackedAdapters.add(it) } }
-                            res
-                        }
-                }
-            }
-
-            // Hook BaseQuickAdapter list mutators + onBindViewHolder (unobfuscated RecyclerView/BRVAH methods)
-            var cur: Class<*>? = adapterCls
-            val hookedMethods = HashSet<String>()
-            var hookedBind = 0
-            while (cur != null && cur != Any::class.java) {
-                for (m in cur.declaredMethods) {
-                    val p = m.parameterTypes
-                    if ((m.name == "setNewData" || m.name == "replaceData" || m.name == "setList") &&
-                        p.size == 1 &&
-                        Collection::class.java.isAssignableFrom(p[0])
-                    ) {
-                        val sig = "${cur.name}#${m.name}"
-                        if (!hookedMethods.add(sig)) continue
-                        module.hook(m)
-                            .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
-                            .intercept { chain ->
-                                val adapter = chain.thisObject
-                                if (adapter != null && adapterCls.isInstance(adapter)) {
-                                    synchronized(trackedAdapters) { trackedAdapters.add(adapter) }
-                                    val rawCol = chain.getArg(0) as? Collection<*>
-                                    val modified = injectSentinelIntoList(rawCol)
-                                    if (modified !== rawCol) {
-                                        return@intercept chain.proceed(arrayOf<Any?>(modified))
-                                    }
-                                }
-                                chain.proceed()
-                            }
-                    } else if (m.name == "onBindViewHolder" &&
-                        p.size >= 2 &&
-                        p[0].simpleName.contains("BaseViewHolder") &&
-                        p[1] == Int::class.javaPrimitiveType
-                    ) {
-                        val sig = "${cur.name}#onBindViewHolder#${p.size}"
-                        if (!hookedMethods.add(sig)) continue
-                        m.isAccessible = true
-                        module.hook(m)
-                            .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
-                            .intercept { chain ->
-                                val adapter = chain.thisObject
-                                if (adapter != null && adapterCls.isInstance(adapter)) {
-                                    synchronized(trackedAdapters) { trackedAdapters.add(adapter) }
-                                    val holder = chain.getArg(0)
-                                    val pos = chain.getArg(1) as? Int ?: -1
-                                    val item = if (pos >= 0 && getItemMethod != null) {
-                                        runCatching { getItemMethod.invoke(adapter, pos) }.getOrNull()
-                                    } else {
-                                        null
-                                    }
-                                    val itemView = extractHolderItemView(holder)
-                                    if (item != null && item === rogSentinelItem && itemView != null) {
-                                        bindRogGameToolsTile(adapter, itemView)
-                                        return@intercept null
-                                    }
-                                    if (itemView != null && rogBoundViews.remove(itemView)) {
-                                        clearRogTileListeners(itemView)
-                                    }
-                                }
-                                chain.proceed()
-                            }
-                        hookedBind++
-                    }
-                }
-                cur = cur.superclass
-            }
-
-            module.log(Log.INFO, TAG, "Hooked GameCube Game Tools grid (EdgeFunctionsAdapter, bindHooks=$hookedBind)")
-        }.onFailure { err ->
-            module.log(Log.WARN, TAG, "EdgeFunctionsAdapter hook failed: ${err.message}")
-        }
+        GameCubeSidebarInjector.register(module, cl, rogTileProvider)
     }
 
-    private fun injectSentinelIntoList(source: Collection<*>?): Any? {
-        if (source == null) return null
-        if (!enabled || !showSidebarBtn) {
-            val sentinel = rogSentinelItem ?: return source
-            if (source.none { it === sentinel }) return source
-            val cleaned = ArrayList<Any?>(source.size)
-            for (el in source) {
-                if (el !== sentinel) cleaned.add(el)
-            }
-            return cleaned
-        }
-        val sentinel = ensureRogSentinelItem(source) ?: return source
-        if (source.any { it === sentinel }) return source
-        val copy = ArrayList<Any?>(source.size + 1)
-        copy.addAll(source)
-        copy.add(sentinel)
-        return copy
-    }
-
-    private fun ensureRogSentinelItem(existingItems: Collection<*>): Any? {
-        rogSentinelItem?.let { return it }
-        val modelCls = itemModelClass ?: return null
-        return runCatching {
-            val ctor = modelCls.declaredConstructors.firstOrNull {
-                it.parameterCount == 1 && it.parameterTypes[0].isEnum
-            } ?: return@runCatching null
-            ctor.isAccessible = true
-            val enumCls = ctor.parameterTypes[0]
-            val constants = enumCls.enumConstants ?: return@runCatching null
-            // Pick an enum constant NOT currently in existingItems so equals() never collides
-            val usedEnums = HashSet<Any>()
-            val enumField = modelCls.declaredFields.firstOrNull { it.type == enumCls }?.apply { isAccessible = true }
-            if (enumField != null) {
-                for (it in existingItems) {
-                    if (it != null && modelCls.isInstance(it)) {
-                        runCatching { enumField.get(it) }.getOrNull()?.let { usedEnums.add(it) }
-                    }
-                }
-            }
-            val chosenEnum = constants.lastOrNull { it !in usedEnums } ?: constants.lastOrNull() ?: return@runCatching null
-            val instance = ctor.newInstance(chosenEnum)
-            // Copy valid positive resource IDs from an existing item as a safety net so nothing
-            // outside onBindViewHolder (e.g. accessibility/sort) can ever hit Resources.NotFoundException
-            val sample = existingItems.firstOrNull { it != null && modelCls.isInstance(it) }
-            if (sample != null) {
-                for (f in modelCls.declaredFields) {
-                    if (f.type == Int::class.javaPrimitiveType) {
-                        runCatching {
-                            f.isAccessible = true
-                            val sampleVal = f.getInt(sample)
-                            if (sampleVal > 0 && f.getInt(instance) <= 0) {
-                                f.setInt(instance, sampleVal)
-                            }
-                        }
-                    }
-                }
-            }
-            instance.also { rogSentinelItem = it }
-        }.onFailure { err ->
-            module.log(Log.WARN, TAG, "Failed to construct ROG GameTools sentinel item: ${err.message}")
-        }.getOrNull()
-    }
-
-    private fun extractHolderItemView(holder: Any?): View? {
-        if (holder == null) return null
-        val f = holderItemViewField ?: findFieldInHierarchy(holder.javaClass, "itemView")?.also {
-            holderItemViewField = it
-        } ?: return null
-        return runCatching { f.get(holder) as? View }.getOrNull()
-    }
-
-    private fun bindRogGameToolsTile(adapter: Any, itemView: View) {
+    private fun bindRogGameToolsTile(itemView: View, bgOn: Drawable?, bgOff: Drawable?) {
         val ctx = itemView.context ?: return
         appContext = ctx.applicationContext
         restoreLocalStateIfNeeded(ctx.applicationContext)
         ensureReceiverRegistered(ctx.applicationContext)
 
-        runCatching { adapterInitBgMethod?.invoke(adapter) }
-        val bgOn = runCatching { adapterBgFields?.first?.get(adapter) as? Drawable }.getOrNull()
-        val bgOff = runCatching { adapterBgFields?.second?.get(adapter) as? Drawable }.getOrNull()
-
         val active = enabled && hudUserVisible
         val allImages = ArrayList<ImageView>(3)
         var labelTv: TextView? = null
-        collectTileViews(itemView, allImages) { tv -> if (labelTv == null) labelTv = tv }
+        GameCubeSidebarInjector.collectTileViews(itemView, allImages) { tv -> if (labelTv == null) labelTv = tv }
 
         var iconView: ImageView? = null
         for (iv in allImages) {
@@ -793,37 +623,6 @@ class RogRealtimeHudHook(
                 true
             }
         }
-        rogBoundViews.add(itemView)
-    }
-
-    private fun clearRogTileListeners(itemView: View) {
-        val imgs = ArrayList<ImageView>(3)
-        collectTileViews(itemView, imgs) { tv ->
-            tv.setOnClickListener(null)
-            tv.setOnLongClickListener(null)
-            tv.isClickable = false
-            tv.isLongClickable = false
-        }
-        for (iv in imgs) {
-            iv.setOnLongClickListener(null)
-            iv.isLongClickable = false
-        }
-    }
-
-    private fun collectTileViews(
-        root: View,
-        imagesOut: MutableList<ImageView>,
-        onText: (TextView) -> Unit,
-    ) {
-        when (root) {
-            is ImageView -> imagesOut.add(root)
-            is TextView -> onText(root)
-            is ViewGroup -> {
-                for (i in 0 until root.childCount) {
-                    collectTileViews(root.getChildAt(i), imagesOut, onText)
-                }
-            }
-        }
     }
 
     private fun shortStyleTag(): String = when (hudStyle) {
@@ -839,15 +638,11 @@ class RogRealtimeHudHook(
     }
 
     private fun updateSidebarToggleUi() {
-        val notify = adapterNotifyMethod ?: return
-        val snapshotAdapters = synchronized(trackedAdapters) { trackedAdapters.toList() }
-        for (adapter in snapshotAdapters) {
-            runCatching { notify.invoke(adapter) }
-        }
+        GameCubeSidebarInjector.notifyAllAdapters()
     }
 
     private fun removeSidebarToggle() {
-        updateSidebarToggleUi()
+        GameCubeSidebarInjector.notifyAllAdapters()
     }
 
     private fun findFieldInHierarchy(cls: Class<*>, name: String): Field? {
@@ -1181,11 +976,16 @@ class RogRealtimeHudHook(
             opacityPercent = hudOpacity,
             scalePercent = hudScale,
             powerUnit = powerUnit,
+            showTime = showTime,
             showFps = showFps,
             showCpu = showCpu,
+            showCpuFreq = showCpuFreq,
             showGpu = showGpu,
+            showGpuFreq = showGpuFreq,
             showTemp = showTemp,
+            showCpuTemp = showCpuTemp,
             showBattery = showBattery,
+            showPower = showPower,
             showRam = showRam,
         )
         view.setRgbAnimationActive(screenInteractive && hudTheme == HookPreferences.ROG_THEME_RGB)
@@ -1296,6 +1096,40 @@ class RogRealtimeHudHook(
         workerHandler?.removeCallbacks(pollRunnable)
     }
 
+    fun cleanupForHotReload() {
+        enabled = false
+        hudUserVisible = false
+        inGameSession = false
+        GameCubeSidebarInjector.unregister(rogTileProvider.id)
+        mainHandler.removeCallbacksAndMessages(null)
+        workerHandler?.removeCallbacksAndMessages(null)
+        workerHandler = null
+        runCatching { workerThread?.quitSafely() }
+        workerThread = null
+        runCatching { sfDumpExecutor?.shutdownNow() }
+        sfDumpExecutor = null
+        val ctx = appContext
+        synchronized(this) {
+            if (receiverRegistered && ctx != null) {
+                runCatching { ctx.unregisterReceiver(screenAndBatteryReceiver) }
+            }
+            receiverRegistered = false
+            if (gameModeObserverRegistered && ctx != null) {
+                runCatching { ctx.contentResolver.unregisterContentObserver(gameModeObserver) }
+            }
+            gameModeObserverRegistered = false
+        }
+        val view = hudView
+        hudView = null
+        hudParams = null
+        if (view != null && ctx != null) {
+            mainHandler.post {
+                val wm = ctx.getSystemService(Context.WINDOW_SERVICE) as? WindowManager
+                runCatching { wm?.removeViewImmediate(view) }
+            }
+        }
+    }
+
     private fun ensureReceiverRegistered(ctx: Context) {
         if (receiverRegistered) return
         synchronized(this) {
@@ -1342,8 +1176,10 @@ class RogRealtimeHudHook(
             batVoltageMv = if (rawVolt > 100_000) rawVolt / 1000 else rawVolt
         }
         val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
-        batCharging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
-            status == BatteryManager.BATTERY_STATUS_FULL
+        val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0)
+        batFull = status == BatteryManager.BATTERY_STATUS_FULL
+        batPlugged = plugged != 0
+        batCharging = status == BatteryManager.BATTERY_STATUS_CHARGING || (batFull && batPlugged)
     }
 
     private fun resolveAccentColor(): Int = when (hudTheme) {
@@ -1368,14 +1204,19 @@ class RogRealtimeHudHook(
             pushFpsSample(fps)
         }
 
-        val (cpuPct, cpuGhz) = if (showCpu) readCpuMetrics() else (0 to 0f)
-        val (gpuPct, gpuMhz) = if (showGpu) readGpuMetrics() else (0 to 0)
-        val cpuTemp = if (showTemp) readCpuThermalTempC() else 0f
+        val timeStr = if (showTime) {
+            java.text.SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(java.util.Date())
+        } else {
+            ""
+        }
+        val (cpuPct, cpuGhz) = if (showCpu || showCpuFreq) readCpuMetrics() else (0 to 0f)
+        val (gpuPct, gpuMhz) = if (showGpu || showGpuFreq) readGpuMetrics() else (0 to 0)
+        val cpuTemp = if (showCpuTemp) readCpuThermalTempC() else 0f
         val batTemp = if (showTemp) batTempC else 0f
 
         var powerW = 0f
         var currentMa = 0
-        if (showBattery) {
+        if (showPower) {
             val (w, ma) = readBatteryPower(ctx)
             powerW = w
             currentMa = ma
@@ -1405,6 +1246,7 @@ class RogRealtimeHudHook(
         }.getOrDefault(60f).coerceAtLeast(60f)
 
         return TelemetrySnapshot(
+            timeText = timeStr,
             fps = fps,
             displayMaxFps = refreshRate,
             cpuPercent = cpuPct,
@@ -1444,83 +1286,113 @@ class RogRealtimeHudHook(
 
     private fun measureRealFps(ctx: Context): Float {
         val now = SystemClock.elapsedRealtime()
-        val pkg = currentGamePkg
+        val pkg = resolveForegroundGamePkg(ctx)
         if (cachedSurfaceLayer.isEmpty() ||
             cachedSurfaceLayerPkg != pkg ||
-            now - lastLayerScanMs > 6_000L
+            now - lastLayerScanMs > 5_000L
         ) {
             val found = discoverActiveGameLayer(pkg)
             if (found.isNotEmpty()) {
                 cachedSurfaceLayer = found
                 cachedSurfaceLayerPkg = pkg
                 lastLayerScanMs = now
+            } else {
+                cachedSurfaceLayer = ""
+                cachedSurfaceLayerPkg = pkg
+                lastLayerScanMs = now
             }
         }
 
-        if (cachedSurfaceLayer.isEmpty()) {
-            return readDisplayRefreshFallback(ctx)
+        if (cachedSurfaceLayer.isNotEmpty()) {
+            val latencyOut = querySurfaceFlinger(arrayOf("--latency", cachedSurfaceLayer))
+            if (latencyOut.isNotBlank()) {
+                val timestamps = ArrayList<Long>(128)
+                for (line in latencyOut.lineSequence()) {
+                    val trimmed = line.trim()
+                    if (trimmed.isEmpty() || trimmed.startsWith("--")) continue
+                    val parts = trimmed.split('\t')
+                    if (parts.size == 3) {
+                        val t0 = parts[0].toLongOrNull() ?: continue
+                        val t1 = parts[1].toLongOrNull() ?: continue
+                        if (t0 > 0L && t1 > 0L && t1 != Long.MAX_VALUE) {
+                            timestamps.add(t1)
+                        }
+                    }
+                }
+                if (timestamps.isNotEmpty()) {
+                    val nowNs = System.nanoTime()
+                    val latest = timestamps.last()
+                    if (nowNs - latest > 1_200_000_000L) {
+                        lastLayerScanMs = 0L
+                        return 0f
+                    }
+                    lastFrameVsyncNs = latest
+                    val cutoff = nowNs - 1_000_000_000L
+                    var count = 0
+                    var earliestInWindow = latest
+                    for (i in timestamps.lastIndex downTo 0) {
+                        val t = timestamps[i]
+                        if (t < cutoff) break
+                        count++
+                        earliestInWindow = t
+                    }
+                    val maxRefresh = readDisplayRefreshFallback(ctx)
+                    if (count <= 1) return count.toFloat()
+                    val spanNs = (latest - earliestInWindow).coerceAtLeast(1L)
+                    val rawFps = if (
+                        timestamps.size >= 115 ||
+                        (earliestInWindow > nowNs - 900_000_000L && nowNs - latest < 120_000_000L && spanNs >= 150_000_000L)
+                    ) {
+                        ((count - 1).toDouble() * 1_000_000_000.0 / spanNs.toDouble()).toFloat()
+                    } else {
+                        count.toFloat()
+                    }
+                    return rawFps.coerceIn(0f, maxRefresh + 2f)
+                } else {
+                    cachedSurfaceLayer = ""
+                    lastLayerScanMs = 0L
+                }
+            } else {
+                cachedSurfaceLayer = ""
+                lastLayerScanMs = 0L
+            }
         }
 
-        val latencyOut = execQuickCommand("dumpsys SurfaceFlinger --latency \"$cachedSurfaceLayer\"")
-        if (latencyOut.isBlank()) {
-            cachedSurfaceLayer = ""
-            return readDisplayRefreshFallback(ctx)
-        }
+        // Fallback 1: kernel sysfs measured FPS (Snapdragon sde-crtc / MediaTek fpsgo / Vivo RSC)
+        val sysfsFps = readKernelMeasuredFps(ctx)
+        if (sysfsFps >= 0f) return sysfsFps
 
-        val timestamps = ArrayList<Long>(128)
-        for (line in latencyOut.lineSequence()) {
-            val trimmed = line.trim()
-            if (trimmed.isEmpty() || trimmed.startsWith("--")) continue
-            val parts = trimmed.split('\t')
-            if (parts.size == 3) {
-                val t0 = parts[0].toLongOrNull() ?: continue
-                val t1 = parts[1].toLongOrNull() ?: continue
-                if (t0 > 0L && t1 > 0L && t1 != Long.MAX_VALUE) {
-                    timestamps.add(t1)
+        // Fallback 2: display refresh rate if every real FPS source is unavailable
+        return readDisplayRefreshFallback(ctx)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun resolveForegroundGamePkg(ctx: Context): String {
+        val known = currentGamePkg.ifEmpty { activeGamePkg }
+        if (known.isNotEmpty() && !isNonGameSystemPackage(known)) return known
+        return runCatching {
+            val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return@runCatching ""
+            val tasks = am.getRunningTasks(4)
+            for (t in tasks) {
+                val p = t.topActivity?.packageName.orEmpty()
+                if (p.isNotEmpty() && p != FeatureRegistry.PKG_VIVO_GAMECUBE && !isNonGameSystemPackage(p)) {
+                    return@runCatching p
                 }
             }
-        }
-        if (timestamps.size < 2) {
-            cachedSurfaceLayer = ""
-            return readDisplayRefreshFallback(ctx)
-        }
-
-        val latest = timestamps.last()
-        if (latest == lastFrameVsyncNs) {
-            // Static frame or layer paused; allow brief re-scan on next tick
-            lastLayerScanMs = 0L
-            return 0f
-        }
-        lastFrameVsyncNs = latest
-
-        val windowNs = 1_000_000_000L
-        val cutoff = latest - windowNs
-        var count = 0
-        var earliestInWindow = latest
-        for (i in timestamps.lastIndex downTo 0) {
-            val t = timestamps[i]
-            if (t < cutoff) break
-            count++
-            earliestInWindow = t
-        }
-        val spanNs = (latest - earliestInWindow).coerceAtLeast(1L)
-        val rawFps = if (count >= 2 && spanNs > 100_000_000L) {
-            ((count - 1).toDouble() * 1_000_000_000.0 / spanNs.toDouble()).toFloat()
-        } else {
-            count.toFloat()
-        }
-
-        val maxRefresh = readDisplayRefreshFallback(ctx)
-        return rawFps.coerceIn(0f, maxRefresh + 2f)
+            ""
+        }.getOrDefault("")
     }
 
     private fun discoverActiveGameLayer(targetPkg: String): String {
-        val listOut = execQuickCommand("dumpsys SurfaceFlinger --list")
+        val listOut = querySurfaceFlinger(arrayOf("--list"))
         if (listOut.isBlank()) return ""
 
-        val candidates = ArrayList<String>()
-        for (rawLine in listOut.lineSequence()) {
-            val line = rawLine.trim()
+        val pkgCandidates = ArrayList<String>()
+        val genericCandidates = ArrayList<String>()
+        // Reverse so newest foreground layers (at the bottom of --list) are probed first
+        val lines = listOut.lines()
+        for (i in lines.lastIndex downTo 0) {
+            val line = lines[i].trim()
             if (line.isEmpty()) continue
             if (line.contains(HUD_WINDOW_TITLE) ||
                 line.contains("StatusBar") ||
@@ -1529,7 +1401,8 @@ class RogRealtimeHudHook(
                 line.contains("InputMethod") ||
                 line.contains("Wallpaper") ||
                 line.contains("ScreenDecor") ||
-                line.contains("NotificationShade")
+                line.contains("NotificationShade") ||
+                line.contains("OriginHooks")
             ) {
                 continue
             }
@@ -1540,16 +1413,21 @@ class RogRealtimeHudHook(
             } else {
                 line
             }
-            if (targetPkg.isNotEmpty()) {
-                if (cleaned.contains(targetPkg)) {
-                    candidates.add(cleaned)
-                }
-            } else if (cleaned.startsWith("SurfaceView[") || cleaned.contains("SurfaceView - ")) {
-                candidates.add(cleaned)
+            if (targetPkg.isNotEmpty() && cleaned.contains(targetPkg)) {
+                pkgCandidates.add(cleaned)
+            } else if (
+                cleaned.startsWith("SurfaceView[") ||
+                cleaned.contains("SurfaceView - ") ||
+                cleaned.contains("BLAST")
+            ) {
+                genericCandidates.add(cleaned)
             }
         }
 
-        // Prefer SurfaceView layers (games render on SurfaceView / BLASTBufferQueue)
+        val candidates = if (pkgCandidates.isNotEmpty()) pkgCandidates else genericCandidates
+        if (candidates.isEmpty()) return ""
+
+        // Prefer SurfaceView/BLAST layers (games render on SurfaceView / BLASTBufferQueue)
         val prioritized = candidates.sortedByDescending { name ->
             when {
                 name.contains("SurfaceView") && name.contains("BLAST") -> 4
@@ -1561,8 +1439,8 @@ class RogRealtimeHudHook(
 
         var bestLayer = ""
         var bestLatest = 0L
-        for (layer in prioritized.take(5)) {
-            val out = execQuickCommand("dumpsys SurfaceFlinger --latency \"$layer\"")
+        for (layer in prioritized.take(8)) {
+            val out = querySurfaceFlinger(arrayOf("--latency", layer))
             if (out.isBlank()) continue
             var validCount = 0
             var latestTs = 0L
@@ -1572,16 +1450,116 @@ class RogRealtimeHudHook(
                     val t1 = parts[1].toLongOrNull() ?: continue
                     if (t1 > 0L && t1 != Long.MAX_VALUE) {
                         validCount++
-                        latestTs = t1
+                        if (t1 > latestTs) latestTs = t1
                     }
                 }
             }
-            if (validCount >= 5 && latestTs > bestLatest) {
+            if (validCount >= 2 && latestTs > bestLatest) {
                 bestLatest = latestTs
                 bestLayer = layer
             }
         }
-        return bestLayer
+        return bestLayer.ifEmpty { prioritized.firstOrNull().orEmpty() }
+    }
+
+    private fun querySurfaceFlinger(args: Array<String>): String {
+        val viaBinder = dumpSurfaceFlingerBinder(args)
+        if (viaBinder.isNotBlank()) return viaBinder
+        return execDumpsysSurfaceFlingerDirect(args)
+    }
+
+    @SuppressLint("PrivateApi", "BlockedPrivateApi")
+    private fun dumpSurfaceFlingerBinder(args: Array<String>): String {
+        val sf = sfBinderCache ?: runCatching {
+            val sm = Class.forName("android.os.ServiceManager")
+            val getService = sm.getDeclaredMethod("getService", String::class.java)
+            (getService.invoke(null, "SurfaceFlinger") as? IBinder)?.also { sfBinderCache = it }
+        }.getOrNull() ?: return ""
+
+        val exec = sfDumpExecutor ?: synchronized(this) {
+            sfDumpExecutor ?: Executors.newSingleThreadExecutor { r ->
+                Thread(r, "OriginHooks-RogSfDump").apply { isDaemon = true }
+            }.also { sfDumpExecutor = it }
+        }
+
+        val pipe = runCatching { ParcelFileDescriptor.createPipe() }.getOrNull() ?: return ""
+        val readPfd = pipe[0]
+        val writePfd = pipe[1]
+        return try {
+            val future = exec.submit {
+                try {
+                    sf.dump(writePfd.fileDescriptor, args)
+                } catch (_: Throwable) {
+                } finally {
+                    runCatching { writePfd.close() }
+                }
+            }
+            val sb = StringBuilder(4096)
+            BufferedReader(InputStreamReader(FileInputStream(readPfd.fileDescriptor))).use { br ->
+                var line: String?
+                while (br.readLine().also { line = it } != null) {
+                    sb.append(line).append('\n')
+                    if (sb.length > 262_144) break
+                }
+            }
+            runCatching { future.get() }
+            sb.toString()
+        } catch (_: Throwable) {
+            ""
+        } finally {
+            runCatching { readPfd.close() }
+            runCatching { writePfd.close() }
+        }
+    }
+
+    private fun execDumpsysSurfaceFlingerDirect(args: Array<String>): String {
+        return runCatching {
+            val cmd = ArrayList<String>(args.size + 2).apply {
+                add("/system/bin/dumpsys")
+                add("SurfaceFlinger")
+                addAll(args)
+            }
+            val proc = ProcessBuilder(cmd)
+                .redirectErrorStream(false)
+                .start()
+            val sb = StringBuilder(4096)
+            BufferedReader(InputStreamReader(proc.inputStream)).use { br ->
+                var line = br.readLine()
+                while (line != null && sb.length <= 262_144) {
+                    sb.append(line).append('\n')
+                    line = br.readLine()
+                }
+            }
+            proc.destroy()
+            sb.toString()
+        }.getOrDefault("")
+    }
+
+    private fun readKernelMeasuredFps(ctx: Context): Float {
+        val maxRefresh = readDisplayRefreshFallback(ctx)
+        // Qualcomm Snapdragon DRM measured_fps (e.g. "fps: 119.8 duration:1001.2ms frame_count:120")
+        val qcomNodes = arrayOf(
+            "/sys/class/drm/sde-crtc-0/measured_fps",
+            "/sys/class/drm/sde-crtc-1/measured_fps",
+            "/sys/class/graphics/fb0/measured_fps",
+        )
+        for (path in qcomNodes) {
+            val line = readFirstLine(path) ?: continue
+            val m = Regex("fps\\s*[:=]\\s*([0-9]+(?:\\.[0-9]+)?)", RegexOption.IGNORE_CASE).find(line)
+                ?: Regex("^([0-9]+(?:\\.[0-9]+)?)").find(line)
+            val v = m?.groupValues?.getOrNull(1)?.toFloatOrNull()
+            if (v != null && v >= 0f) {
+                return v.coerceIn(0f, maxRefresh + 2f)
+            }
+        }
+        // Vivo RSC FAS / MediaTek FPSGO fallback
+        val fasFps = readFirstLine("/sys/rsc/fas/fps")?.let {
+            Regex("([0-9]+(?:\\.[0-9]+)?)").find(it)?.groupValues?.getOrNull(1)?.toFloatOrNull()
+        }
+        if (fasFps != null && fasFps > 0f) {
+            return fasFps.coerceIn(0f, maxRefresh + 2f)
+        }
+        return -1f
     }
 
     private fun readDisplayRefreshFallback(ctx: Context): Float {
@@ -1590,26 +1568,6 @@ class RogRealtimeHudHook(
             @Suppress("DEPRECATION")
             wm?.defaultDisplay?.refreshRate ?: 60f
         }.getOrDefault(60f).coerceIn(30f, 165f)
-    }
-
-    private fun execQuickCommand(cmd: String): String {
-        return runCatching {
-            val proc = ProcessBuilder("/system/bin/sh", "-c", cmd)
-                .redirectErrorStream(false)
-                .start()
-            val sb = StringBuilder(2048)
-            BufferedReader(InputStreamReader(proc.inputStream)).use { br ->
-                var line = br.readLine()
-                var count = 0
-                while (line != null && count < 320) {
-                    sb.append(line).append('\n')
-                    line = br.readLine()
-                    count++
-                }
-            }
-            proc.destroy()
-            sb.toString()
-        }.getOrDefault("")
     }
 
     private fun readCpuMetrics(): Pair<Int, Float> {
@@ -1763,6 +1721,7 @@ class RogRealtimeHudHook(
         val rawNow = runCatching { bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) }.getOrDefault(0)
         if (rawNow == 0 || rawNow == Int.MIN_VALUE) return (0f to 0)
         val absMa = if (abs(rawNow) > 25_000) abs(rawNow) / 1000 else abs(rawNow)
+        if (batFull && batPlugged && absMa < 5) return (0f to 0)
         val signedMa = if (batCharging) absMa else -absMa
         val voltV = if (batVoltageMv > 0) batVoltageMv / 1000f else 3.85f
         val watts = (signedMa / 1000f) * voltV
@@ -1794,6 +1753,7 @@ class RogRealtimeHudHook(
         readFirstLine(path)?.toLongOrNull() ?: 0L
 
     private data class TelemetrySnapshot(
+        val timeText: String = "",
         val fps: Float = 0f,
         val displayMaxFps: Float = 60f,
         val cpuPercent: Int = 0,
@@ -1831,11 +1791,16 @@ class RogRealtimeHudHook(
         private var opacityPercent: Int = 78
         private var scalePercent: Int = 100
         private var powerUnit: String = HookPreferences.ROG_POWER_UNIT_W
+        private var showTime: Boolean = false
         private var showFps: Boolean = true
         private var showCpu: Boolean = true
+        private var showCpuFreq: Boolean = false
         private var showGpu: Boolean = true
+        private var showGpuFreq: Boolean = false
         private var showTemp: Boolean = true
+        private var showCpuTemp: Boolean = false
         private var showBattery: Boolean = true
+        private var showPower: Boolean = true
         private var showRam: Boolean = false
 
         private var data: TelemetrySnapshot = TelemetrySnapshot()
@@ -1844,6 +1809,17 @@ class RogRealtimeHudHook(
         private var rgbRunning: Boolean = false
         private var rgbAccumPhase: Float = 0f
         private var rgbLastFrameMs: Long = 0L
+        private var liveTimeText: String = ""
+        private val liveTimeFmt = java.text.SimpleDateFormat("HH:mm:ss", Locale.getDefault())
+        private val clockTickRunnable = object : Runnable {
+            override fun run() {
+                if (!showTime || !isAttachedToWindow) return
+                liveTimeText = liveTimeFmt.format(java.util.Date())
+                invalidate()
+                val delay = (1000L - (System.currentTimeMillis() % 1000L)).coerceIn(50L, 1000L)
+                postDelayed(this, delay)
+            }
+        }
         private val rgbTickRunnable = object : Runnable {
             override fun run() {
                 if (!rgbRunning || !isAttachedToWindow) {
@@ -1922,27 +1898,52 @@ class RogRealtimeHudHook(
             opacityPercent: Int,
             scalePercent: Int,
             powerUnit: String,
+            showTime: Boolean,
             showFps: Boolean,
             showCpu: Boolean,
+            showCpuFreq: Boolean,
             showGpu: Boolean,
+            showGpuFreq: Boolean,
             showTemp: Boolean,
+            showCpuTemp: Boolean,
             showBattery: Boolean,
+            showPower: Boolean,
             showRam: Boolean,
         ) {
             this.style = style
             this.theme = theme
             this.rgbSpeed = rgbSpeed.coerceIn(1, 10)
             this.opacityPercent = opacityPercent.coerceIn(20, 95)
-            this.scalePercent = scalePercent.coerceIn(80, 130)
+            this.scalePercent = scalePercent.coerceIn(60, 130)
             this.powerUnit = powerUnit
+            this.showTime = showTime
             this.showFps = showFps
             this.showCpu = showCpu
+            this.showCpuFreq = showCpuFreq
             this.showGpu = showGpu
+            this.showGpuFreq = showGpuFreq
             this.showTemp = showTemp
+            this.showCpuTemp = showCpuTemp
             this.showBattery = showBattery
+            this.showPower = showPower
             this.showRam = showRam
+            syncClockTicker()
             requestLayout()
             invalidate()
+        }
+
+        private fun syncClockTicker() {
+            removeCallbacks(clockTickRunnable)
+            if (showTime && isAttachedToWindow) {
+                liveTimeText = liveTimeFmt.format(java.util.Date())
+                val delay = (1000L - (System.currentTimeMillis() % 1000L)).coerceIn(50L, 1000L)
+                postDelayed(clockTickRunnable, delay)
+            }
+        }
+
+        override fun onAttachedToWindow() {
+            super.onAttachedToWindow()
+            syncClockTicker()
         }
 
         fun updateSnapshot(newData: TelemetrySnapshot, newHistory: FloatArray) {
@@ -1968,6 +1969,7 @@ class RogRealtimeHudHook(
             super.onDetachedFromWindow()
             rgbRunning = false
             removeCallbacks(rgbTickRunnable)
+            removeCallbacks(clockTickRunnable)
         }
 
         private fun accentColor(): Int = when (theme) {
@@ -2011,8 +2013,14 @@ class RogRealtimeHudHook(
             }
         }
 
+        private fun currentClockText(): String = liveTimeText.ifEmpty { data.timeText }
+
         private fun buildCompactItems(): List<Triple<String, String, Int>> {
-            val items = ArrayList<Triple<String, String, Int>>(6)
+            val items = ArrayList<Triple<String, String, Int>>(11)
+            val clockTxt = currentClockText()
+            if (showTime && clockTxt.isNotEmpty()) {
+                items.add(Triple("", clockTxt, Color.WHITE))
+            }
             if (showFps) {
                 val txt = if (data.fps > 0.5f) "${data.fps.roundToInt()}" else "--"
                 items.add(Triple("FPS", txt, fpsColor(data.fps)))
@@ -2020,19 +2028,34 @@ class RogRealtimeHudHook(
             if (showCpu) {
                 items.add(Triple("CPU", "${data.cpuPercent}%", Color.WHITE))
             }
+            if (showCpuFreq) {
+                val txt = if (data.cpuGhz > 0.1f) String.format(Locale.US, "%.2fG", data.cpuGhz) else "--"
+                items.add(Triple(if (showCpu) "CLK" else "CPU", txt, Color(0xFFE2E8F0.toInt())))
+            }
             if (showGpu) {
                 items.add(Triple("GPU", "${data.gpuPercent}%", Color.WHITE))
             }
+            if (showGpuFreq) {
+                val txt = if (data.gpuMhz > 0) "${data.gpuMhz}M" else "--"
+                items.add(Triple(if (showGpu) "GCLK" else "GPU", txt, Color(0xFFE2E8F0.toInt())))
+            }
             if (showTemp) {
-                val t = if (data.batTempC > 0f) data.batTempC else data.cpuTempC
-                val txt = if (t > 0f) String.format(Locale.US, "%.1f°", t) else "--"
-                items.add(Triple("TEMP", txt, tempColor(t)))
+                val txt = if (data.batTempC > 0f) String.format(Locale.US, "%.1f°", data.batTempC) else "--"
+                items.add(Triple(if (showCpuTemp) "BAT°" else "TEMP", txt, tempColor(data.batTempC)))
+            }
+            if (showCpuTemp) {
+                val txt = if (data.cpuTempC > 0f) String.format(Locale.US, "%.0f°", data.cpuTempC) else "--"
+                items.add(Triple("CPU°", txt, tempColor(data.cpuTempC)))
             }
             if (showBattery) {
-                val pwr = formatPower()
                 val bolt = if (data.batteryCharging) "⚡" else ""
-                val txt = if (pwr.isNotEmpty()) "${data.batteryPercent}% $bolt$pwr" else "${data.batteryPercent}%"
-                items.add(Triple("BAT", txt, if (data.batteryCharging) Color.parseColor("#00E676") else Color.WHITE))
+                items.add(Triple("BAT", "$bolt${data.batteryPercent}%", if (data.batteryCharging) Color.parseColor("#00E676") else Color.WHITE))
+            }
+            if (showPower) {
+                val pwr = formatPower()
+                val txt = if (pwr.isNotEmpty()) pwr else "0"
+                val bolt = if (data.batteryCharging && pwr.isNotEmpty()) "⚡" else ""
+                items.add(Triple("PWR", "$bolt$txt", if (data.batteryCharging) Color.parseColor("#00E676") else Color.WHITE))
             }
             if (showRam) {
                 items.add(Triple("RAM", "${data.ramPercent}%", Color.WHITE))
@@ -2043,6 +2066,8 @@ class RogRealtimeHudHook(
             }
             return items
         }
+
+        private fun Color(argb: Int): Int = argb
 
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
             when (style) {
@@ -2063,7 +2088,8 @@ class RogRealtimeHudHook(
                     val items = buildCompactItems()
                     var totalW = dp(16f)
                     for ((i, item) in items.withIndex()) {
-                        totalW += labelPaint.measureText(item.first) + dp(3.5f) + valuePaint.measureText(item.second)
+                        val lblW = if (item.first.isNotEmpty()) labelPaint.measureText(item.first) + dp(3.5f) else 0f
+                        totalW += lblW + valuePaint.measureText(item.second)
                         if (i < items.lastIndex) totalW += dp(13f)
                     }
                     val h = dp(26f).roundToInt()
@@ -2074,11 +2100,16 @@ class RogRealtimeHudHook(
 
         private fun countDetailedRows(): Int {
             var r = 0
+            if (showTime) r++
             if (showFps) r++
             if (showCpu) r++
+            if (showCpuFreq) r++
             if (showGpu) r++
+            if (showGpuFreq) r++
             if (showTemp) r++
+            if (showCpuTemp) r++
             if (showBattery) r++
+            if (showPower) r++
             if (showRam) r++
             return r
         }
@@ -2150,9 +2181,11 @@ class RogRealtimeHudHook(
 
             for ((i, item) in items.withIndex()) {
                 val (lbl, value, color) = item
-                labelPaint.color = if (lbl == "FPS") accentColor() else Color.parseColor("#9CA3AF")
-                canvas.drawText(lbl, x, lblBaseline, labelPaint)
-                x += labelPaint.measureText(lbl) + dp(3.5f)
+                if (lbl.isNotEmpty()) {
+                    labelPaint.color = if (lbl == "FPS") accentColor() else Color.parseColor("#9CA3AF")
+                    canvas.drawText(lbl, x, lblBaseline, labelPaint)
+                    x += labelPaint.measureText(lbl) + dp(3.5f)
+                }
 
                 valuePaint.color = color
                 canvas.drawText(value, x, valBaseline, valuePaint)
@@ -2224,37 +2257,57 @@ class RogRealtimeHudHook(
                 y += rowStep
             }
 
+            if (showTime) {
+                drawRow("TIME", currentClockText().ifEmpty { "--:--:--" }, "", Color.WHITE, null, accentColor())
+            }
             if (showFps) {
                 val fTxt = if (data.fps > 0.5f) "${data.fps.roundToInt()} FPS" else "-- FPS"
                 val frac = (data.fps / data.displayMaxFps.coerceAtLeast(60f)).coerceIn(0f, 1f)
                 drawRow("FPS", fTxt, "", fpsColor(data.fps), frac, fpsColor(data.fps))
             }
             if (showCpu) {
-                val ghz = if (data.cpuGhz > 0.1f) String.format(Locale.US, "%.2fGHz", data.cpuGhz) else ""
-                drawRow("CPU", "${data.cpuPercent}%", ghz, Color.WHITE, data.cpuPercent / 100f, loadColor(data.cpuPercent))
+                drawRow("CPU", "${data.cpuPercent}%", "", Color.WHITE, data.cpuPercent / 100f, loadColor(data.cpuPercent))
+            }
+            if (showCpuFreq) {
+                val ghz = if (data.cpuGhz > 0.1f) String.format(Locale.US, "%.2f GHz", data.cpuGhz) else "--"
+                drawRow("CPU CLK", ghz, "", Color.WHITE, null, accentColor())
             }
             if (showGpu) {
-                val mhz = if (data.gpuMhz > 0) "${data.gpuMhz}MHz" else ""
-                drawRow("GPU", "${data.gpuPercent}%", mhz, Color.WHITE, data.gpuPercent / 100f, loadColor(data.gpuPercent))
+                drawRow("GPU", "${data.gpuPercent}%", "", Color.WHITE, data.gpuPercent / 100f, loadColor(data.gpuPercent))
+            }
+            if (showGpuFreq) {
+                val mhz = if (data.gpuMhz > 0) "${data.gpuMhz} MHz" else "--"
+                drawRow("GPU CLK", mhz, "", Color.WHITE, null, accentColor())
             }
             if (showTemp) {
-                val primaryT = if (data.batTempC > 0f) data.batTempC else data.cpuTempC
-                val pTxt = if (primaryT > 0f) String.format(Locale.US, "%.1f°C", primaryT) else "--"
-                val cpuSub = if (data.cpuTempC > 0f && data.batTempC > 0f) {
-                    String.format(Locale.US, "CPU %.0f°", data.cpuTempC)
-                } else ""
-                drawRow("TEMP", pTxt, cpuSub, tempColor(primaryT), null, tempColor(primaryT))
+                val pTxt = if (data.batTempC > 0f) String.format(Locale.US, "%.1f°C", data.batTempC) else "--"
+                drawRow("BAT °C", pTxt, "", tempColor(data.batTempC), null, tempColor(data.batTempC))
+            }
+            if (showCpuTemp) {
+                val cTxt = if (data.cpuTempC > 0f) String.format(Locale.US, "%.0f°C", data.cpuTempC) else "--"
+                drawRow("CPU °C", cTxt, "", tempColor(data.cpuTempC), null, tempColor(data.cpuTempC))
             }
             if (showBattery) {
                 val bolt = if (data.batteryCharging) "⚡" else ""
-                val pwr = formatPower()
                 drawRow(
                     "BAT",
-                    "${data.batteryPercent}%",
-                    "$bolt$pwr",
+                    "$bolt${data.batteryPercent}%",
+                    "",
                     if (data.batteryCharging) Color.parseColor("#00E676") else Color.WHITE,
                     data.batteryPercent / 100f,
                     if (data.batteryPercent <= 20) Color.parseColor("#FF3B5C") else Color.parseColor("#00E676"),
+                )
+            }
+            if (showPower) {
+                val bolt = if (data.batteryCharging) "⚡" else ""
+                val pwr = formatPower()
+                drawRow(
+                    "POWER",
+                    if (pwr.isNotEmpty()) "$bolt$pwr" else "0",
+                    "",
+                    if (data.batteryCharging) Color.parseColor("#00E676") else Color.WHITE,
+                    null,
+                    accentColor(),
                 )
             }
             if (showRam) {
@@ -2338,17 +2391,19 @@ class RogRealtimeHudHook(
 
             val stripY = h - dp(9f)
             valuePaint.textSize = sp(9.5f)
-            val parts = ArrayList<Pair<String, Int>>(5)
+            val parts = ArrayList<Pair<String, Int>>(8)
+            val clockTxt = currentClockText()
+            if (showTime && clockTxt.isNotEmpty()) parts.add(clockTxt to Color.WHITE)
             if (showCpu) parts.add("C:${data.cpuPercent}%" to Color.WHITE)
+            if (showCpuFreq && data.cpuGhz > 0.1f) parts.add(String.format(Locale.US, "%.1fG", data.cpuGhz) to Color.parseColor("#CBD5E1"))
             if (showGpu) parts.add("G:${data.gpuPercent}%" to Color.WHITE)
-            if (showTemp) {
-                val t = if (data.batTempC > 0f) data.batTempC else data.cpuTempC
-                if (t > 0f) parts.add(String.format(Locale.US, "%.1f°", t) to tempColor(t))
-            }
-            if (showBattery) {
+            if (showGpuFreq && data.gpuMhz > 0) parts.add("${data.gpuMhz}M" to Color.parseColor("#CBD5E1"))
+            if (showTemp && data.batTempC > 0f) parts.add(String.format(Locale.US, "%.1f°", data.batTempC) to tempColor(data.batTempC))
+            if (showCpuTemp && data.cpuTempC > 0f) parts.add(String.format(Locale.US, "C%.0f°", data.cpuTempC) to tempColor(data.cpuTempC))
+            if (showBattery) parts.add("${data.batteryPercent}%" to if (data.batteryCharging) Color.parseColor("#00E676") else Color.parseColor("#E5E7EB"))
+            if (showPower) {
                 val pwr = formatPower()
-                val label = if (pwr.isNotEmpty()) "${data.batteryPercent}% $pwr" else "${data.batteryPercent}%"
-                parts.add(label to if (data.batteryCharging) Color.parseColor("#00E676") else Color.parseColor("#E5E7EB"))
+                if (pwr.isNotEmpty()) parts.add(pwr to if (data.batteryCharging) Color.parseColor("#00E676") else Color.parseColor("#E5E7EB"))
             }
             if (showRam) parts.add("R:${data.ramPercent}%" to Color.parseColor("#CBD5E1"))
 

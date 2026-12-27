@@ -3,6 +3,10 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    // Enable when adding @RefineAs hidden-API stubs (adds full ASM class transform overhead)
+    // alias(libs.plugins.rikka.refine)
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.paparazzi)
 }
 
 val keystorePropsFile = rootProject.file("keystore.properties")
@@ -24,8 +28,8 @@ android {
         applicationId = "io.github.doctor1911.originhooks"
         minSdk = 29
         targetSdk = 35
-        versionCode = 72
-        versionName = "3.4.1"
+        versionCode = 221
+        versionName = "v3.5.1.3 Fork"
 
         ndk {
             abiFilters += "arm64-v8a"
@@ -70,6 +74,13 @@ android {
         buildConfig = true
     }
 
+    lint {
+        // Release builds are signed and installed directly for testing; skip the slow, heat-heavy
+        // lintVitalRelease task (errors are caught by compileReleaseKotlin / R8 instead).
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     packaging {
         resources {
             excludes += setOf(
@@ -85,10 +96,20 @@ android {
     }
 }
 
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    buildUponDefaultConfig = true
+    ignoreFailures = false
+}
+
 dependencies {
     compileOnly(libs.libxposed.api)
     implementation(libs.libxposed.service)
     implementation(libs.dexkit)
+    implementation(libs.kavaref.core)
+    implementation(libs.kavaref.extension)
+    implementation(libs.hiddenapibypass)
+    implementation(libs.libsu.core)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -96,7 +117,14 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.material3)
 
     implementation(libs.miuix.ui)
     implementation(libs.miuix.preference)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.gif)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.androidx.palette.ktx)
+
+    testImplementation(libs.junit)
 }

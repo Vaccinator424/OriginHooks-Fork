@@ -1,0 +1,350 @@
+package com.originhooks.app.diagnostics
+
+import com.originhooks.app.data.HookPreferences
+import com.originhooks.app.model.FeatureRegistry
+
+enum class DiagSeverity {
+    PASS,
+    IDLE,
+    WARN,
+    FAIL,
+}
+
+data class FeatureScopeSpec(
+    val requiredScopes: List<String>,
+    val optionalScopes: List<String> = emptyList(),
+)
+
+data class TargetAppVersion(
+    val packageName: String,
+    val installed: Boolean,
+    val versionName: String,
+    val versionCode: Long,
+)
+
+data class EnvCheckRow(
+    val title: String,
+    val detail: String,
+    val severity: DiagSeverity,
+)
+
+data class ClassInspectionDump(
+    val className: String,
+    val found: Boolean,
+    val outerFound: Boolean? = null,
+    val superClass: String = "",
+    val totalMethods: Int = 0,
+    val methods: List<String> = emptyList(),
+    val totalFields: Int = 0,
+    val fields: List<String> = emptyList(),
+)
+
+data class FeatureProcessSnapshot(
+    val featureId: String,
+    val processName: String,
+    val packageName: String,
+    val installStarted: Boolean,
+    val installFinished: Boolean,
+    val hooksInstalled: Int,
+    val totalHits: Long,
+    val hookHits: Map<String, Int>,
+    val warnings: List<String>,
+    val errors: List<String>,
+    val infos: List<String>,
+)
+
+data class ProcessDiagSnapshot(
+    val processName: String,
+    val packageName: String,
+    val isSystemServer: Boolean,
+    val pid: Int,
+    val uptimeSec: Long,
+    val hotReloadCount: Int,
+    val frameworkName: String,
+    val apiVersion: Int,
+    val remotePrefsKeyCount: Int,
+    val moduleWarnings: List<String>,
+    val moduleErrors: List<String>,
+    val features: Map<String, FeatureProcessSnapshot>,
+    val inspections: Map<String, List<ClassInspectionDump>> = emptyMap(),
+    val fromCacheAtMs: Long? = null,
+)
+
+data class FeatureDiagItem(
+    val featureId: String,
+    val title: String,
+    val enabled: Boolean,
+    val severity: DiagSeverity,
+    val summary: String,
+    val hooksInstalled: Int,
+    val totalHits: Long = 0L,
+    val hookHits: Map<String, Int> = emptyMap(),
+    val classInspections: List<ClassInspectionDump> = emptyList(),
+    val targetProcesses: List<String>,
+    val respondingProcesses: List<String>,
+    val missingRequiredScopes: List<String>,
+    val missingOptionalScopes: List<String>,
+    val warnings: List<String>,
+    val errors: List<String>,
+    val infos: List<String>,
+    val forceStopPackages: List<String>,
+)
+
+data class RootDeepLogResult(
+    val requested: Boolean,
+    val rootGranted: Boolean,
+    val runningTargetPids: Map<String, List<Int>>,
+    val ksuModules: List<String>,
+    val logcatLines: List<String>,
+    val lsposedLogLines: List<String>,
+    val lsposedLogFile: String?,
+    val bypassNodesLs: List<String> = emptyList(),
+    val thermalZones: List<String> = emptyList(),
+    val powerNodes: List<String> = emptyList(),
+    val surfaceFlingerProbe: String? = null,
+    val note: String?,
+)
+
+data class EnvironmentDiagInfo(
+    val appVersionName: String,
+    val appVersionCode: Int,
+    val manufacturer: String,
+    val brand: String,
+    val model: String,
+    val device: String,
+    val androidVersion: String,
+    val sdkInt: Int,
+    val originOsVersion: String,
+    val buildDisplay: String,
+    val abi: String,
+    val isLsposedActive: Boolean,
+    val frameworkName: String,
+    val frameworkVersion: String,
+    val apiVersion: Int,
+    val grantedScopes: Set<String>,
+    val remotePrefsSyncOk: Boolean,
+    val remoteKeyCount: Int,
+    val localKeyCount: Int,
+    val mismatchKeys: List<String>,
+    val targetApps: List<TargetAppVersion>,
+)
+
+data class DiagnosticsReport(
+    val generatedAtMs: Long,
+    val durationMs: Long,
+    val env: EnvironmentDiagInfo,
+    val envChecks: List<EnvCheckRow>,
+    val featureItems: List<FeatureDiagItem>,
+    val processSnapshots: List<ProcessDiagSnapshot>,
+    val rootLogs: RootDeepLogResult,
+    val userReportedFeatureIds: Set<String> = emptySet(),
+    val userNote: String = "",
+) {
+    val enabledItems: List<FeatureDiagItem> get() = featureItems.filter { it.enabled }
+    val passCount: Int get() = enabledItems.count { it.severity == DiagSeverity.PASS }
+    val idleCount: Int get() = enabledItems.count { it.severity == DiagSeverity.IDLE }
+    val warnCount: Int get() = enabledItems.count { it.severity == DiagSeverity.WARN }
+    val failCount: Int get() = enabledItems.count { it.severity == DiagSeverity.FAIL }
+}
+
+object FeatureScopeCatalog {
+    val ALWAYS_RUNNING_SCOPES = setOf(
+        FeatureRegistry.PKG_SYSTEM,
+        FeatureRegistry.PKG_SYSTEMUI,
+    )
+
+    val KSU_MANAGER_PACKAGES = listOf(
+        "me.yuki.fina",
+        "me.weishu.kernelsu",
+        "com.rifsxd.ksunext",
+        "com.shirkneko.sukisu",
+        "com.sukisu.nova",
+        "org.bakasu.bakasu",
+        "org.rouyashiki.yukisu",
+        "com.resukisu.resukisu",
+        "com.twj.wksu",
+    )
+
+    val TARGET_INSPECT_PACKAGES = listOf(
+        FeatureRegistry.PKG_SYSTEMUI,
+        FeatureRegistry.PKG_VIVO_SYSTEMUI_PLUGIN,
+        FeatureRegistry.PKG_VIVO_GAMECUBE,
+        FeatureRegistry.PKG_PACKAGEINSTALLER,
+        FeatureRegistry.PKG_VIVO_MUSIC_WIDGET,
+        FeatureRegistry.PKG_VIVO_UPSLIDE,
+        FeatureRegistry.PKG_VIVO_SPS,
+        FeatureRegistry.PKG_BBK_LAUNCHER,
+        FeatureRegistry.PKG_VIVO_RECENTS,
+        FeatureRegistry.PKG_VIVO_SMARTSHOT,
+        FeatureRegistry.PKG_BBK_UPDATER,
+        FeatureRegistry.PKG_SETTINGS,
+        FeatureRegistry.PKG_GMS,
+        FeatureRegistry.PKG_GOOGLE_APP,
+    )
+
+    fun specFor(featureId: String, primaryPackage: String): FeatureScopeSpec = when (featureId) {
+        FeatureRegistry.FEATURE_SMARTSHOT_KEEP_SHOW_TOUCHES -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_VIVO_SMARTSHOT),
+            optionalScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+        )
+        FeatureRegistry.FEATURE_BLOCK_VIVO_OTA -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_BBK_UPDATER),
+            optionalScopes = listOf(FeatureRegistry.PKG_VIVO_DAEMON),
+        )
+        FeatureRegistry.FEATURE_SYSTEMUI_AI_TO_HISTORY -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEMUI),
+            optionalScopes = listOf(FeatureRegistry.PKG_VIVO_SYSTEMUI_PLUGIN),
+        )
+        FeatureRegistry.FEATURE_HIDE_DEV_MODE_NOTIF -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(
+                FeatureRegistry.PKG_SYSTEMUI,
+                FeatureRegistry.PKG_VIVO_SYSTEMUI_PLUGIN,
+                FeatureRegistry.PKG_SETTINGS,
+            ),
+        )
+        FeatureRegistry.FEATURE_CIRCLE_TO_SEARCH -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(
+                FeatureRegistry.PKG_SYSTEMUI,
+                FeatureRegistry.PKG_VIVO_UPSLIDE,
+                FeatureRegistry.PKG_GOOGLE_APP,
+            ),
+        )
+        FeatureRegistry.FEATURE_FCM_FIX -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(FeatureRegistry.PKG_GMS),
+        )
+        FeatureRegistry.FEATURE_ATOM_WORKBENCH -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM, FeatureRegistry.PKG_SYSTEMUI),
+            optionalScopes = listOf(
+                FeatureRegistry.PKG_BBK_LAUNCHER,
+                FeatureRegistry.PKG_VIVO_UPSLIDE,
+                FeatureRegistry.PKG_VIVO_RECENTS,
+                FeatureRegistry.PKG_SETTINGS,
+            ),
+        )
+        FeatureRegistry.FEATURE_DISABLE_FLAG_SECURE -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(FeatureRegistry.PKG_SYSTEMUI, FeatureRegistry.PKG_VIVO_SMARTSHOT),
+        )
+        FeatureRegistry.FEATURE_BLOCK_SILENT_REBOOT -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(FeatureRegistry.PKG_VIVO_SPS),
+        )
+        FeatureRegistry.FEATURE_RECENTS_STEALTH -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(FeatureRegistry.PKG_VIVO_UPSLIDE),
+        )
+        FeatureRegistry.FEATURE_ISLAND_ALL_APPS -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEMUI),
+            optionalScopes = listOf(
+                FeatureRegistry.PKG_VIVO_SYSTEMUI_PLUGIN,
+                FeatureRegistry.PKG_VIVO_MUSIC_WIDGET,
+                FeatureRegistry.PKG_VIVO_SPS,
+                FeatureRegistry.PKG_BBK_LAUNCHER,
+            ),
+        )
+        FeatureRegistry.FEATURE_UNIVERSAL_BADGE,
+        FeatureRegistry.FEATURE_CHAT_BUBBLES -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(FeatureRegistry.PKG_SYSTEMUI),
+        )
+        FeatureRegistry.FEATURE_SYSTEM_FONT -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(FeatureRegistry.PKG_SYSTEMUI),
+        )
+        FeatureRegistry.FEATURE_POWER_MENU_PLUS,
+        FeatureRegistry.FEATURE_ISLAND_LSPOSED_NOTIF -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM, FeatureRegistry.PKG_SYSTEMUI),
+            optionalScopes = listOf(FeatureRegistry.PKG_VIVO_SYSTEMUI_PLUGIN),
+        )
+        FeatureRegistry.FEATURE_ISLAND_MUSIC_COVER_FLIP -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_VIVO_MUSIC_WIDGET),
+            optionalScopes = listOf(FeatureRegistry.PKG_VIVO_SPS),
+        )
+        FeatureRegistry.FEATURE_EXTINGUISH_SCREEN_OFF -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEM),
+            optionalScopes = listOf(FeatureRegistry.PKG_SYSTEMUI, FeatureRegistry.PKG_VIVO_GAMECUBE),
+        )
+        FeatureRegistry.FEATURE_ISLAND_SYSTEM_EVENTS -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEMUI),
+            optionalScopes = listOf(FeatureRegistry.PKG_VIVO_SYSTEMUI_PLUGIN),
+        )
+        FeatureRegistry.FEATURE_ISLAND_AOD_MUSIC -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_VIVO_AOD),
+        )
+        FeatureRegistry.FEATURE_ISLAND_GLOW -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEMUI),
+            optionalScopes = listOf(FeatureRegistry.PKG_VIVO_SYSTEMUI_PLUGIN),
+        )
+        FeatureRegistry.FEATURE_ISLAND_LYRIC_STRIP -> FeatureScopeSpec(
+            requiredScopes = listOf(FeatureRegistry.PKG_SYSTEMUI),
+        )
+        HookPreferences.KEY_EXTRA_KSU_HIDE_JAILBREAK -> FeatureScopeSpec(
+            requiredScopes = emptyList(),
+            optionalScopes = KSU_MANAGER_PACKAGES,
+        )
+        else -> FeatureScopeSpec(requiredScopes = listOf(primaryPackage))
+    }
+
+    fun logTagsFor(featureId: String): List<String> = when (featureId) {
+        FeatureRegistry.FEATURE_SMARTSHOT_KEEP_SHOW_TOUCHES -> listOf("OriginHooks/SmartShot")
+        FeatureRegistry.FEATURE_BLOCK_VIVO_OTA -> listOf("OriginHooks/BlockOta")
+        FeatureRegistry.FEATURE_CLEAN_PACKAGE_INSTALLER -> listOf("OriginHooks/CleanPkgInst")
+        FeatureRegistry.FEATURE_ROG_REALTIME_HUD -> listOf("OriginHooks/RogHud")
+        FeatureRegistry.FEATURE_GAMECUBE_UNLOCK -> listOf(
+            "OriginHooks/GameCubeUnlock",
+            "OriginHooks/FiCustom",
+            "OriginHooks/SrCustom",
+        )
+        FeatureRegistry.FEATURE_GAMECUBE_PANEL_TEMPS -> listOf("OriginHooks/PanelTemps")
+        FeatureRegistry.FEATURE_GAMECUBE_PERF_STATS -> listOf("OriginHooks/PerfStats")
+        FeatureRegistry.FEATURE_ULTRA_GAME_MODE_PLUS -> listOf("OriginHooks.UGMP")
+        FeatureRegistry.FEATURE_SYSTEM_FONT -> listOf("OriginHooks/SystemFont")
+        FeatureRegistry.FEATURE_CRT_SCREEN_OFF -> listOf("OriginHooks/CrtScreenOff")
+        FeatureRegistry.FEATURE_LAUNCHER_GENIE_ANIM -> listOf("OriginHooks/LauncherGenie")
+        FeatureRegistry.FEATURE_CORE_PATCH -> listOf("OriginHooks/CorePatch")
+        FeatureRegistry.FEATURE_INSTALLER_LOCKER -> listOf("OriginHooks/InstallerLocker")
+        FeatureRegistry.FEATURE_POWER_MENU_PLUS -> listOf("OriginHooks/PowerMenu")
+        FeatureRegistry.FEATURE_ISLAND_LSPOSED_NOTIF -> listOf("OriginHooks/LsposedIsland")
+        FeatureRegistry.FEATURE_NOTIF_GAP_FIX -> listOf("OriginHooks/NotifGapFix")
+        FeatureRegistry.FEATURE_ISLAND_MUSIC_COVER_FLIP -> listOf("OriginHooks/MusicCoverFlip")
+        FeatureRegistry.FEATURE_SETTINGS_HOME_ENTRY -> listOf("OriginHooks/SettingsEntry")
+        FeatureRegistry.FEATURE_DUAL_SIM_SIGNAL_STACK -> listOf("OriginHooks/SignalStack")
+        FeatureRegistry.FEATURE_EXTINGUISH_SCREEN_OFF -> listOf("OriginHooks/Extinguish", "OriginHooks/ExtinguishUi", "OriginHooks/ExtinguishGC")
+        FeatureRegistry.FEATURE_ISLAND_SYSTEM_EVENTS -> listOf(
+            "OriginHooks/IslandSysEvents",
+            "OriginHooks/IslandFlashlight",
+            "OriginHooks/IslandBluetooth",
+        )
+        FeatureRegistry.FEATURE_ISLAND_AOD_MUSIC -> listOf("OriginHooks/AodMusic")
+        FeatureRegistry.FEATURE_ISLAND_GLOW -> listOf("OriginHooks/IslandGlow")
+        FeatureRegistry.FEATURE_ISLAND_LYRIC_STRIP -> listOf("OriginHooks/LyricStrip")
+        HookPreferences.KEY_EXTRA_KSU_HIDE_JAILBREAK -> listOf("OriginHooks/KsuHideJailbreak")
+        FeatureRegistry.FEATURE_ISLAND_ALL_APPS -> listOf("OriginHooks/IslandAllApps", "OriginHooks/MusicIsland", "OriginHooks/IslandSpring", "OriginHooks/IslandLauncher")
+        FeatureRegistry.FEATURE_CIRCLE_TO_SEARCH -> listOf("OriginHooks/CtsFramework", "OriginHooks/CtsSystemUiHome", "OriginHooks/CtsVivoGesture", "OriginHooks/CtsGoogle")
+        FeatureRegistry.FEATURE_FCM_FIX -> listOf("OriginHooks/FcmSystem", "OriginHooks/FcmGms")
+        else -> emptyList()
+    }
+
+    fun isScopeGranted(scope: String, grantedScopes: Set<String>): Boolean {
+        return if (scope == FeatureRegistry.PKG_SYSTEM || scope == "android") {
+            grantedScopes.contains("system") || grantedScopes.contains("android")
+        } else {
+            grantedScopes.contains(scope)
+        }
+    }
+
+    fun matchesSnapshot(scope: String, snap: ProcessDiagSnapshot): Boolean {
+        return when {
+            scope == FeatureRegistry.PKG_SYSTEM || scope == "android" ->
+                snap.isSystemServer || snap.packageName == "android" || snap.processName == "system_server"
+            scope == FeatureRegistry.PKG_VIVO_GAMECUBE ->
+                (snap.packageName == scope || snap.processName == scope || snap.processName.startsWith("$scope:")) &&
+                    !snap.processName.endsWith(":daemon")
+            else ->
+                snap.packageName == scope || snap.processName == scope || snap.processName.startsWith("$scope:")
+        }
+    }
+}

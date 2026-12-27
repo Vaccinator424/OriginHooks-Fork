@@ -18,7 +18,6 @@ import android.util.Log
 import com.originhooks.app.data.HookPreferences
 import com.originhooks.app.model.FeatureRegistry
 import io.github.libxposed.api.XposedInterface
-import io.github.libxposed.api.XposedModule
 import java.lang.reflect.Field
 import java.lang.reflect.Method
 import java.util.concurrent.atomic.AtomicBoolean
@@ -41,7 +40,7 @@ import kotlin.math.abs
  *   to other rear flash IDs or VivoFlashlightController.getInstance(ctx).setFlashLight().
  */
 class FlashNotificationHook(
-    private val module: XposedModule,
+    private val module: XposedInterface,
     private val prefsProvider: () -> SharedPreferences?,
 ) {
     private val enabledKey = HookPreferences.featureEnabledKey(FeatureRegistry.FEATURE_FLASH_NOTIF)
@@ -71,6 +70,8 @@ class FlashNotificationHook(
     @Volatile private var flashHandler: Handler? = null
     @Volatile private var rearFlashCameraId: String? = null
     @Volatile private var torchCallbackRegistered: Boolean = false
+    @Volatile private var registeredCameraManager: CameraManager? = null
+    @Volatile private var registeredTorchCallback: CameraManager.TorchCallback? = null
     @Volatile private var torchOnByUser: Boolean = false
     @Volatile private var cameraUnavailable: Boolean = false
     @Volatile private var lastFlashTriggerMs: Long = 0L
@@ -95,6 +96,24 @@ class FlashNotificationHook(
         attentionHelperInstance = saved["flash_nah"]
         nmsInstance = saved["flash_nms"]
         reloadConfig()
+    }
+
+    fun cleanupForHotReload() {
+        enabled = false
+        synchronized(this) {
+            val cm = registeredCameraManager
+            val cb = registeredTorchCallback
+            registeredCameraManager = null
+            registeredTorchCallback = null
+            torchCallbackRegistered = false
+            if (cm != null && cb != null) {
+                runCatching { cm.unregisterTorchCallback(cb) }
+            }
+            flashHandler?.removeCallbacksAndMessages(null)
+            flashHandler = null
+            runCatching { flashThread?.quitSafely() }
+            flashThread = null
+        }
     }
 
     fun onRemotePrefsChanged(key: String?) {
@@ -441,23 +460,23 @@ class FlashNotificationHook(
         synchronized(this) {
             if (torchCallbackRegistered) return
             runCatching {
-                cm.registerTorchCallback(
-                    object : CameraManager.TorchCallback() {
-                        override fun onTorchModeChanged(cameraId: String, enabled: Boolean) {
-                            if (cameraId == rearFlashCameraId && !flashingByUs.get()) {
-                                torchOnByUser = enabled
-                                cameraUnavailable = false
-                            }
+                val cb = object : CameraManager.TorchCallback() {
+                    override fun onTorchModeChanged(cameraId: String, enabled: Boolean) {
+                        if (cameraId == rearFlashCameraId && !flashingByUs.get()) {
+                            torchOnByUser = enabled
+                            cameraUnavailable = false
                         }
+                    }
 
-                        override fun onTorchModeUnavailable(cameraId: String) {
-                            if (cameraId == rearFlashCameraId && !flashingByUs.get()) {
-                                cameraUnavailable = true
-                            }
+                    override fun onTorchModeUnavailable(cameraId: String) {
+                        if (cameraId == rearFlashCameraId && !flashingByUs.get()) {
+                            cameraUnavailable = true
                         }
-                    },
-                    handler,
-                )
+                    }
+                }
+                cm.registerTorchCallback(cb, handler)
+                registeredCameraManager = cm
+                registeredTorchCallback = cb
                 torchCallbackRegistered = true
             }
         }

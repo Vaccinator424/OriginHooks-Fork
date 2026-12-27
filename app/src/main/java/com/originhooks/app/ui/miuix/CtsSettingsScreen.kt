@@ -33,20 +33,21 @@ import com.originhooks.app.ui.AppIcons
 import com.originhooks.app.ui.LocalAppStrings
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import com.originhooks.app.ui.adaptive.Card
+import com.originhooks.app.ui.adaptive.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.Slider
-import top.yukonga.miuix.kmp.basic.SmallTitle
+import com.originhooks.app.ui.adaptive.Scaffold
+import com.originhooks.app.ui.adaptive.Slider
+import com.originhooks.app.ui.adaptive.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.basic.TopAppBar
+import com.originhooks.app.ui.adaptive.TextButton
+import com.originhooks.app.ui.theme.originTopBarColor
+import com.originhooks.app.ui.adaptive.TopAppBar
 import top.yukonga.miuix.kmp.basic.rememberTopAppBarState
-import top.yukonga.miuix.kmp.overlay.OverlayDialog
-import top.yukonga.miuix.kmp.preference.SwitchPreference
+import com.originhooks.app.ui.adaptive.OverlayDialog
+import com.originhooks.app.ui.adaptive.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import kotlin.math.roundToInt
 
@@ -82,12 +83,16 @@ fun CtsSettingsScreen(
     var assistantRecovery by remember {
         mutableStateOf(HookPreferences.isCtsAssistantRecovery(context, service))
     }
+    var voiceMatchUnlock by remember {
+        mutableStateOf(HookPreferences.isCtsVoiceMatchUnlock(context, service))
+    }
 
     BackHandler(onBack = onBack)
 
     Scaffold(
         topBar = {
             TopAppBar(
+                color = originTopBarColor(),
                 title = strings.ctsEditorTitle,
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -247,6 +252,16 @@ fun CtsSettingsScreen(
                         onCheckedChange = { checked ->
                             assistantRecovery = checked
                             HookPreferences.setCtsAssistantRecovery(context, service, checked)
+                        },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SwitchPreference(
+                        title = strings.ctsVoiceMatchUnlockTitle,
+                        summary = strings.ctsVoiceMatchUnlockDesc,
+                        checked = voiceMatchUnlock,
+                        onCheckedChange = { checked ->
+                            voiceMatchUnlock = checked
+                            HookPreferences.setCtsVoiceMatchUnlock(context, service, checked)
                         },
                     )
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))

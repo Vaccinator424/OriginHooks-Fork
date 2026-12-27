@@ -41,7 +41,7 @@ import java.util.function.Consumer
 class CompactCallHeadsUpHook(
     private val module: XposedModule,
     private val prefsProvider: () -> SharedPreferences?,
-) {
+) : CompactCallCompat {
     private val enabledKey = HookPreferences.featureEnabledKey(FeatureRegistry.FEATURE_COMPACT_CALL_BANNER)
 
     @Volatile private var enabled: Boolean = false
@@ -75,7 +75,7 @@ class CompactCallHeadsUpHook(
     private val shadeUnpinnedCallKeys: ConcurrentHashMap<String, Any> = ConcurrentHashMap()
 
     @SuppressLint("PrivateApi", "BlockedPrivateApi")
-    fun install(classLoader: ClassLoader) {
+    override fun install(classLoader: ClassLoader) {
         reloadConfig()
         hookInterruptStateProvider(classLoader)
         hookHeadsUpManager(classLoader)
@@ -84,7 +84,7 @@ class CompactCallHeadsUpHook(
         hookCallTemplateExpandButton(classLoader)
     }
 
-    fun onRemotePrefsChanged(key: String?) {
+    override fun onRemotePrefsChanged(key: String?) {
         if (key == null ||
             key == enabledKey ||
             key == HookPreferences.KEY_CALL_BANNER_ALL_APPS

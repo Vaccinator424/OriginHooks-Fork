@@ -62,6 +62,7 @@ class HideDevModeNotifSystemHook(
     @Volatile private var nmsInstance: Any? = null
     @Volatile private var setBlockableMethod: Method? = null
     @Volatile private var setOemLockedMethod: Method? = null
+    @Volatile private var oemLockedField: java.lang.reflect.Field? = null
     @Volatile private var setCriticalLockedMethod: Method? = null
     @Volatile private var lockFieldsMethod: Method? = null
     @Volatile private var channelUnlockMethodsResolved: Boolean = false
@@ -574,6 +575,12 @@ class HideDevModeNotifSystemHook(
         setOemLockedMethod = runCatching {
             cls.getMethod("setImportanceLockedByOEM", Boolean::class.javaPrimitiveType)
         }.getOrNull()
+        // OriginOS 6 renamed the OEM lock state to mImportanceLockedDefaultApp (setter removed).
+        if (setOemLockedMethod == null) {
+            oemLockedField = runCatching {
+                cls.getDeclaredField("mImportanceLockedDefaultApp").apply { isAccessible = true }
+            }.getOrNull()
+        }
         setCriticalLockedMethod = runCatching {
             cls.getMethod("setImportanceLockedByCriticalDeviceFunction", Boolean::class.javaPrimitiveType)
         }.getOrNull()
@@ -596,6 +603,7 @@ class HideDevModeNotifSystemHook(
         ensureChannelUnlockMethods()
         runCatching { setBlockableMethod?.invoke(channel, true) }
         runCatching { setOemLockedMethod?.invoke(channel, false) }
+        runCatching { oemLockedField?.setBoolean(channel, false) }
         runCatching { setCriticalLockedMethod?.invoke(channel, false) }
     }
 
@@ -1066,22 +1074,25 @@ class SysNotifUnlockUiHook(
             }
         }
 
-        // 3. BasePrefFragment.isChannelConfigurable -> true (OS 5 & OS 6)
-        runCatching {
-            val cls = Class.forName(
-                "com.vivo.systemui.statusbar.notification.settings.channels.BasePrefFragment",
-                false,
-                classLoader,
-            )
-            for (m in cls.declaredMethods) {
-                if (m.name == "isChannelConfigurable" && m.returnType == Boolean::class.javaPrimitiveType) {
-                    module.hook(m)
-                        .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
-                        .intercept { chain ->
-                            if (isUnlockActive()) return@intercept true
-                            chain.proceed()
-                        }
-                    hooks++
+        // 3. isChannelConfigurable -> true (OS 5 & 6: BasePrefFragment;
+        //    OS 7: moved to channels.controllers.NotificationPreferenceController)
+        val configurableClasses = arrayOf(
+            "com.vivo.systemui.statusbar.notification.settings.channels.BasePrefFragment",
+            "com.vivo.systemui.statusbar.notification.settings.channels.controllers.NotificationPreferenceController",
+        )
+        for (name in configurableClasses) {
+            runCatching {
+                val cls = Class.forName(name, false, classLoader)
+                for (m in cls.declaredMethods) {
+                    if (m.name == "isChannelConfigurable" && m.returnType == Boolean::class.javaPrimitiveType) {
+                        module.hook(m)
+                            .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
+                            .intercept { chain ->
+                                if (isUnlockActive()) return@intercept true
+                                chain.proceed()
+                            }
+                        hooks++
+                    }
                 }
             }
         }

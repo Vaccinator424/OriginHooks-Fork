@@ -7,6 +7,25 @@ interface AppStrings {
     val tabHome: String
     val tabFeatures: String
     val tabSettings: String
+    val tabExtras: String
+    val extrasAppsSection: String
+    val extrasModulesSection: String
+    val extrasPurposeSection: String
+    val extrasDownloadSection: String
+    val extrasGithubLinkLabel: String
+    val extrasDownloadBtn: String
+    val extrasDownloadingBtn: String
+    val extrasOpenBrowserBtn: String
+    val extrasDownloadSuccess: String
+    val extrasDownloadFailed: String
+    val extrasApkBadge: String
+    val extrasModuleBadge: String
+    val extrasGameCubeTitle: String
+    val extrasGameCubeSubtitle: String
+    val extrasGameCubeDesc: String
+    val extrasGameCubeNote: String
+    val extrasCompanionApkLabel: String
+    val extrasDownloadCompanionApkBtn: String
     val refresh: String
     val back: String
     val applyNow: String
@@ -55,6 +74,17 @@ interface AppStrings {
     val hookStatusNeedLsposed: String
     val hookStatusMissingScopePrefix: String
     val featureInfoBtnDesc: String
+    val featurePreviewBtn: String
+    val featurePreviewHint: String
+    val featurePreviewLoading: String
+    val featurePreviewEmptyTitle: String
+    val featurePreviewEmptyDesc: String
+    val featurePreviewScreenshot: String
+    val featurePreviewVideo: String
+    val featurePreviewNoScreenshot: String
+    val featurePreviewVideoError: String
+    val featurePreviewImageError: String
+    val featurePreviewAutoCaption: String
     val futureExtensibleNote: String
     val filterAll: String
     val filterEnabled: String
@@ -62,7 +92,10 @@ interface AppStrings {
     val catSystemNetwork: String
     val catCnRestrictions: String
     val catGesturesAi: String
+    val catGames: String
+    val catCharging: String
     val featureSearchHint: String
+    val featureSearchNoResults: String
     val featureSearchBtnDesc: String
     val featureNoMatch: String
 
@@ -136,7 +169,10 @@ interface AppStrings {
     val actionForceStopOta: String
     val actionForceStopSystemUi: String
     val actionForceStopSentPrefix: String
+    val actionRestartMusicWidget: String
     val actionForceStopFallbackToast: String
+    val actionRestartGameCube: String
+    val actionRestartInstaller: String
     val actionLiveEffectBtn: String
     val actionLiveEffectDialogTitle: String
     val bgNetLiveEffectDialogMsg: String
@@ -144,6 +180,13 @@ interface AppStrings {
     val actionSoftRebootSubLabel: String
     val actionNeedRebootDialogTitle: String
     val actionSoftRebootJokeMsg: String
+    val actionRestartSystemUi: String get() = "Restart SystemUI"
+    val actionSoftRebootNow: String get() = "Soft reboot"
+    val actionSoftRebootConfirmMsg: String
+        get() = "Restart Android (system_server and zygote) without rebooting the kernel? Root and kernel stay, and it is faster than a full reboot."
+    val actionSoftRebootSentToast: String get() = "Soft reboot started…"
+    val actionSoftRebootFailToast: String
+        get() = "Soft reboot failed: system scope or root access is required"
     val cnGmsNeedRebootDialogMsg: String
 
     // Feature #6: Notification Center AI Button -> Notification History
@@ -347,6 +390,8 @@ interface AppStrings {
     val wbOptionsSection: String
     val wbShowExitBtnTitle: String
     val wbShowExitBtnDesc: String
+    val wbKeepSideAppsTitle: String
+    val wbKeepSideAppsDesc: String
     val wbQuickActionsSection: String
     val wbLaunchNowBtn: String
     val wbPinShortcutBtn: String
@@ -395,6 +440,8 @@ interface AppStrings {
     val multiFfLimitDesc: String
     val multiFfPadBoundsTitle: String
     val multiFfPadBoundsDesc: String
+    val multiFfMiniGridTitle: String
+    val multiFfMiniGridDesc: String
     val multiFfDetailNote: String
 
     // Feature #20: Vivo Privacy & Telemetry Control
@@ -499,6 +546,7 @@ interface AppStrings {
     val aboutSection: String
     val authorSection: String
     val authorLabel: String
+    val authorForkLabel: String
     val telegramLabel: String
     val versionTitle: String
     val modularTitle: String
@@ -547,6 +595,38 @@ interface AppStrings {
     val tempRootListSection: String
     val tempRootPlaceholderTitle: String
     val tempRootPlaceholderDesc: String
+    val tempRootManagerLabel: String
+    val tempRootManagerUnknown: String
+    val tempRootManagerFallback: String
+    val tempRootInstalledBadge: String
+    val tempRootDeployBtn: String
+    val tempRootDeployingBtn: String
+    val tempRootExportBtn: String
+    val tempRootExportingBtn: String
+    val tempRootDeploySuccess: String
+    val tempRootDeployFailed: String
+    val tempRootExportSuccess: String
+    val tempRootExportFailed: String
+    val tempRootLogSection: String
+    val tempRootClearLogBtn: String
+    val tempRootModVrKillerTitle: String
+    val tempRootModVrKillerDesc: String
+    val tempRootModVrKillerNote: String
+    val tempRootModV4aTitle: String
+    val tempRootModV4aDesc: String
+    val tempRootModV4aNote: String
+    val tempRootModChargeBoostTitle: String
+    val tempRootModChargeBoostDesc: String
+    val tempRootModChargeBoostNote: String
+    val tempRootModThermalTitle: String
+    val tempRootModThermalDesc: String
+    val tempRootModThermalNote: String
+    val tempRootModSmartThermalMonsterTitle: String
+    val tempRootModSmartThermalMonsterDesc: String
+    val tempRootModSmartThermalMonsterNote: String
+    val tempRootModAntiMagicaTitle: String
+    val tempRootModAntiMagicaDesc: String
+    val tempRootModAntiMagicaNote: String
 
     // Feature #21 StrongAuth Timeout
     val featStrongAuthTitle: String
@@ -593,10 +673,168 @@ interface AppStrings {
     val featIslandAllAppsTitle: String
     val featIslandAllAppsDesc: String
     val featIslandAllAppsLsposedHint: String
+
+    val featMusicIslandVisualizerTitle: String
+    val featMusicIslandVisualizerDesc: String
+    val featMusicIslandVisualizerLsposedHint: String
+
+    // Yandex Maps navigation hints in Origin Island
+    val featYandexMapsIslandTitle: String get() = "Yandex Maps"
+    val featYandexMapsIslandDesc: String
+        get() = "Shows Yandex Maps and Navigator hints in Origin Island while the app is minimized: maneuver, distance, ETA, lanes and traffic lights. Background navigation must be enabled in Yandex Maps."
+    val featYandexMapsIslandLsposedHint: String
+        get() = "Requires LSPosed • Scopes: com.android.systemui and com.vivo.systemuiplugin"
+
+    // Google Discover feed instead of the left Vivo screen
+    val featGoogleFeedTitle: String get() = "Google Feed"
+    val featGoogleFeedDesc: String
+        get() = "Swipe right from the first screen opens Google Feed (Discover) instead of Vivo's stock smart desktop. Requires the Google app; the left screen must be enabled in launcher settings."
+    val featGoogleFeedLsposedHint: String get() = "Requires LSPosed • Scope: com.bbk.launcher2"
+
+    // Google without restrictions (merged with CN GMS unlock, ported from ZeroXWare)
+    val featGmsGlobalTitle: String get() = "Google without restrictions"
+    val featGmsGlobalDesc: String
+        get() = "Hides the China-only cn.google.services feature from Google services, enabling Quick Share, Fast Pair, Find Hub and more as on global firmware. Full reboot required. If you use TempRoot, you will need to obtain Root again after rebooting."
+    val featGmsGlobalLsposedHint: String get() = "Requires LSPosed • Scope: System Framework (system) • Full reboot required"
+
+    // Soft restart slider in the power menu (ported from ZeroXWare)
+    val featSoftRebootTitle: String get() = "Soft restart in power menu"
+    val featSoftRebootDesc: String
+        get() = "Adds \"Swipe to soft restart\" to vivo's power menu above Power off. Only Android restarts (system_server and zygote): the kernel and root stay, and it is faster than a full reboot. Works from the next time the menu opens."
+    val featSoftRebootLsposedHint: String
+        get() = "Requires LSPosed • Scopes: System Framework (system), com.android.systemui and com.vivo.systemuiplugin"
+
+    // AOSP panels (ported from ZeroXWare AospElementsHook)
+    val featAospVolumeTitle: String get() = "Android volume panel"
+    val featAospVolumeDesc: String
+        get() = "Replaces vivo's volume panel with Android's own. Restart your phone (or SystemUI) after toggling."
+    val featAospVolumeLsposedHint: String
+        get() = "Requires LSPosed • Scope: com.android.systemui • Restart required"
+
+    val featAospPowerTitle: String get() = "Power menu"
+    val featAospPowerDesc: String
+        get() = "Replaces vivo's power menu with Android's own. Conflicts with \"Soft restart in power menu\". Restart your phone (or SystemUI) after toggling."
+    val featAospPowerLsposedHint: String
+        get() = "Requires LSPosed • Scope: com.android.systemui • Restart required"
+
+    // Bluetooth devices card in Origin Island (ported from ZeroXWare)
+    val featIslandBluetoothTitle: String get() = "Bluetooth devices in island"
+    val featIslandBluetoothDesc: String
+        get() = "Shows the connected Bluetooth device name and battery level in Origin Island for 5 seconds on connect and updates it when the battery changes. Works immediately; no restart needed."
+    val featIslandBluetoothLsposedHint: String
+        get() = "Requires LSPosed • Scopes: com.android.systemui and com.vivo.systemuiplugin"
+
+    // Flashlight card in Origin Island (ported from ZeroXWare)
+    val featIslandFlashlightTitle: String get() = "Flashlight card in island"
+    val featIslandFlashlightDesc: String
+        get() = "Shows a flashlight card in Origin Island while the torch is on: tap the island to expand a card with an on/off toggle, brightness (vertical drag) and beam angle (horizontal drag), or turn it off from the island capsule. Works immediately; no restart needed."
+    val featIslandFlashlightLsposedHint: String
+        get() = "Requires LSPosed • Scopes: com.android.systemui and com.vivo.systemuiplugin"
+
+    // Lock in the island (ported from ZeroXWare)
+    val featIslandLockTitle: String get() = "Lock in the island"
+    val featIslandLockDesc: String
+        get() = "Shows a lock in the island on the lock screen with a face-scan ring, failure shake and unlock animation; hides vivo's face icon and tips. Requires SystemUI restart."
+    val featIslandLockLsposedHint: String
+        get() = "Requires LSPosed • Scopes: com.android.systemui and com.vivo.systemuiplugin • Restart required"
+
+    // Fan-submitted visual modules
+    val featWindowStyleTitle: String
+    val featWindowStyleDesc: String
+    val featWindowStyleLsposedHint: String
+    val featSettingsCaskTitle: String
+    val featSettingsCaskDesc: String
+    val featSettingsCaskLsposedHint: String
+    val featLauncherCylinderTitle: String
+    val featLauncherCylinderDesc: String
+    val featLauncherCylinderLsposedHint: String
+    val featLauncherGraviboardTitle: String
+    val featLauncherGraviboardDesc: String
+    val featLauncherGraviboardLsposedHint: String
+    // Status Bar Double-Tap
+    val featSbDtTitle: String
+    val featSbDtDesc: String
+    val featSbDtLsposedHint: String
+    val sbDtEditorTitle: String
+    val sbDtLeftSection: String
+    val sbDtRightSection: String
+    val sbDtActionNone: String
+    val sbDtActionSleep: String
+    val sbDtActionScreenshot: String
+    val sbDtActionScreenRecord: String
+    val sbDtActionFlashlight: String
+    val sbDtActionLaunchActivity: String
+    val sbDtTargetLabel: String
+    val sbDtTargetNotSet: String
+    val sbDtPickTargetBtn: String
+    val sbDtPickAppTitle: String
+    val sbDtSearchHint: String
+    val sbDtLaunchDefaultApp: String
+    val sbDtLoadingApps: String
+    val sbDtHapticTitle: String
+    val sbDtHapticDesc: String
+    val sbDtNote: String
+    val musicWaveSettingsTitle: String
+    val musicWaveSettingsDesc: String
+    val musicWaveBarsTitle: String
+    val musicWaveBarsDesc: String
+    val musicWaveFrequenciesTitle: String
+    val musicWaveFrequenciesDesc: String
+    val musicWaveExactModeTitle: String
+        get() = "React to exact frequency"
+    val musicWaveExactModeDesc: String
+        get() = "Each bar reacts only to a narrow band around its own frequency instead of the whole range between neighboring bars."
+    val musicWaveBandwidthTitle: String
+        get() = "Response width"
+    val musicWaveBandwidthDesc: String
+        get() = "How wide the band around the bar frequency is. 0% means a single frequency."
+    val musicWaveSensitivityTitle: String
+        get() = "Sensitivity"
+    val musicWaveSensitivityDesc: String
+        get() = "Scales how strongly the bars react to the music."
+    val musicWaveStyleTitle: String
+        get() = "Visualizer style"
+    val musicWaveStyleDesc: String
+        get() = "Shape of the visualizer: bars, line, circle or dots."
+    val musicWaveStyleBars: String
+        get() = "Bars"
+    val musicWaveStyleLine: String
+        get() = "Line"
+    val musicWaveStyleCircle: String
+        get() = "Circle"
+    val musicWaveStyleDots: String
+        get() = "Dots"
+    val musicWaveBarLabelFmt: String
+    val musicWaveBandSummaryFmt: String
+    val musicWaveFreqValueFmt: String
+    val musicWaveFreqDialogTitleFmt: String
+    val musicWaveFreqDialogHint: String
+    val musicWaveFreqApply: String
+    val musicWaveResetTitle: String
+    val musicWaveResetDesc: String
+    val musicWaveDetailNote: String
+    val musicWaveColorTitle: String
+    val musicWaveColorDesc: String
+    val musicWaveColorAuto: String
+    val musicWaveColorPickerTitle: String
+    val musicWaveColorOpacity: String
+    val featIslandCoverFlipTitle: String
+    val featIslandCoverFlipDesc: String
+    val featIslandCoverFlipLsposedHint: String
+    val featIslandPlayPanelTitle: String
+    val featIslandPlayPanelDesc: String
+    val featIslandPlayPanelLsposedHint: String
+    val featPlayerLyricsTitle: String
+        get() = "Lyrics in the player"
+    val featPlayerLyricsDesc: String
+        get() = "Fetches synced lyrics from LRCLIB for any music player with a media session (Spotify, Tidal, AIMP, Mornye and others) in the fullscreen player. Track title, artist, album and length are sent to lrclib.net on track change; starts with the next track."
+    val featPlayerLyricsLsposedHint: String
+        get() = "Requires LSPosed • Scope: com.vivo.musicwidgetmix"
     val islandEditorTitle: String
     val islandConfigSection: String
     val islandAllModeTitle: String
     val islandAllModeDesc: String
+    val islandAppsAllModeNote: String
     val islandAppsTitle: String
     val islandMusicTitle: String
     val islandMusicDesc: String
@@ -727,6 +965,121 @@ interface AppStrings {
     val sbCustomTextDesc: String
     val sbCustomTextHint: String
     val sbSaveBtn: String
+    // Status bar marquee
+    val sbMarqueeSection: String
+    val sbMarqueeEnableTitle: String
+    val sbMarqueeEnableDesc: String
+    val sbMarqueeTextTitle: String
+    val sbMarqueeTextHint: String
+    val sbMarqueeTextPlaceholder: String
+    val sbMarqueeDirectionTitle: String
+    val sbMarqueeDirLtr: String
+    val sbMarqueeDirRtl: String
+    val sbMarqueeSpeedTitle: String
+    val sbMarqueeOffsetYTitle: String
+    // Clean package installer
+    val pkgInstEditorTitle: String
+    val pkgInstConfigSection: String
+    val pkgInstUseAospTitle: String
+    val pkgInstUseAospDesc: String
+    val pkgInstBlockGuardTitle: String
+    val pkgInstBlockGuardDesc: String
+    val pkgInstNote: String
+    // Extras: KSU hide jailbreak
+    val extrasHooksSection: String
+    val extrasKsuHideTitle: String
+    val extrasKsuHideSubtitle: String
+    val extrasKsuHideToggleTitle: String
+    val extrasKsuHideToggleDesc: String
+    val extrasKsuHideWarningTitle: String
+    val extrasKsuHideWarningBody: String
+    val extrasKsuHideDetectedSection: String
+    val extrasKsuHideNoManagerFound: String
+    val extrasKsuHideScopeGranted: String
+    val extrasKsuHideScopeMissing: String
+    val extrasKsuHideForceStopBtn: String
+    val extrasKsuHideForceStopDone: String
+    val extrasKsuHideDesc: String
+    val extrasKsuHideNote: String
+    val diagSectionTitle: String
+    val diagEntryTitle: String
+    val diagEntryDesc: String
+    val diagEntryBtn: String
+    val diagScreenTitle: String
+    val diagReadyTitle: String
+    val diagReadyDesc: String
+    val diagScanningTitle: String
+    val diagSummaryAllGood: String
+    val diagSummaryHasWarnings: String
+    val diagSummaryHasErrors: String
+    val diagStatusPass: String
+    val diagStatusWarn: String
+    val diagStatusIdle: String
+    val diagStatusFail: String
+    val diagStatusOff: String
+    val diagIncludeRootTitle: String
+    val diagIncludeRootDesc: String
+    val diagRunBtn: String
+    val diagRerunBtn: String
+    val diagRunningBtn: String
+    val diagEnvSection: String
+    val diagCheckLsposedTitle: String
+    val diagCheckLsposedInactive: String
+    val diagCheckPrefsSyncTitle: String
+    val diagCheckPrefsNoService: String
+    val diagCheckPrefsSynced: String
+    val diagCheckPrefsMismatchPrefix: String
+    val diagCheckProbeTitle: String
+    val diagCheckProbeCoreMissing: String
+    val diagCheckProbeRespondedUnit: String
+    val diagCheckProbeNone: String
+    val diagCheckRootLogsTitle: String
+    val diagCheckRootDenied: String
+    val diagFeaturesSection: String
+    val diagFilterEnabled: String
+    val diagFilterIssues: String
+    val diagFilterAll: String
+    val diagNoIssuesFound: String
+    val diagNoEnabledFeatures: String
+    val diagFeatureDisabled: String
+    val diagMissingScopePrefix: String
+    val diagOptionalScopeMissing: String
+    val diagCoreProcNotHooked: String
+    val diagAppRunningNotHooked: String
+    val diagTargetNotRunning: String
+    val diagErrorsUnit: String
+    val diagWarningsUnit: String
+    val diagZeroHooksWarn: String
+    val diagDetailTargets: String
+    val diagDetailResponding: String
+    val diagForceStopTargetBtn: String
+    val diagExportSection: String
+    val diagPrivacyNote: String
+    val diagShareBtn: String
+    val diagShareChooserTitle: String
+    val diagSaveFileBtn: String
+    val diagCopySummaryBtn: String
+    val diagCopiedToast: String
+    val diagSaveSuccessToast: String
+    val diagSaveFailPrefix: String
+    val diagConfirmedCachedPrefix: String
+    val diagConfirmedLspLog: String
+    val diagMarkBrokenBtn: String
+    val diagUnmarkBrokenBtn: String
+    val diagUserIssueHint: String
+    val diagMarkedCountPrefix: String
+    val diagInspectClassesBtn: String
+    val diagInspectedReadyPrefix: String
+    val diagUserNoteLabel: String
+    // Extras: ViPER4Android HIDL
+    val tempRootModV4aHidlTitle: String
+    val tempRootModV4aHidlDesc: String
+    val tempRootModV4aHidlNote: String
+
+    // Extras: Ultra Game Mode Plus
+    val tempRootModUgmpTitle: String
+    val tempRootModUgmpDesc: String
+    val tempRootModUgmpNote: String
     val sbLeftSection: String
     val sbRightSection: String
     val sbOptNone: String
@@ -735,6 +1088,11 @@ interface AppStrings {
     val sbOptSolarLunar: String
     val sbOptCustom: String
     val sbOptBattery: String
+    val sbBatteryItemsHint: String
+    val sbBatteryItemTemp: String
+    val sbBatteryItemPower: String
+    val sbBatteryItemFps: String
+    val sbFpsRefreshTitle: String
     val sbDetailNote: String
 
     // Feature #30 Camera Flash Notification (All / Selected Apps)
@@ -768,6 +1126,38 @@ interface AppStrings {
     val featRogHudTitle: String
     val featRogHudDesc: String
     val featRogHudLsposedHint: String
+    val featGameCubeUnlockTitle: String
+    val featGameCubeUnlockDesc: String
+    val featGameCubeUnlockLsposedHint: String
+    val featCleanInstallerTitle: String
+    val featCleanInstallerDesc: String
+    val featCleanInstallerLsposedHint: String
+    val featPanelTempsTitle: String
+    val featPanelTempsDesc: String
+    val featPanelTempsLsposedHint: String
+    val featPerfStatsTitle: String
+    val featPerfStatsDesc: String
+    val featPerfStatsLsposedHint: String
+    val featUgmpTitle: String
+    val featUgmpDesc: String
+    val featUgmpLsposedHint: String
+    val featUgmpOsRestriction: String
+    val featCrtScreenOffTitle: String
+    val featCrtScreenOffDesc: String
+    val featCrtScreenOffLsposedHint: String
+    val crtStyleSection: String
+    val crtStyleTitle: String
+    val crtStylePreviewSection: String
+    val crtStyleBeamTitle: String
+    val crtStyleBeamDesc: String
+    val crtStyleLinesTitle: String
+    val crtStyleLinesDesc: String
+    val crtStyleNote: String
+    val crtSpeedSection: String
+    val crtSpeedTitle: String
+    val crtSpeedDesc: String
+    val crtSpeedSlow: String
+    val crtSpeedFast: String
     val rogHudEditorTitle: String
     val rogHudForceStopBtn: String
     val rogHudBehaviorSection: String
@@ -792,13 +1182,77 @@ interface AppStrings {
     val rogHudScaleTitle: String
     val rogHudRefreshTitle: String
     val rogHudMetricsSection: String
+    val rogHudMetricTime: String
     val rogHudMetricFps: String
     val rogHudMetricCpu: String
+    val rogHudMetricCpuFreq: String
     val rogHudMetricGpu: String
+    val rogHudMetricGpuFreq: String
     val rogHudMetricTemp: String
+    val rogHudMetricCpuTemp: String
     val rogHudMetricBat: String
+    val rogHudMetricPower: String
     val rogHudMetricRam: String
     val rogHudDetailNote: String
+
+    // Feature #31 Auto Direct-Drive / Bypass Charging
+    val featBypassTitle: String
+    val featBypassDesc: String
+    val featBypassLsposedHint: String
+    val bypassEditorTitle: String
+    val bypassNodeStatusLabel: String
+    val bypassNodeReady: String
+    val bypassNodePartial: String
+    val bypassNodeFailed: String
+    val bypassNodeUnsupported: String
+    val bypassNodeUnchecked: String
+    val bypassGrantBtn: String
+    val bypassGrantingBtn: String
+    val bypassGrantSuccess: String
+    val bypassGrantFailed: String
+    val bypassConfigSection: String
+    val bypassTargetTitle: String
+    val bypassTargetDesc: String
+    val bypassResumeTitle: String
+    val bypassResumeDesc: String
+    val bypassModeTitle: String
+    val bypassModeDirectDriveTitle: String
+    val bypassModeDirectDriveDesc: String
+    val bypassModeInputSuspendTitle: String
+    val bypassModeInputSuspendDesc: String
+    val bypassModeNormalTitle: String
+    val bypassModeNormalDesc: String
+    val bypassModeDefaultSection: String
+    val bypassScheduleSection: String
+    val bypassScheduleToggleTitle: String
+    val bypassScheduleToggleDesc: String
+    val bypassScheduleWindowLabel: String
+    val bypassScheduleStartLabel: String
+    val bypassScheduleEndLabel: String
+    val bypassScheduleTargetTitle: String
+    val bypassScheduleModeTitle: String
+    val bypassScheduleActiveNow: String
+    val bypassScheduleInactiveNow: String
+    val bypassScheduleOvernightTag: String
+    val bypassScheduleAddRuleBtn: String
+    val bypassScheduleEditRuleTitle: String
+    val bypassScheduleNewRuleTitle: String
+    val bypassScheduleEmptyHint: String
+    val bypassScheduleDeleteBtn: String
+    val bypassScheduleSaveBtn: String
+    val bypassScheduleCancelBtn: String
+    val bypassModeShortDirect: String
+    val bypassModeShortSuspend: String
+    val bypassModeShortNormal: String
+    val bypassNormalFullTitle: String
+    val bypassNormalFullKeep: String
+    val bypassNormalFullDirect: String
+    val bypassNormalFullSuspend: String
+    val bypassScheduleTapTimeHint: String
+    val bypassScheduleResumeShort: String
+    val bypassScheduleOverlapWarn: String
+    val bypassScheduleSameTimeError: String
+    val bypassDetailNote: String
 
     // Settings: Backup & Restore
     val backupRestoreSection: String
@@ -817,13 +1271,550 @@ interface AppStrings {
     val backupRestoreSuccessPrefix: String
     val backupRestoreLocalOnlyNote: String
     val backupRestoreFailPrefix: String
+
+    // Feature #34: Keep Accessibility Permanently Enabled
+    val featKeepA11yTitle: String
+    val featKeepA11yDesc: String
+    val featKeepA11yLsposedHint: String
+    val keepA11yEditorTitle: String
+    val keepA11yAllTitle: String
+    val keepA11yAllDesc: String
+    val keepA11yAppsTitle: String
+    val keepA11yRebindTitle: String
+    val keepA11yRebindDesc: String
+    val keepA11yDetailNote: String
+
+    // Feature #35: Disable HDR / Ultra HDR / XDR Brightness Boost
+    val featDisableHdrBoostTitle: String
+    val featDisableHdrBoostDesc: String
+    val featDisableHdrBoostLsposedHint: String
+
+    // Feature #36: Randomize Lockscreen PIN Keypad
+    val featRandomPinTitle: String
+    val featRandomPinDesc: String
+    val featRandomPinLsposedHint: String
+    val featSafeMediaVolumeTitle: String
+    val featSafeMediaVolumeDesc: String
+    val featSafeMediaVolumeLsposedHint: String
+    val randomPinEditorTitle: String
+    val randomPinConfigSection: String
+    val randomPinShuffleOnWrongTitle: String
+    val randomPinShuffleOnWrongDesc: String
+    val randomPinAutoShuffleTitle: String
+    val randomPinAutoShuffleDesc: String
+    val randomPinAutoShuffleIntervalTitle: String
+    val randomPinAutoShuffleIntervalDesc: String
+    val randomPinNote: String
+    val featLsposedIslandDesc: String
+    val featLsposedIslandLsposedHint: String
+    val featLsposedIslandTitle: String
+    val featNotifGapFixDesc: String
+    val featNotifGapFixLsposedHint: String
+    val featNotifGapFixTitle: String
+    val featPowerMenuDesc: String
+    val featPowerMenuLsposedHint: String
+    val featPowerMenuTitle: String
+    val featSettingsHomeEntryDesc: String
+    val featSettingsHomeEntryLsposedHint: String
+    val featSettingsHomeEntryTitle: String
+    val featSignalStackDesc: String
+    val featSignalStackLsposedHint: String
+    val featSignalStackTitle: String
+    val featSysFontDesc: String
+    val featSysFontLsposedHint: String
+    val featSysFontTitle: String
+    val powerMenuBelowRebootDesc: String
+    val powerMenuBelowRebootTitle: String
+    val powerMenuHideSosDesc: String
+    val powerMenuHideSosTitle: String
+    val powerMenuLongPressDesc: String
+    val powerMenuLongPressTitle: String
+    val powerMenuNote: String
+    val powerMenuOptionsSection: String
+    val powerMenuSliderDesc: String
+    val powerMenuSliderTextTitle: String
+    val powerMenuSliderTitle: String
+    val powerMenuSpacingDesc: String
+    val powerMenuSpacingTitle: String
+    val sfActiveFontLabel: String
+    val sfApplySystemBtn: String
+    val sfApplyThisBtn: String
+    val sfApplyTypoBtn: String
+    val sfBuiltinSection: String
+    val sfDeleteBtn: String
+    val sfFixCjkPunctDesc: String
+    val sfFixCjkPunctTitle: String
+    val sfFixVnNfdDesc: String
+    val sfFixVnNfdTitle: String
+    val sfFontScaleLabel: String
+    val sfImportBtn: String
+    val sfInspectNfdFixed: String
+    val sfInspectNfdMissing: String
+    val sfInspectPunctFixed: String
+    val sfInspectPunctWide: String
+    val sfInspectStatic: String
+    val sfInspectVariable: String
+    val sfInspectVnOk: String
+    val sfLibraryEmpty: String
+    val sfLibrarySection: String
+    val sfLineHeightLabel: String
+    val sfNote: String
+    val sfPatchSection: String
+    val sfPreviewHint: String
+    val sfPreviewPatching: String
+    val sfPreviewSection: String
+    val sfResetPatchBtn: String
+    val sfResetTypoBtn: String
+    val sfRestoreDefaultBtn: String
+    val sfSbFontActivePrefix: String
+    val sfSbFontApplySelectedBtn: String
+    val sfSbFontEnableDesc: String
+    val sfSbFontEnableTitle: String
+    val sfScreenTitle: String
+    val sfSelectedTag: String
+    val sfSpaceWidthLabel: String
+    val sfStatusBarFontSection: String
+    val sfStatusSection: String
+    val sfSysFontScaleLabel: String
+    val sfSysWeightAdjLabel: String
+    val sfToastAppliedLive: String
+    val sfToastAppliedRoot: String
+    val sfToastFailedPrefix: String
+    val sfToastImportFailed: String
+    val sfToastImported: String
+    val sfToastPickFirst: String
+    val sfToastRestored: String
+    val sfToastSbFontApplied: String
+    val sfToastSbFontDisabled: String
+    val sfToastTypoApplied: String
+    val sfTypographySection: String
+    val sfVarWeightLabel: String
+    val sfVivoWeightLabel: String
+    val sfVivoWeightOnlyNote: String
+    val signalStackHideTypeDesc: String
+    val signalStackHideTypeTitle: String
+    val signalStackNote: String
+    val signalStackOptionsSection: String
+    val signalStackScaleDesc: String
+    val signalStackScaleTitle: String
+    val extinguishControlsSection: String
+    val extinguishEnableFirstToast: String
+    val extinguishFloatingBtnDesc: String
+    val extinguishFloatingBtnTitle: String
+    val extinguishGameCubeBtnDesc: String
+    val extinguishGameCubeBtnTitle: String
+    val extinguishModeBrightness: String
+    val extinguishModeDesc: String
+    val extinguishModePowerOff: String
+    val extinguishModeSection: String
+    val extinguishNote: String
+    val extinguishTestBtn: String
+    val extinguishTestToast: String
+    val extinguishTimerTitle: String
+    val extinguishTouchLockDesc: String
+    val extinguishTouchLockTitle: String
+    val extinguishWakeVolumeDesc: String
+    val extinguishWakeVolumeTitle: String
+    val featExtinguishDesc: String
+    val featExtinguishLsposedHint: String
+    val featExtinguishTitle: String
+    val featHideDeviceAdminsDesc: String
+    val featHideDeviceAdminsLsposedHint: String
+    val featHideDeviceAdminsTitle: String
+    val featHideRotationSuggestionDesc: String
+    val featHideRotationSuggestionLsposedHint: String
+    val featHideRotationSuggestionTitle: String
+    val featIslandAodMusicDesc: String
+    val featIslandAodMusicLsposedHint: String
+    val featIslandAodMusicTitle: String
+    val featIslandGlowDesc: String
+    val featIslandGlowLsposedHint: String
+    val featIslandGlowTitle: String
+    val featIslandSysEventsDesc: String
+    val featIslandSysEventsLsposedHint: String
+    val featIslandSysEventsTitle: String
+    val featLyricStripDesc: String
+    val featLyricStripLsposedHint: String
+    val featLyricStripTitle: String
+    val islandBgAlphaTitle: String
+    val islandBgEnableDesc: String
+    val islandBgEnableTitle: String
+    val islandBgNoImage: String
+    val islandBgPickBtn: String
+    val islandBgResetBtn: String
+    val islandBgResetToast: String
+    val islandBgSavedToast: String
+    val islandBgSection: String
+    val islandEdgeStyleAurora: String
+    val islandEdgeStyleComet: String
+    val islandEdgeStyleDualComets: String
+    val islandEdgeStyleMusicBeat: String
+    val islandEdgeStyleNeon: String
+    val islandEdgeStyleOff: String
+    val islandEdgeStylePrismCrystal: String
+    val islandEdgeStylePulse: String
+    val islandEdgeStyleRainbow: String
+    val islandGlowColorAuto: String
+    val islandGlowColorCustom: String
+    val islandGlowColorModeTitle: String
+    val islandGlowExpandedDesc: String
+    val islandGlowExpandedTitle: String
+    val islandGlowIntensityTitle: String
+    val islandGlowNote: String
+    val islandGlowSpeedTitle: String
+    val islandGlowStyleBreathing: String
+    val islandGlowStyleFlowing: String
+    val islandGlowStyleSection: String
+    val islandGlowStyleStatic: String
+    val islandGlowWidthTitle: String
+    val islandRingDefault: String
+    val islandRingNormal: String
+    val islandRingSection: String
+    val islandRingThick: String
+    val islandRingThicknessTitle: String
+    val islandRingThin: String
+    val islandSizeCompact: String
+    val islandSizeLarge: String
+    val islandSizeMedium: String
+    val islandSpeedFast: String
+    val islandSpeedNormal: String
+    val islandSpeedSlow: String
+    val islandSpotAlphaTitle: String
+    val islandSpotAurora: String
+    val islandSpotAuroraCurtains: String
+    val islandSpotExpandedDesc: String
+    val islandSpotExpandedTitle: String
+    val islandSpotHoloPrism: String
+    val islandSpotLaserBeam: String
+    val islandSpotLiquidWave: String
+    val islandSpotMusicGlow: String
+    val islandSpotMusicWave: String
+    val islandSpotNebula: String
+    val islandSpotOnlyMusicDesc: String
+    val islandSpotOnlyMusicTitle: String
+    val islandSpotOpal: String
+    val islandSpotPrismMist: String
+    val islandSpotSection: String
+    val islandSpotSizeTitle: String
+    val islandSpotSolarFlare: String
+    val islandSpotSpeedTitle: String
+    val islandSpotStardust: String
+    val islandSpotSunset: String
+    val islandSysBluetoothDesc: String
+    val islandSysBluetoothTitle: String
+    val islandSysChargingDesc: String
+    val islandSysChargingTitle: String
+    val islandSysEventsNote: String
+    val islandSysEventsSection: String
+    val islandSysFlashlightDesc: String
+    val islandSysFlashlightTitle: String
+    val islandSysPrivacyDesc: String
+    val islandSysPrivacyTitle: String
+    val lyricStripDualLineDesc: String
+    val lyricStripDualLineTitle: String
+    val lyricStripFontTitle: String
+    val lyricStripHideLandDesc: String
+    val lyricStripHideLandTitle: String
+    val lyricStripNote: String
+    val lyricStripOffsetYTitle: String
+    val lyricStripOnlineDesc: String
+    val lyricStripOnlineTitle: String
+    val lyricStripOpacityTitle: String
+    val lyricStripOptionsSection: String
+    val lyricStripSyncOffsetTitle: String
+    val bypassLinkNativeDesc: String
+    val bypassLinkNativeTargetDesc: String
+    val bypassLinkNativeTargetTitle: String
+    val bypassLinkNativeTitle: String
+    val catIsland: String
+    val ctsVoiceMatchUnlockDesc: String
+    val ctsVoiceMatchUnlockTitle: String
+    val featMusicCoverFlipDesc: String
+    val featMusicCoverFlipLsposedHint: String
+    val featMusicCoverFlipTitle: String
+    val featPkgInstDesc: String
+    val featPkgInstLsposedHint: String
+    val featPkgInstTitle: String
+    val featuresSwitchToGridDesc: String
+    val featuresSwitchToListDesc: String
+    val hideDeviceAdminsAppsDesc: String
+    val hideDeviceAdminsAppsSection: String
+    val hideDeviceAdminsAppsTitle: String
+    val hideDeviceAdminsEditorTitle: String
+    val hideDeviceAdminsNote: String
+    val islandCallsDesc: String
+    val islandCallsTitle: String
+    val islandDownloadBlacklistDesc: String
+    val islandDownloadBlacklistTitle: String
+    val islandDownloadExitAnimDesc: String
+    val islandDownloadExitAnimTitle: String
+    val islandDownloadPercentOutsideDesc: String
+    val islandDownloadPercentOutsideTitle: String
+    val islandDownloadsDesc: String
+    val islandDownloadsTitle: String
+    val islandExpandAllDesc: String
+    val islandExpandAllTitle: String
+    val islandExpandAppsDesc: String
+    val islandExpandAppsTitle: String
+    val islandGestureSection: String
+    val islandMusicBlacklistDesc: String
+    val islandMusicBlacklistTitle: String
+    val islandMusicLockscreenDesc: String
+    val islandMusicLockscreenTitle: String
+    val islandRecordingDesc: String
+    val islandRecordingTitle: String
+    val islandSpringBounceTitle: String
+    val islandSpringSpeedTitle: String
+    val islandSwipeSensitivityDesc: String
+    val islandSwipeSensitivityTitle: String
+    val islandSwipeSwitchDesc: String
+    val islandSwipeSwitchTitle: String
+    val islandSystemAppsDesc: String
+    val islandSystemAppsTitle: String
+    val islandTaxiDesc: String
+    val islandTaxiTitle: String
+    val islandTimersDesc: String
+    val islandTimersTitle: String
+    val sbCpuFreqRefreshTitle: String
+    val sbCpuRefreshTitle: String
+    val sbGpuRefreshTitle: String
+    val sbMarqueeShowInGameDesc: String
+    val sbMarqueeShowInGameTitle: String
+    val sbMarqueeShowLandscapeDesc: String
+    val sbMarqueeShowLandscapeTitle: String
+    val sbPowerRefreshTitle: String
+    val sbTempRefreshTitle: String
+    val themeStudioDesc: String
+    val themeStudioOpenBtn: String
+    val themeStudioResetBtn: String
+    val themeStudioResetConfirmMsg: String
+    val themeStudioResetConfirmTitle: String
+    val themeStudioResetDoneToast: String
+    val themeStudioTitle: String
+    val tsAddStickerBtn: String
+    val tsBgActiveDynamic: String
+    val tsBgActivePhoto: String
+    val tsBgBlurLabel: String
+    val tsBgCropBtn: String
+    val tsBgMediaSection: String
+    val tsBgNone: String
+    val tsBgScrimLabel: String
+    val tsCardAlphaLabel: String
+    val tsClearBgBtn: String
+    val tsClearHeroBtn: String
+    val tsColorSpec2021: String
+    val tsColorSpec2025: String
+    val tsColorSpecSection: String
+    val tsCropDialogTitleBg: String
+    val tsCropDialogTitleHero: String
+    val tsCropHint: String
+    val tsCropPosXLabel: String
+    val tsCropPosYLabel: String
+    val tsCropPresetBottom: String
+    val tsCropPresetCenter: String
+    val tsCropPresetLeft: String
+    val tsCropPresetRight: String
+    val tsCropPresetTop: String
+    val tsCropZoomLabel: String
+    val tsCustomHomeTitleHint: String
+    val tsCustomHomeTitleLabel: String
+    val tsDynamicMuteDesc: String
+    val tsDynamicMuteTitle: String
+    val tsDynamicSpeedLabel: String
+    val tsExportSuccessFmt: String
+    val tsExportThemeBtn: String
+    val tsExtractBgColorDesc: String
+    val tsExtractBgColorTitle: String
+    val tsExtractNowBtn: String
+    val tsExtractedSwatchesLabel: String
+    val tsFeaturesGridDesc: String
+    val tsFeaturesGridTitle: String
+    val tsFloatingBarDesc: String
+    val tsFloatingBarTitle: String
+    val tsHeroCropBtn: String
+    val tsHeroMediaSection: String
+    val tsHeroScrimLabel: String
+    val tsHeroTextSection: String
+    val tsHideHomeDecorDesc: String
+    val tsHideHomeDecorTitle: String
+    val tsHideHomeSubtitleDesc: String
+    val tsHideHomeSubtitleTitle: String
+    val tsImportSuccessFmt: String
+    val tsImportThemeBtn: String
+    val tsIncludeVideoDesc: String
+    val tsIncludeVideoTitle: String
+    val tsKeyColorAuto: String
+    val tsKeyColorCustomBtn: String
+    val tsKeyColorSection: String
+    val tsMediaErrorPrefix: String
+    val tsMediaPickedToast: String
+    val tsPackageDesc: String
+    val tsPackageSection: String
+    val tsPaletteStyleSection: String
+    val tsPickDynamicBgBtn: String
+    val tsPickHeroBannerBtn: String
+    val tsPickHeroDynamicBtn: String
+    val tsPickStaticBgBtn: String
+    val tsPreviewAccentBtn: String
+    val tsPreviewBadge: String
+    val tsPreviewCardSubtitle: String
+    val tsPreviewCardTitle: String
+    val tsPreviewStickerHint: String
+    val tsPureBlackDesc: String
+    val tsPureBlackTitle: String
+    val tsPureMiuixChip: String
+    val tsShowBadgesDesc: String
+    val tsShowBadgesTitle: String
+    val tsStickerCenterBtn: String
+    val tsStickerDeleteBtn: String
+    val tsStickerOpacityLabel: String
+    val tsStickerRemoveBgBtn: String
+    val tsStickerRestoreBgBtn: String
+    val tsStickerRotationLabel: String
+    val tsStickerSizeLabel: String
+    val tsStickersEmpty: String
+    val tsStickersSection: String
+    val tsTabBackground: String
+    val tsTabColors: String
+    val tsTabHomeCard: String
+    val tsTabLayout: String
+    val tsTabPackage: String
+    val tsTextColorCustomBtn: String
+    val tsTextColorDesc: String
+    val tsTextColorSection: String
+    val tsVideoEngineExo: String
+    val tsVideoEngineNative: String
+    val tsVideoEngineTitle: String
+    val uiStyleDesc: String
+    val uiStyleMaterial: String
+    val uiStyleMiuix: String
+    val uiStyleTitle: String
+    val featLauncherGenieTitle: String get() = "Genie App Animation (Liquid Warp)"
+    val featLauncherGenieDesc: String get() = "Enables hardware GPU Genie warp animation when opening and closing desktop apps on OriginOS 5 & 6."
+    val featLauncherGenieLsposedHint: String get() = "Requires LSPosed • Scope: OriginOS Launcher (com.bbk.launcher2)"
+    val genieStyleSection: String get() = "Animation Style & Triggers"
+    val genieStyleTitle: String get() = "Deform Curve Style"
+    val genieStyleAuto: String get() = "Auto (Pinch Toward Icon)"
+    val genieStyleBottom: String get() = "Bottom Pinch (macOS Genie \\_/)"
+    val genieStyleTop: String get() = "Top Pinch (/‾\\)"
+    val genieStyleSfLiquid: String get() = "OriginOS 6 Liquid Mesh"
+    val genieOnOpenTitle: String get() = "Apply on App Open"
+    val genieOnOpenDesc: String get() = "Unfold app windows with liquid Genie warp from the icon."
+    val genieOnCloseTitle: String get() = "Apply on App Close"
+    val genieOnCloseDesc: String get() = "Suck app windows smoothly into the icon when returning home."
+    val genieKeepBlurTitle: String get() = "Keep Dynamic Motion Blur"
+    val genieKeepBlurDesc: String get() = "Combine SurfaceFlinger deform mesh with live transition blur."
+    val genieTuningSection: String get() = "Physics Tuning"
+    val geniePreviewSection: String get() = "Live Preview"
+    val geniePreviewTapHint: String get() = "Tap preview to replay • updates live with all 5 sliders"
+    val geniePresetsSection: String get() = "Quick Presets"
+    val geniePresetGentle: String get() = "Gentle"
+    val geniePresetStandard: String get() = "Standard"
+    val geniePresetSnappy: String get() = "Snappy"
+    val geniePresetExpressive: String get() = "Bold"
+    val genieIntensityTitle: String get() = "Bend / Trapezoid Intensity"
+    val genieStretchTitle: String get() = "Flight Stretch"
+    val genieThrowHeightTitle: String get() = "Swipe-Up Throw Height"
+    val genieCornerRadiusTitle: String get() = "Corner Radius"
+    val genieStiffnessTitle: String get() = "Spring Speed / Stiffness"
+    val genieForceStopLauncher: String get() = "Force Stop OriginOS Launcher (com.bbk.launcher2)"
+    val genieNote: String get() = "Uses hardware SurfaceFlinger projective Genie rendering on OriginOS 5 & 6 at full 120fps with dynamic R8 discovery. Changes apply immediately; if you just granted Launcher scope, tap Force Stop Launcher once."
+    val featCorePatchTitle: String get() = "Package Signature Patch (CorePatch)"
+    val featCorePatchDesc: String get() = "Bypass APK signature verification, downgrade restrictions, digest mismatch, minSdk, and Play Protect verifier on OriginOS 5 & 6."
+    val featCorePatchLsposedHint: String get() = "Requires System Framework (system) scope in LSPosed. Changes apply immediately."
+    val cpSignatureSection: String get() = "Signature & Downgrade Bypasses"
+    val cpDowngradeTitle: String get() = "Bypass App Downgrade"
+    val cpDowngradeDesc: String get() = "Allow installing an older version over a newer installed version."
+    val cpVerificationTitle: String get() = "Bypass APK Signature Verification"
+    val cpVerificationDesc: String get() = "Allow installing APKs with modified contents or invalid signatures."
+    val cpDigestTitle: String get() = "Bypass Different Signature Reinstall"
+    val cpDigestDesc: String get() = "Allow installing over an existing app signed with a different key."
+    val cpExactSigTitle: String get() = "Bypass Split APK Exact Signature Match"
+    val cpExactSigDesc: String get() = "Allow base and split APKs to use mismatched signatures."
+    val cpUsePrevSigTitle: String get() = "Use Previous Installed Signatures (Caution)"
+    val cpUsePrevSigDesc: String get() = "Adopt the existing app's signing certificates during replacement. Enable only when needed."
+    val cpSharedUserTitle: String get() = "Bypass Shared User Verification"
+    val cpSharedUserDesc: String get() = "Allow packages sharing a sharedUserId to use different signing certificates."
+    val cpInstallChecksSection: String get() = "Installation & Runtime Restrictions"
+    val cpMinSdkTitle: String get() = "Bypass Minimum SDK Version Check"
+    val cpMinSdkDesc: String get() = "Allow installing APKs whose minSdkVersion exceeds the current Android API level."
+    val cpArscAlignTitle: String get() = "Bypass resources.arsc Alignment Check"
+    val cpArscAlignDesc: String get() = "Allow APKs with compressed or non-4-byte-aligned resources.arsc."
+    val cpDisableVerifierTitle: String get() = "Disable Package Verification Agent"
+    val cpDisableVerifierDesc: String get() = "Skip Google Play Protect / system verifier scans during APK installation."
+    val cpDisableDevVerifTitle: String get() = "Disable Developer Verification (Android 16+)"
+    val cpDisableDevVerifDesc: String get() = "Skip developer identity verification on newer Android 16+ builds."
+    val cpHiddenApiSysAppTitle: String get() = "Allow Hidden APIs for Modified System Apps"
+    val cpHiddenApiSysAppDesc: String get() = "Prevent hidden-API crashes on system apps whose platform signature changed."
+    val cpDisableAdbRestrictTitle: String get() = "Disable OriginOS ADB Install Restrictions"
+    val cpDisableAdbRestrictDesc: String get() = "Skip Vivo's ADB install and uninstall verification prompts."
+    val cpBypassBlocklistTitle: String get() = "Bypass OriginOS Installation Blocklist"
+    val cpBypassBlocklistDesc: String get() = "Bypass Vivo's local/cloud install blacklists and CoreAppsGuard restrictions (-201/-903/-904/-909/-910)."
+    val cpNote: String get() = "Clean-room AOSP PackageManager patch for OriginOS 5 & 6 (system scope). Disable any standalone CorePatch module in LSPosed to avoid duplicate hooks. Toggles take effect immediately without rebooting."
+    val featInstallerLockerTitle: String get() = "Installer Locker"
+    val featInstallerLockerDesc: String get() = "Lock APK installation, Session installs (CONFIRM_INSTALL), and optional uninstall requests to your preferred installer."
+    val featInstallerLockerLsposedHint: String get() = "Requires System Framework (system) scope in LSPosed. Works system-wide without selecting individual apps."
+    val ilTargetSection: String get() = "Target Installer (Tap to Select • Long-Press to Force Component)"
+    val ilSystemDefaultTitle: String get() = "System Default"
+    val ilSystemDefaultDesc: String get() = "Use the system default installer"
+    val ilNoInstallersFound: String get() = "No APK installer apps detected on this device."
+    val ilOptionsSection: String get() = "Redirect Options"
+    val ilInterceptSessionTitle: String get() = "Intercept Session Installs (CONFIRM_INSTALL)"
+    val ilInterceptSessionDesc: String get() = "Redirect modern PackageInstaller.Session confirmation dialogs (split APKs / app stores)."
+    val ilInterceptUninstallTitle: String get() = "Redirect Uninstall Requests"
+    val ilInterceptUninstallDesc: String get() = "Forward ACTION_DELETE and ACTION_UNINSTALL_PACKAGE requests to the locked installer."
+    val ilForceComponentTitle: String get() = "Force Explicit Activity Component"
+    val ilForceComponentDesc: String get() = "Specify the installer's Activity class directly to bypass apps that hardcode the system installer."
+    val ilFixUriPermTitle: String get() = "Auto-Grant URI Read Permission (Android 14–16)"
+    val ilFixUriPermDesc: String get() = "Add FLAG_GRANT_READ_URI_PERMISSION when redirecting APK URIs to prevent path permission errors."
+    val ilNote: String get() = "Clean-room system_server installer router for OriginOS 5 & 6. Automatically falls back to the stock installer if the selected app is uninstalled or doesn't handle an action. Disable standalone InxLocker in LSPosed to avoid conflicts."
+    // Build 211 additions (default getters; localized overrides live in locale objects)
+    val crtSpeedOffTitle: String get() = "Screen-off speed"
+    val crtSpeedOffDesc: String get() = "Duration of the CRT animation when the screen turns off."
+    val crtSpeedOnTitle: String get() = "Screen-on speed"
+    val crtSpeedOnDesc: String get() = "Duration of the CRT animation when the screen turns on."
+    val crtChromaTitle: String get() = "Chromatic aberration"
+    val crtChromaDesc: String get() = "Strength of the RGB colour split around the CRT beam and lines. 0 disables it."
+    val crtChromaLow: String get() = "Off"
+    val crtChromaHigh: String get() = "Strong"
+    val volumePanelSettingsTitle: String get() = "Volume panel settings"
+    val volumePanelSettingsDesc: String get() = "Safe media volume unlock and Android volume panel live here."
+    val powerMenuHubTitle: String get() = "Power menu"
+    val powerMenuHubDesc: String get() = "Android power menu and Power Menu+ (Soft Reboot) live here."
+    val featVolteVowifiTitle: String get() = "Unlock VoLTE/VoWiFi"
+    val featVolteVowifiDesc: String get() = "Forces VoLTE and Wi-Fi Calling (VoWiFi) switches to appear and stay enabled even when the carrier configuration hides them."
+    val featVolteVowifiLsposedHint: String get() = "Requires LSPosed • Scope: Settings (com.android.settings)"
+    val volumeUnlockToggleTitle: String get() = "Unlock safe media volume"
+    val powerMenuAospToggleTitle: String get() = "Android power menu"
+    val powerMenuPlusRowDesc: String get() = "Open Power Menu+ settings (Soft Reboot slider, long-press reboot, Hide SOS)."
+    val volumePowerRestartNote: String get() = "After changing the Android panel/power menu, restart SystemUI or reboot the phone."
+    val featureOpenSettings: String get() = "Open settings"
 }
 
 object VietnameseStrings : AppStrings {
-    override val appName = "OriginHooks"
+    override val appName = "OriginHooks Fork"
     override val tabHome = "Trang chủ"
     override val tabFeatures = "Tính năng"
     override val tabSettings = "Cài đặt"
+    override val tabExtras = "Khác"
+    override val extrasAppsSection = "Ứng dụng bổ trợ (APK)"
+    override val extrasModulesSection = "Module TempRoot (ZIP)"
+    override val extrasPurposeSection = "Công dụng & Lưu ý"
+    override val extrasDownloadSection = "Liên kết & Tải xuống"
+    override val extrasGithubLinkLabel = "Liên kết GitHub"
+    override val extrasDownloadBtn = "Tải xuống từ GitHub"
+    override val extrasDownloadingBtn = "Đang tải xuống..."
+    override val extrasOpenBrowserBtn = "Mở liên kết trên trình duyệt"
+    override val extrasDownloadSuccess = "Đã tải vào Download/"
+    override val extrasDownloadFailed = "Tải xuống thất bại"
+    override val extrasApkBadge = "APK · GitHub"
+    override val extrasModuleBadge = "Module ZIP"
+    override val extrasGameCubeTitle = "GameCube Unlock by Koskori"
+    override val extrasGameCubeSubtitle = "Mở khóa MONSTER+, nội suy khung hình, VSR & chống bóp nhiệt"
+    override val extrasGameCubeDesc = "Module LSPosed chuyên dụng cho máy vivo / iQOO chạy OriginOS 5 & 6. Hỗ trợ mở khóa chế độ MONSTER+, nội suy khung hình (MEMC), siêu độ phân giải (VSR), SuperGyro, bảng điều khiển GPU, hồ sơ riêng theo từng game và chống bóp nhiệt đa tầng (System / GameWatch / PEM)."
+    override val extrasGameCubeNote = "Phiên bản 0.1.42 (PD2463 v2 · ~5.2 MB). Bấm tải xuống để tải tệp APK trực tiếp từ GitHub về máy, cài đặt và bật trong LSPosed (tích GameCube, GameWatch, Khung hệ thống, PEM).\n\n• Hướng dẫn bật Chế độ nâng cao (Bypass): Mở GameCube Unlock và nhấn nhiều lần vào tên tác giả để mở khóa Chế độ nâng cao, sau đó bật chế độ Bypass.\n• Lưu ý: Tính năng có thể không tương thích với tất cả các dòng máy."
+    override val extrasCompanionApkLabel = "Ứng dụng đi kèm (APK · GitHub)"
+    override val extrasDownloadCompanionApkBtn = "Tải xuống APK đi kèm từ GitHub"
     override val refresh = "Làm mới"
     override val back = "Quay lại"
     override val applyNow = "Áp dụng ngay (không cần buộc dừng)"
@@ -870,6 +1861,17 @@ object VietnameseStrings : AppStrings {
     override val hookStatusNeedLsposed = "Cần kích hoạt OriginHooks trong LSPosed trước khi bật."
     override val hookStatusMissingScopePrefix = "Chưa bật phạm vi trong LSPosed:"
     override val featureInfoBtnDesc = "Thông tin tính năng"
+    override val featurePreviewBtn = "Xem trước"
+    override val featurePreviewHint = "Ảnh chụp/video minh họa tính năng này."
+    override val featurePreviewLoading = "Đang tải xem trước…"
+    override val featurePreviewEmptyTitle = "Chưa có xem trước"
+    override val featurePreviewEmptyDesc = "Thêm ảnh hoặc video ngắn vào assets/previews/{id}/ (ví dụ 1.webp, 2.png, preview.mp4)."
+    override val featurePreviewScreenshot = "Ảnh chụp"
+    override val featurePreviewVideo = "Video"
+    override val featurePreviewNoScreenshot = "Chưa có ảnh chụp cho tính năng này."
+    override val featurePreviewVideoError = "Không thể tải video xem trước."
+    override val featurePreviewImageError = "Không thể tải ảnh xem trước."
+    override val featurePreviewAutoCaption = "Minh họa tự động — xem trước trực tiếp"
     override val futureExtensibleNote = "Bấm vào từng dòng để tùy chỉnh riêng."
     override val filterAll = "Tất cả"
     override val filterEnabled = "Đang bật"
@@ -877,7 +1879,10 @@ object VietnameseStrings : AppStrings {
     override val catSystemNetwork = "Hệ thống & Mạng"
     override val catCnRestrictions = "Gỡ giới hạn ROM CN"
     override val catGesturesAi = "Cử chỉ & AI"
+    override val catGames = "Trò chơi"
+    override val catCharging = "Sạc"
     override val featureSearchHint = "Tìm tính năng hoặc gói đích..."
+    override val featureSearchNoResults = "Không tìm thấy tính năng"
     override val featureSearchBtnDesc = "Tìm kiếm tính năng"
     override val featureNoMatch = "Không có tính năng nào phù hợp."
 
@@ -945,7 +1950,10 @@ object VietnameseStrings : AppStrings {
     override val actionForceStopOta = "Buộc dừng Cập nhật hệ thống"
     override val actionForceStopSystemUi = "Buộc dừng Giao diện hệ thống (SystemUI)"
     override val actionForceStopSentPrefix = "Đã buộc dừng:"
+    override val actionRestartMusicWidget = "Khởi động lại MusicWidget (com.vivo.musicwidgetmix)"
     override val actionForceStopFallbackToast = "Chưa cấp phạm vi system — đã mở Thông tin ứng dụng để bạn bấm Buộc dừng."
+    override val actionRestartGameCube = "Khởi động lại GameCube (buộc dừng)"
+    override val actionRestartInstaller = "Khởi động lại Trình cài đặt gói"
     override val actionLiveEffectBtn = "Áp dụng tức thì (không cần buộc dừng)"
     override val actionLiveEffectDialogTitle = "Không cần buộc dừng hay khởi động lại"
     override val bgNetLiveEffectDialogMsg = "Tính năng này can thiệp trực tiếp trong bộ nhớ system_server và có hiệu lực ngay lập tức khi bạn gạt bật/tắt công tắc. Bạn không cần buộc dừng ứng dụng nào và cũng không cần khởi động lại máy."
@@ -1146,6 +2154,8 @@ object VietnameseStrings : AppStrings {
     override val wbOptionsSection = "Tùy chỉnh hiển thị"
     override val wbShowExitBtnTitle = "Hiện nút \"Thoát khỏi bàn làm việc\""
     override val wbShowExitBtnDesc = "Giữ nút thoát nhanh ở góc trên bên phải (tắt nếu muốn gọn màn hình — vẫn thoát được qua thanh trên đầu cửa sổ)."
+    override val wbKeepSideAppsTitle = "Giữ app thanh bên chạy ngầm (Multi-Resume)"
+    override val wbKeepSideAppsDesc = "Ngăn hệ thống tự tạm dừng (ForceInvisible) các ứng dụng ở cột bên/hàng trên khi bạn chuyển sang ứng dụng khác trong Bàn làm việc."
     override val wbQuickActionsSection = "Truy cập nhanh"
     override val wbLaunchNowBtn = "Mở Bàn làm việc Origin ngay"
     override val wbPinShortcutBtn = "Tạo lối tắt ngoài màn hình chính"
@@ -1191,7 +2201,9 @@ object VietnameseStrings : AppStrings {
     override val multiFfLimitDesc = "Chọn số cửa sổ nhỏ được mở song song trên màn hình (từ 2 đến 10)."
     override val multiFfPadBoundsTitle = "Kích thước cửa sổ rộng kiểu máy tính bảng"
     override val multiFfPadBoundsDesc = "Làm khung cửa sổ nhỏ mặc định rộng rãi hơn khi mở."
-    override val multiFfDetailNote = "Hỗ trợ cả OriginOS 5 và OriginOS 6. Sau khi khởi động lại mềm 1 lần đầu, mọi thay đổi giới hạn hoặc kích thước đều có hiệu lực ngay."
+    override val multiFfMiniGridTitle = "Tự căn chỉnh cửa sổ nhỏ theo lưới 3 cột"
+    override val multiFfMiniGridDesc = "Tự xếp gọn cửa sổ nhỏ theo hàng Phải → Giữa → Trái và nhớ đúng vị trí từng ô khi phóng to rồi thu gọn lại."
+    override val multiFfDetailNote = "Hỗ trợ cả OriginOS 5 và OriginOS 6. Sau khi khởi động lại mềm 1 lần đầu, mọi thay đổi giới hạn, kích thước hoặc tự căn chỉnh đều có hiệu lực ngay."
 
     override val featPrivacyTitle = "Tắt dịch vụ thu thập dữ liệu Vivo"
     override val featPrivacyDesc = "Tắt các dịch vụ đo lường, gửi báo cáo và chạy ngầm không cần thiết của Vivo nội địa để máy nhẹ hơn, mát hơn — có thể bật lại bất cứ lúc nào."
@@ -1291,6 +2303,7 @@ object VietnameseStrings : AppStrings {
     override val aboutSection = "Thông tin"
     override val authorSection = "Tác giả"
     override val authorLabel = "Tác giả"
+    override val authorForkLabel = "Tác giả Fork"
     override val telegramLabel = "Telegram"
     override val versionTitle = "Phiên bản"
     override val modularTitle = "Kiến trúc mở rộng"
@@ -1322,7 +2335,7 @@ object VietnameseStrings : AppStrings {
     override val updateDownloadBtn = "Tải về"
     override val creditsSection = "Cảm ơn & Ghi công"
     override val creditsIntro = "Xin cảm ơn các dự án mã nguồn mở, module và cộng đồng đã truyền cảm hứng & đóng góp kỹ thuật cho OriginHooks:"
-    override val creditsList = "• OriginCTS (bonelag) — Circle to Search, Live Translate & Overlay Opacity\n• MiCTS — Kích hoạt CTS & giả lập Pixel\n• FCMFix — Khắc phục thông báo đẩy FCM\n• FuckWB — Mở khóa Bàn làm việc Origin\n• NeOrigin (nefanizzz) — Đảo Nguyên Tử SuperX & Trình phát nhạc bên thứ 3\n• Vivo Tool & Mooga — Đa cửa sổ nổi, chặn thông báo & kiểm soát quyền riêng tư\n• Miuix (YuKongA), DexKit (LuckyPray), libxposed API 102"
+    override val creditsList = "• OriginCTS (bonelag) — Circle to Search & Live Translate\n• MiCTS — Kích hoạt CTS & giả lập Pixel\n• FCMFix — Khắc phục thông báo đẩy FCM\n• FuckWB — Mở khóa Bàn làm việc Origin\n• NeOrigin (nefanizzz) — Đảo Nguyên Tử SuperX & Trình phát nhạc bên thứ 3\n• Vivo Tool & Mooga — Đa cửa sổ nổi, chặn thông báo & kiểm soát quyền riêng tư\n• Miuix (YuKongA), DexKit (LuckyPray), libxposed API 102\n• bmquang (@bmquang) — cộng đồng đóng góp hiệu ứng & hoạt ảnh tùy biến\n• Kishicaisei (@Kishicaisei) — Ultra Game Mode Plus"
     override val tempRootSection = "TempRoot"
     override val tempRootEntryTitle = "Module TempRoot"
     override val tempRootEntryDesc = "Triển khai các module bổ sung vào /data/adb/modules (yêu cầu quyền su)"
@@ -1335,9 +2348,41 @@ object VietnameseStrings : AppStrings {
     override val tempRootSuUnchecked = "Chưa kiểm tra"
     override val tempRootCheckingBtn = "Đang yêu cầu quyền su..."
     override val tempRootRequestSuBtn = "Kiểm tra / Yêu cầu quyền su"
-    override val tempRootListSection = "Danh sách module"
+    override val tempRootListSection = "Danh sách module tích hợp"
     override val tempRootPlaceholderTitle = "Chưa có gói module nào được nạp"
     override val tempRootPlaceholderDesc = "Khu vực này đã sẵn sàng để triển khai các tệp module bạn cung cấp vào /data/adb/modules sau khi bạn cấp quyền su."
+    override val tempRootManagerLabel = "Trình quản lý root"
+    override val tempRootManagerUnknown = "Chưa xác định"
+    override val tempRootManagerFallback = "TempRoot (giải nén trực tiếp)"
+    override val tempRootInstalledBadge = "Đã cài"
+    override val tempRootDeployBtn = "Triển khai trực tiếp"
+    override val tempRootDeployingBtn = "Đang triển khai..."
+    override val tempRootExportBtn = "Xuất ZIP vào Download"
+    override val tempRootExportingBtn = "Đang xuất..."
+    override val tempRootDeploySuccess = "Triển khai thành công! Khởi động lại (hoặc Soft Reboot) để kích hoạt."
+    override val tempRootDeployFailed = "Triển khai thất bại — xem nhật ký bên dưới."
+    override val tempRootExportSuccess = "Đã xuất vào Download/"
+    override val tempRootExportFailed = "Xuất file ZIP thất bại"
+    override val tempRootLogSection = "Nhật ký thao tác"
+    override val tempRootClearLogBtn = "Xóa log"
+    override val tempRootModVrKillerTitle = "Vô hiệu hóa vr.ko (vr.ko Killer)"
+    override val tempRootModVrKillerDesc = "Vô hiệu hóa module nhân chống root vr.ko trên máy vivo/iQOO (rất hữu ích khi dùng TempRoot). Tự động chạy sau khi TempRoot hoặc khởi động lại mềm để gỡ đầu dò sys_exit, kèm bảng điều khiển WebUI tiếng Việt."
+    override val tempRootModVrKillerNote = "Tác giả: 404Neko • Kernel Android 12–17 (5.10 – 6.18) • Đã Việt hóa"
+    override val tempRootModV4aTitle = "ViPER4Android RE (AIDL · Bản vá vivo/iQOO)"
+    override val tempRootModV4aDesc = "Bộ xử lý hiệu ứng âm thanh ViPER4Android RE dành cho Android 15+ (AIDL Audio HAL) với bản vá tương thích vivo/iQOO. Tự động vá cấu hình audio_effects, khai báo viper.control và áp dụng SELinux cho KernelSU / APatch / Magisk."
+    override val tempRootModV4aNote = "Yêu cầu Android 15+ (AIDL) • Cần cài kèm app ViPER4Android • Đã Việt hóa"
+    override val tempRootModChargeBoostTitle = "Charge Boost cho iQOO Neo (V2463A / V2425A)"
+    override val tempRootModChargeBoostDesc = "Tăng tốc sạc an toàn cho iQOO Neo 10 Pro+ (V2463A) và iQOO Neo 10 (V2425A, Snapdragon 8 Gen 3, pin đôi 120W): can thiệp USER_IBAT qua pmic-votable, giữ nguyên toàn bộ lớp bảo vệ phần cứng DCHG_FCC, khóa trần DT 11500mA và bảo vệ nhiệt kép (bo mạch 45–52°C, pin 40.5–43.5°C). Tự nhận diện máy để cài đúng gói module."
+    override val tempRootModChargeBoostNote = "Chỉ dành cho V2463A / V2425A • An toàn TempRoot (skip_mount) • WebUI Tiếng Việt / English"
+    override val tempRootModThermalTitle = "Tắt điều khiển nhiệt & Mở khóa xung CPU/GPU"
+    override val tempRootModThermalDesc = "Bản v2.9.12-unlock (@huyzxr) cho OriginOS 5/6: tích hợp WebUI đa ngôn ngữ (VI/EN/ZH/RU) với 7 công tắc bật/tắt hoàn tác tức thì, khóa trạng thái nhiệt Android chống tụt FPS khi nóng, giữ đúng xung CPU/GPU tự chỉnh (3C/Scene/FKM), tắt dịch vụ nhiệt/PEM/RSC FAS và sửa triệt để lỗi chạy trùng 2 tiến trình nền trên TempRoot (SIGKILL + .daemon.lock)."
+    override val tempRootModThermalNote = "OriginOS 5/6 • WebUI đa ngôn ngữ & 7 công tắc • Khóa nhiệt chống tụt FPS • TempRoot Safe\n\n• Lưu ý: Mở WebUI ngay trong KernelSU/SukiSU/APatch để bật/tắt từng mục; nên dùng 3C CPU Manager để quản lý xung CPU/GPU.\n• Khuyến nghị gắn sò lạnh tản nhiệt nếu chơi game nặng ở mức xung tối đa."
+    override val tempRootModSmartThermalMonsterTitle = "SmartThermal Monster Unlock (iQOO Neo 10)"
+    override val tempRootModSmartThermalMonsterDesc = "Chỉ dành cho iQOO Neo 10 (PD2425). Mở khóa trần CPU/GPU theo kiểu thích ứng (không khóa xung cố định) và tắt giới hạn nhiệt/độ sáng/FPS chỉ khi ở chế độ Monster (power_save_type 5-8) trong game đã chọn Ultra. Chế độ Cân bằng/Tiết kiệm pin giữ nguyên stock. Vẫn giữ bảo vệ phần cứng pin/PMIC. Tự khôi phục stock khi pin >= 55°C hoặc CPU >= 108°C. Hỗ trợ OriginOS 6/7 mang tính thử nghiệm."
+    override val tempRootModSmartThermalMonsterNote = "Chỉ iQOO Neo 10 (PD2425) • OriginOS 5 ổn định, OriginOS 6/7 thử nghiệm • Chỉ kích hoạt ở Monster mode (Ultra Game Mode) • Dùng có rủi ro"
+    override val tempRootModAntiMagicaTitle = "Sửa lỗi treo Manager khi TempRoot (Anti-Magica)"
+    override val tempRootModAntiMagicaDesc = "Bỏ qua lệnh late-load --magica (khởi động lại adbd) khi kernelsu.ko đã nạp sẵn, khắc phục lỗi đơ app hoặc tự khởi động lại máy khi mở trình quản lý lúc dùng TempRoot. Tự động hỗ trợ đa Manager (KernelSU, FinaSU, Baku, KSU-Next, SukiSU...)."
+    override val tempRootModAntiMagicaNote = "Tác giả: NeFaniZzz • Nâng cấp đa Manager • Tự khôi phục khi gỡ • Đã Việt hóa"
 
     override val featStrongAuthTitle = "Tùy chỉnh hạn nhập lại mật khẩu (3 ngày)"
     override val featStrongAuthDesc = "Thay đổi chu kỳ 3 ngày bắt nhập lại mật khẩu mở khóa (1–365 ngày) hoặc cho phép dùng vân tay sau khi khởi động lại mềm."
@@ -1377,13 +2422,118 @@ object VietnameseStrings : AppStrings {
     override val recentsStealthProtectDesc = "Giữ các ứng dụng đã chọn không bị đóng khi bạn bấm nút Xóa tất cả ở màn hình đa nhiệm (bạn vẫn có thể bấm Buộc dừng trong Cài đặt nếu muốn)."
     override val recentsStealthDetailNote = "Hỗ trợ cả OriginOS 5 và 6. Ứng dụng được chọn sẽ không hiện thẻ trên màn hình đa nhiệm nhưng vẫn tiếp tục chạy bình thường."
 
-    override val featIslandAllAppsTitle = "Đảo Nguyên Tử cho mọi ứng dụng"
-    override val featIslandAllAppsDesc = "Đưa thông báo, trình phát nhạc (YouTube, Spotify...), tiến trình tải, cuộc gọi và mã OTP 1 chạm lên Đảo Island gốc với hiệu ứng mượt kiểu OriginOS 7."
+    override val featIslandAllAppsTitle = "Tùy chỉnh Đảo Nguyên Tử"
+    override val featIslandAllAppsDesc = "Tùy chỉnh Đảo Nguyên Tử: thông báo ứng dụng, trình phát nhạc bên thứ ba (YouTube, Spotify...), visualizer nhạc, tải xuống/cuộc gọi/hẹn giờ, mã OTP 1 chạm và hiệu ứng lò xo mượt."
     override val featIslandAllAppsLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.android.systemui, com.vivo.systemuiplugin & com.vivo.musicwidgetmix"
-    override val islandEditorTitle = "Đảo Nguyên Tử cho mọi app"
+    override val featMusicIslandVisualizerTitle = "Visualizer nhạc trên Đảo"
+    override val featMusicIslandVisualizerDesc = "Hiển thị thanh visualizer động trong Origin Island khi đang phát nhạc."
+    override val featMusicIslandVisualizerLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.systemuiplugin"
+
+    override val featWindowStyleTitle = "Hiệu ứng kiểu cửa sổ"
+    override val featWindowStyleDesc = "13 hiệu ứng cửa sổ sống động chồng được (tuyết, pháo hoa, hoa anh đào, cực quang, mưa, sao…) trên màn hình chính và màn khóa, kèm 4 chủ đề theo mùa."
+    override val featWindowStyleLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.bbk.launcher2, com.android.systemui"
+    override val featSettingsCaskTitle = "Cuộn Cài đặt (iPhone Cask)"
+    override val featSettingsCaskDesc = "Hiệu ứng cuộn danh sách Cài đặt kiểu iPhone (14 kiểu, tốc độ và cường độ tùy chỉnh)."
+    override val featSettingsCaskLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.android.settings"
+    override val featLauncherCylinderTitle = "Vuốt trang hình trụ"
+    override val featLauncherCylinderDesc = "Hiệu ứng chuyển trang hình trụ kiểu iPhone khi vuốt màn hình chính (14 kiểu, đường GPU 120Hz)."
+    override val featLauncherCylinderLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.bbk.launcher2"
+    override val featLauncherGraviboardTitle = "Trọng lực icon"
+    override val featLauncherGraviboardDesc = "Lắc điện thoại để các icon rơi theo vật lý thật; lắc lần nữa để chúng bật về. Có thể kéo và ném icon bằng ngón tay."
+    override val featLauncherGraviboardLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.bbk.launcher2"
+    override val featSbDtTitle = "Chạm đúp Thanh trạng thái (Trái / Phải)"
+    override val featSbDtDesc = "Chia thanh trạng thái làm 2 nửa Trái và Phải với hành động chạm đúp độc lập: tắt màn hình, chụp ảnh màn hình, ghi màn hình, bật đèn pin hoặc mở bất kỳ ứng dụng / Activity nào."
+    override val featSbDtLsposedHint = "Yêu cầu LSPosed • Phạm vi: Giao diện hệ thống (com.android.systemui)"
+    override val sbMarqueeSection = "Chữ chạy dưới thanh trạng thái"
+    override val sbMarqueeEnableTitle = "Bật hàng chữ chạy"
+    override val sbMarqueeEnableDesc = "Hiển thị 1 hàng chữ chạy sát mép dưới thanh trạng thái (không mở rộng thanh trạng thái, xuyên chạm 100%). Tự ẩn khi khóa màn hình, vẫn hiện khi xoay ngang / chơi game."
+    override val sbMarqueeTextTitle = "Nội dung chữ chạy"
+    override val sbMarqueeTextHint = "Nhập nhiều dòng để chạy xoay vòng từng câu, rồi bấm Lưu."
+    override val sbMarqueeTextPlaceholder = "Ví dụ:\nChào mừng trở lại\niQOO Neo 10 Pro+"
+    override val sbMarqueeDirectionTitle = "Chiều chạy"
+    override val sbMarqueeDirLtr = "Trái → Phải"
+    override val sbMarqueeDirRtl = "Phải → Trái"
+    override val sbMarqueeSpeedTitle = "Tốc độ chạy"
+    override val sbMarqueeOffsetYTitle = "Vị trí dọc (Y)"
+    override val pkgInstBlockGuardDesc = "Tự động đóng ngay cửa sổ mời bật Bảo vệ siêu cấp sau khi cài xong ứng dụng."
+    override val pkgInstBlockGuardTitle = "Chặn hộp thoại \"Bật Bảo vệ siêu cấp\""
+    override val pkgInstConfigSection = "Tùy chọn cài đặt APK"
+    override val pkgInstEditorTitle = "Dọn sạch Trình cài đặt gốc"
+    override val pkgInstNote = "Yêu cầu tích chọn \"Trình cài đặt gói\" (com.android.packageinstaller) trong LSPosed rồi buộc dừng Trình cài đặt gói 1 lần (không cần khởi động lại máy). Hỗ trợ OriginOS 5 & 6."
+    override val extrasHooksSection = "Tiện ích Hook bổ sung"
+    override val extrasKsuHideTitle = "Fake Root Vĩnh Viễn (KSU)"
+    override val extrasKsuHideSubtitle = "Ẩn nhãn Chế độ Jailbreak & Tuỳ chỉnh trong FinaSU, KernelSU, KSUNext, SukiSU, BakaSU, YukiSU..."
+    override val extrasKsuHideToggleTitle = "Bật Fake Root Vĩnh Viễn"
+    override val extrasKsuHideToggleDesc = "Áp dụng ngay khi mở lại trình quản lý root đã cấp Scope trong LSPosed."
+    override val extrasKsuHideWarningTitle = "Cảnh báo quan trọng"
+    override val extrasKsuHideWarningBody = "Đây CHỈ là fake hiển thị trên giao diện trong ứng dụng — thiết bị vẫn đang chạy Temp Root (bootloader bị khóa). TUYỆT ĐỐI KHÔNG flash hoặc ghi đè bất kỳ phân vùng nào (boot, init_boot, vendor_boot...) nếu không máy sẽ bị BRICK. Hãy tự chịu trách nhiệm khi sử dụng."
+    override val extrasKsuHideDetectedSection = "Trình quản lý KSU phát hiện trên máy"
+    override val extrasKsuHideNoManagerFound = "Không phát hiện trình quản lý họ KernelSU nào (nếu bạn dùng bản đổi tên gói ẩn, chỉ cần tick app đó trong Scope của OriginHooks trên LSPosed)."
+    override val extrasKsuHideScopeGranted = "Đã cấp Scope"
+    override val extrasKsuHideScopeMissing = "Chưa tick Scope"
+    override val extrasKsuHideForceStopBtn = "Buộc dừng trình quản lý để áp dụng"
+    override val extrasKsuHideForceStopDone = "Đã buộc dừng trình quản lý — mở lại để xem kết quả"
+    override val extrasKsuHideDesc = "Chỉ fake hiển thị giao diện trên màn hình chính của trình quản lý root họ KernelSU để ẩn nhãn Chế độ Jailbreak (Late-load) và Tuỳ chỉnh (Custom LKM). Toàn bộ cơ chế Temp Root, Khởi động lại mềm (Soft Reboot) và cảnh báo AVB khi flash phân vùng vẫn giữ nguyên 100%."
+    override val extrasKsuHideNote = "• Hỗ trợ: FinaSU, KernelSU, KernelSU-Next, SukiSU-Ultra, ReSukiSU, BakaSU, YukiSU, RKSU, MKSU, KOWSU, WildKSU và các bản đổi tên gói.\n• Cách kích hoạt: Bật công tắc phía trên → vào LSPosed → mở OriginHooks → tick đúng app trình quản lý root bạn đang dùng (kể cả bản đổi tên gói) → buộc dừng rồi mở lại trình quản lý.\n• Có thể gỡ bỏ APK KSU-Hide-Jailbreak rời nếu đã cài trước đó."
+    override val tempRootModV4aHidlTitle = "ViPER4Android RE (HIDL · Bản vá vivo/iQOO)"
+    override val tempRootModV4aHidlDesc = "Bộ xử lý hiệu ứng âm thanh ViPER4Android RE cho các máy vivo / iQOO dùng HIDL Audio HAL (Android 14/15, OriginOS 5 hoặc dòng chip chưa lên AIDL). Tự động vá đầy đủ audio_effects (.xml/.conf), hỗ trợ USB-C/Submix, bind-mount an toàn cho TempRoot/KSU và tự khởi động lại audio HAL."
+    override val tempRootModV4aHidlNote = "Dành cho máy dùng HIDL (Non-AIDL) • Cần cài kèm app ViPER4Android • Đã Việt hóa"
+
+    override val tempRootModUgmpTitle = "Ultra Game Mode Plus (bảng GameCube)"
+    override val tempRootModUgmpDesc = "Skin bảng hiệu năng GameCube và công cụ mở rộng (nội suy khung hình, siêu phân giải, bảng GPU, chế độ KPL, làm mờ sidebar). Cài module Magisk kèm daemon nhiệt thông minh và skin KPL."
+    override val tempRootModUgmpNote = "Module Magisk/KSU • Khởi động lại sau khi cài • Dùng cùng các hook Ultra Game Mode Plus đã gộp trong OriginHooks"
+    override val pkgInstUseAospDesc = "Chuyển thẳng sang luồng cài đặt AOSP tích hợp sẵn trong trình cài đặt gói của máy — cài APK 1 chạm tức thì, bỏ toàn bộ bước chờ quét sâu, cảnh báo chưa đăng ký, ô Hộp cách ly và gợi ý V-Appstore."
+    override val pkgInstUseAospTitle = "Dùng giao diện cài đặt AOSP gốc (khuyên dùng)"
+    override val sbDtEditorTitle = "Chạm đúp Thanh trạng thái"
+    override val sbDtLeftSection = "Nửa trái thanh trạng thái (0% – 50%)"
+    override val sbDtRightSection = "Nửa phải thanh trạng thái (50% – 100%)"
+    override val sbDtActionNone = "Không làm gì (Tắt)"
+    override val sbDtActionSleep = "Tắt màn hình (Khóa máy)"
+    override val sbDtActionScreenshot = "Chụp ảnh màn hình"
+    override val sbDtActionScreenRecord = "Ghi màn hình"
+    override val sbDtActionFlashlight = "Bật / Tắt đèn pin"
+    override val sbDtActionLaunchActivity = "Mở ứng dụng / Activity tùy chỉnh"
+    override val sbDtTargetLabel = "Đích đang chọn"
+    override val sbDtTargetNotSet = "Chưa chọn ứng dụng / Activity"
+    override val sbDtPickTargetBtn = "Chọn"
+    override val sbDtPickAppTitle = "Chọn ứng dụng"
+    override val sbDtSearchHint = "Tìm ứng dụng hoặc Activity..."
+    override val sbDtLaunchDefaultApp = "Mở thẳng ứng dụng (mặc định)"
+    override val sbDtLoadingApps = "Đang tải danh sách..."
+    override val sbDtHapticTitle = "Rung nhẹ khi chạm đúp"
+    override val sbDtHapticDesc = "Tạo phản hồi rung ngắn mỗi khi kích hoạt thao tác chạm đúp trên thanh trạng thái."
+    override val sbDtNote = "Tương thích OriginOS 5 & 6 (cả màn hình dọc và ngang). Không cản trở thao tác vuốt xuống mở thông báo / Trung tâm điều khiển. Để mở Activity cụ thể của 1 app, chọn hành động \"Mở ứng dụng / Activity tùy chỉnh\" rồi bấm Chọn."
+    override val musicWaveSettingsTitle = "Cài đặt visualizer"
+    override val musicWaveSettingsDesc = "Chọn số thanh, tần số và màu sắc của visualizer."
+    override val musicWaveBarsTitle = "Số thanh"
+    override val musicWaveBarsDesc = "Số thanh visualizer hiển thị (1–12). Mặc định là 5. Đổi số thanh sẽ đặt lại tần số về mặc định."
+    override val musicWaveFrequenciesTitle = "Tần số các thanh"
+    override val musicWaveFrequenciesDesc = "Chạm vào một thanh để đặt tần số phản ứng. Tần số lân cận tự động chia dải phổ."
+    override val musicWaveBarLabelFmt = "Thanh %1\$d"
+    override val musicWaveBandSummaryFmt = "Dải: %1\$d–%2\$d Hz"
+    override val musicWaveFreqValueFmt = "%1\$d Hz"
+    override val musicWaveFreqDialogTitleFmt = "Tần số thanh %1\$d"
+    override val musicWaveFreqDialogHint = "Tần số, Hz"
+    override val musicWaveFreqApply = "Áp dụng"
+    override val musicWaveResetTitle = "Đặt lại tần số"
+    override val musicWaveResetDesc = "Khôi phục phân bố tần số mặc định theo số thanh hiện tại."
+    override val musicWaveDetailNote = "Mỗi thanh phản ứng với dải tần giữa trung điểm các thanh lân cận. Ví dụ 60 Hz cho âm trầm, 2000 Hz cho trung cao và cao. Thay đổi áp dụng ngay trên Đảo."
+    override val musicWaveColorTitle = "Màu các thanh"
+    override val musicWaveColorDesc = "Tự động lấy màu từ bìa nhạc hoặc chọn một màu cố định cho tất cả các thanh."
+    override val musicWaveColorAuto = "Tự động"
+    override val musicWaveColorPickerTitle = "Màu các thanh"
+    override val musicWaveColorOpacity = "Độ trong suốt"
+    override val featIslandCoverFlipTitle = "Lật 3D ảnh bìa trên Đảo nhạc"
+    override val featIslandCoverFlipDesc = "Lật mượt ảnh bìa album khi chuyển bài và đồng bộ nút điều khiển với trình phát bên thứ ba."
+    override val featIslandCoverFlipLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.musicwidgetmix và com.vivo.sps"
+    override val featIslandPlayPanelTitle = "Bảng phát nhạc mở rộng cho app bên thứ 3"
+    override val featIslandPlayPanelDesc = "Hiển thị tên bài hát, ca sĩ, ảnh bìa, nút điều khiển và thanh tiến trình thật trong bảng nhạc mở rộng."
+    override val featIslandPlayPanelLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.musicwidgetmix"
+    override val islandEditorTitle = "Tùy chỉnh Đảo Nguyên Tử"
     override val islandConfigSection = "Cấu hình Đảo Nguyên Tử"
     override val islandAllModeTitle = "Áp dụng cho tất cả ứng dụng đã cài"
     override val islandAllModeDesc = "Tự động đưa thông báo, tiến trình tải & trình phát nhạc của mọi app lên Đảo (tắt đi nếu chỉ muốn chọn riêng vài app)."
+    override val islandAppsAllModeNote = "Hiện mọi ứng dụng người dùng đều hiển thị trên Đảo. Tắt công tắc phía trên để chỉ hiển thị các ứng dụng đã chọn bên dưới."
     override val islandAppsTitle = "Chọn ứng dụng lên Đảo"
     override val islandMusicTitle = "Mở khóa Đảo nhạc cho app bên thứ 3"
     override val islandMusicDesc = "Hỗ trợ YouTube, Spotify, Zing MP3, Apple Music, SoundCloud... hiện sóng nhạc trên Đảo và tự ẩn thẻ nhạc trùng lặp."
@@ -1475,8 +2625,8 @@ object VietnameseStrings : AppStrings {
     override val sbBatteryUnitDesc = "Hiển thị cả khi đang sạc (⚡) và khi đang dùng pin (dấu -), tùy chọn giữa W hoặc mA (mAh)."
     override val sbBatteryUnitW = "Watt (W)"
     override val sbBatteryUnitMa = "mA (mAh)"
-    override val sbBatteryRefreshTitle = "Chu kỳ cập nhật nhiệt độ & công suất"
-    override val sbBatteryRefreshDesc = "Tự động cập nhật thông số pin theo số giây bạn chọn (tự dừng khi tắt màn hình để không tốn pin)."
+    override val sbBatteryRefreshTitle = "Chu kỳ cập nhật nhiệt độ, công suất & FPS"
+    override val sbBatteryRefreshDesc = "Tự động cập nhật thông số pin & FPS theo số giây bạn chọn (tự dừng khi tắt màn hình để không tốn pin)."
     override val sbSubSizeTitle = "Cỡ chữ dòng phụ"
     override val sbFontWeightTitle = "Độ đậm / mỏng chữ"
     override val sbTabLeft = "Trái"
@@ -1516,7 +2666,12 @@ object VietnameseStrings : AppStrings {
     override val sbOptLunar = "Ngày âm lịch Việt Nam (07/11 ÂL)"
     override val sbOptSolarLunar = "Dương + Âm lịch (15/12 • 07/11)"
     override val sbOptCustom = "Tên / Chữ tùy chỉnh"
-    override val sbOptBattery = "Nhiệt độ pin & công suất sạc"
+    override val sbOptBattery = "Nhiệt độ pin, công suất & FPS"
+    override val sbBatteryItemsHint = "Chọn 1, 2 hoặc cả 3 thông số hiển thị:"
+    override val sbBatteryItemTemp = "Nhiệt độ"
+    override val sbBatteryItemPower = "Công suất"
+    override val sbBatteryItemFps = "FPS"
+    override val sbFpsRefreshTitle = "Chu kỳ cập nhật FPS"
     override val sbDetailNote = "Hỗ trợ cả OriginOS 5 & 6. Tự động đổi màu Sáng/Tối theo nền ứng dụng và ẩn gọn khi xem video hoặc chơi game toàn màn hình. Mọi thay đổi (kể cả thanh kéo chiều cao) áp dụng ngay lập tức sau lần khởi động lại mềm đầu tiên."
 
     override val featFlashNotifTitle = "Nháy đèn Flash khi có thông báo"
@@ -1547,8 +2702,40 @@ object VietnameseStrings : AppStrings {
     override val flashNotifDetailNote = "Hỗ trợ cả OriginOS 5 & 6. Tự động bỏ qua thông báo chạy nền / im lặng, không làm gián đoạn khi đang mở camera hoặc bật đèn pin thủ công. Chỉ cần khởi động lại mềm 1 lần đầu để nạp hook."
 
     override val featRogHudTitle = "Thông tin thời gian thực ROG (Game HUD)"
-    override val featRogHudDesc = "Thanh nổi giám sát FPS thực, CPU, GPU, nhiệt độ, pin/công suất & biểu đồ FPS chuẩn phong cách ROG Game Genie — tích hợp nút bật/tắt trực tiếp ngay trong thanh bên GameCube."
+    override val featRogHudDesc = "Thanh nổi giám sát FPS thực, CPU, GPU, nhiệt độ, pin/công suất & biểu đồ FPS chuẩn phong cách ROG Game Genie — tích hợp nút bật/tắt trực tiếp ngay trong thanh bên GameCube. Hoạt động trên OriginOS 5, 6 và 7 (OS6/OS7 thử nghiệm)."
     override val featRogHudLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.gamecube"
+    override val featGameCubeUnlockTitle = "Mở khóa GameCube (mọi game, OriginOS 5/6/7)"
+    override val featGameCubeUnlockDesc = "Mở khóa toàn bộ tính năng GameCube — nội suy khung hình, siêu phân giải 1.5K, v.v. — cho mọi game trong Ultra Game Mode, không chỉ các game trong danh sách trắng của Vivo. Kiểm tra phần cứng vẫn giữ nguyên; bật/tắt trực tiếp từ thanh bên trong game. Hoạt động trên OriginOS 5, 6 và 7 — trên OriginOS 7 tính năng tự động được cài khi Ultra Game Mode Plus tắt (bật UGMP sẽ tắt bản mở khóa tích hợp để tránh xung đột)."
+    override val featGameCubeUnlockLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.gamecube"
+    override val featCleanInstallerTitle = "Trình cài đặt gói sạch"
+    override val featCleanInstallerDesc = "Thay trình cài đặt phiền toái của Vivo bằng trình cài đặt Android thuần: không màn hình chờ quét bảo mật, không cần thêm thao tác bấm hay đếm ngược, không quảng cáo V-Appstore. Hoạt động trên OriginOS 5, 6 và 7 (OS6/OS7 thử nghiệm)."
+    override val featCleanInstallerLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.android.packageinstaller"
+    override val featPanelTempsTitle = "Nhiệt độ trong bảng GameCube (OriginOS 5/6/7)"
+    override val featPanelTempsDesc = "Hiển thị nhiệt độ CPU, GPU/SoC và pin (°C) theo thời gian thực trong bảng hiệu năng GameCube, cạnh các chỉ báo CPU/GPU, kèm chip tần số quét (Hz) trên OriginOS 7 (GameCube 15.x đã bỏ dòng tần số quét gốc). Hoạt động trên OriginOS 5, 6 và 7 (OS7 thử nghiệm) — trên OriginOS 7 chạy cùng Ultra Game Mode Plus; đọc nhiệt độ sẽ dùng root dự phòng nếu SELinux chặn."
+    override val featPanelTempsLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.gamecube"
+    override val featPerfStatsTitle = "Thống kê hiệu năng GameCube (OriginOS 5/6/7)"
+    override val featPerfStatsDesc = "Thêm khối thống kê trực tiếp vào bảng hiệu năng GameCube: biểu đồ FPS, FPS trung bình/thấp nhất/1% low, ping và độ rung mạng, mức xả pin kèm dự báo thời gian còn lại, dòng sạc và công suất (W), và RAM của trò chơi. Hoạt động trên OriginOS 5, 6 và 7 (OS7 thử nghiệm) — trên OriginOS 7 chạy cùng Ultra Game Mode Plus."
+    override val featPerfStatsLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.gamecube"
+    override val featUgmpTitle = "Ultra Game Mode Plus (v7.4) — OriginOS 7"
+    override val featUgmpDesc = "Bộ hook GameCube cộng đồng của Kishicaisei (@Kishicaisei): chuyển 3 chế độ Monster+ / KPL với giao diện KPL, nội suy khung hình Q2 và siêu phân giải 1.5K, bảng GPU Adreno, công cụ thanh bên và hiệu ứng kính mờ G2. Chỉ dành cho OriginOS 7 (GameCube 15.x) — trên OriginOS 5/6 hãy dùng các tính năng GameCube tích hợp của OriginHooks (các hook không tương thích sẽ được bỏ qua an toàn tại đây). Khi bật sẽ tự động tắt Mở khóa GameCube — nhiệt độ và thống kê bảng vẫn chạy cùng nó. Mặc định tắt — bật tại đây rồi khởi động lại GameCube."
+    override val featUgmpLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.gamecube, com.vivo.gamewatch"
+    override val featUgmpOsRestriction = "Chỉ bật được trên OriginOS 7 — trên OriginOS 5/6 hãy dùng các tính năng GameCube tích hợp."
+    override val featCrtScreenOffTitle = "Hiệu ứng tắt màn hình CRT"
+    override val featCrtScreenOffDesc = "Hiệu ứng tắt nguồn CRT cổ điển: hình ảnh thu lại thành một đường sáng rồi biến mất khi nhấn nút nguồn. Sử dụng shader thu dọc có sẵn của Vivo (kiểu 4002). Hoạt động trên OriginOS 5, 6 và 7 (OS6/OS7 thử nghiệm)."
+    override val featCrtScreenOffLsposedHint = "Yêu cầu LSPosed • Phạm vi: system"
+    override val crtStyleSection = "Kiểu hiệu ứng"
+    override val crtStyleTitle = "Hiệu ứng CRT"
+    override val crtStylePreviewSection = "Xem trước"
+    override val crtStyleBeamTitle = "Tia điện tử"
+    override val crtStyleBeamDesc = "Toàn bộ màn hình thu lại thành một đường ngang sáng rồi co dần thành một điểm."
+    override val crtStyleLinesTitle = "Hai đường trắng"
+    override val crtStyleLinesDesc = "Hai đường trắng từ hai bên thu vào giữa và hòa làm một."
+    override val crtStyleNote = "Kiểu và tốc độ đã chọn được áp dụng ở lần tắt hoặc bật màn hình tiếp theo."
+    override val crtSpeedSection = "Tốc độ"
+    override val crtSpeedTitle = "Tốc độ hiệu ứng"
+    override val crtSpeedDesc = "Thời lượng của hiệu ứng khi tắt và bật màn hình."
+    override val crtSpeedSlow = "Chậm"
+    override val crtSpeedFast = "Nhanh"
     override val rogHudEditorTitle = "Thông tin thời gian thực ROG"
     override val rogHudForceStopBtn = "Buộc dừng GameCube để áp dụng ngay"
     override val rogHudBehaviorSection = "Tích hợp GameCube & Hiển thị"
@@ -1573,13 +2760,75 @@ object VietnameseStrings : AppStrings {
     override val rogHudScaleTitle = "Tỉ lệ kích thước HUD"
     override val rogHudRefreshTitle = "Chu kỳ cập nhật thông số"
     override val rogHudMetricsSection = "Thông số hiển thị"
+    override val rogHudMetricTime = "Thời gian hiện tại (HH:mm:ss)"
     override val rogHudMetricFps = "FPS thực (SurfaceFlinger)"
-    override val rogHudMetricCpu = "CPU (% tải & xung nhịp GHz)"
-    override val rogHudMetricGpu = "GPU (% tải & xung nhịp MHz)"
-    override val rogHudMetricTemp = "Nhiệt độ (Pin & CPU °C)"
-    override val rogHudMetricBat = "Pin (% & công suất W/mA)"
+    override val rogHudMetricCpu = "Mức tải CPU (%)"
+    override val rogHudMetricCpuFreq = "Xung nhịp CPU (GHz)"
+    override val rogHudMetricGpu = "Mức tải GPU (%)"
+    override val rogHudMetricGpuFreq = "Xung nhịp GPU (MHz)"
+    override val rogHudMetricTemp = "Nhiệt độ pin (°C)"
+    override val rogHudMetricCpuTemp = "Nhiệt độ CPU (°C)"
+    override val rogHudMetricBat = "Phần trăm pin (%)"
+    override val rogHudMetricPower = "Công suất / Dòng điện (W / mA)"
     override val rogHudMetricRam = "Bộ nhớ RAM (% & GB)"
-    override val rogHudDetailNote = "Hỗ trợ OriginOS 5 & 6 (cả Snapdragon & Dimensity), không cần root. Kéo thả tự do (nhớ vị trí riêng cho dọc/ngang) và chạm đúp lên HUD để xoay nhanh 3 kiểu (Thanh ngang → Chi tiết → Biểu đồ FPS). Tích chọn com.vivo.gamecube trong LSPosed rồi bấm Buộc dừng GameCube."
+    override val rogHudDetailNote = "Hỗ trợ OriginOS 5 & 6 (cả Snapdragon & Dimensity), không cần root. Kéo thả tự do (nhớ vị trí riêng cho dọc/ngang) và chạm đúp lên HUD để xoay nhanh 3 kiểu (Thanh ngang → Chi tiết → Biểu đồ FPS). Tích chọn com.vivo.gamecube trong LSPosed."
+    override val featBypassTitle = "Cấp nguồn trực tiếp tự động (Direct Drive)"
+    override val featBypassDesc = "Tự động ngắt nạp vào pin và chuyển sang cấp nguồn trực tiếp phần cứng khi sạc đạt mốc cài đặt (vd: 90%) — chạy hoàn toàn tự động trong system_server kể cả khi đóng hẳn app."
+    override val featBypassLsposedHint = "Yêu cầu LSPosed • Phạm vi: Khung hệ thống (system) + 1 lần mở quyền node (su)"
+    override val bypassEditorTitle = "Cấp nguồn trực tiếp tự động"
+    override val bypassNodeStatusLabel = "Quyền node disable_charge"
+    override val bypassNodeReady = "Đã mở quyền (system)"
+    override val bypassNodePartial = "Mới mở 1 phần — bấm mở lại"
+    override val bypassNodeFailed = "Chưa cấp quyền (bấm nút dưới)"
+    override val bypassNodeUnsupported = "Máy không có node hỗ trợ"
+    override val bypassNodeUnchecked = "Chưa kiểm tra"
+    override val bypassGrantBtn = "Mở quyền phần cứng (su) & Tự giữ sau khởi động"
+    override val bypassGrantingBtn = "Đang cấp quyền..."
+    override val bypassGrantSuccess = "Đã mở quyền & cài module tự chạy (service.d + modules)"
+    override val bypassGrantFailed = "Mở quyền thất bại"
+    override val bypassConfigSection = "Ngưỡng cấp nguồn trực tiếp"
+    override val bypassTargetTitle = "Mốc pin ngắt sạc & chạy nguồn trực tiếp"
+    override val bypassTargetDesc = "Khi đang cắm sạc và pin đạt mức này, hệ thống tự ghi disable_charge=1 để dừng nạp hoàn toàn (0 mA vào pin)."
+    override val bypassResumeTitle = "Sạc lại khi pin tụt xuống"
+    override val bypassResumeDesc = "Khoảng tụt pin trước khi tự mở lại sạc bình thường để tránh bật/tắt liên tục."
+    override val bypassModeTitle = "Chế độ khi đạt mốc dừng sạc"
+    override val bypassModeDirectDriveTitle = "Cấp nguồn trực tiếp cho hệ thống (Giữ nguyên % pin)"
+    override val bypassModeDirectDriveDesc = "Ngắt dòng nạp vào pin (disable_charge=1), máy dùng điện thẳng từ củ sạc nên % pin giữ nguyên."
+    override val bypassModeInputSuspendTitle = "Ngắt hẳn nguồn vào từ củ sạc (Pin có thể tụt)"
+    override val bypassModeInputSuspendDesc = "Tạm ngắt toàn bộ nguồn cấp từ cổng sạc (keep_chg_soc / input_suspend) như rút sạc; pin sẽ tụt tự nhiên cho tới ngưỡng sạc lại."
+    override val bypassModeNormalTitle = "Sạc bình thường (Không giới hạn)"
+    override val bypassModeNormalDesc = "Không ngắt sạc — máy sạc đầy bình thường lên 100% (rất tiện kết hợp với lịch sạc để qua giờ tự sạc đầy)."
+    override val bypassModeDefaultSection = "Chế độ mặc định (ngoài khung giờ)"
+    override val bypassScheduleSection = "Lịch sạc theo khung giờ"
+    override val bypassScheduleToggleTitle = "Bật chuyển chế độ tự động theo giờ"
+    override val bypassScheduleToggleDesc = "Tự đổi mốc pin & chế độ sạc theo khung giờ (chạy ngầm trong system_server, không cần mở lại app)."
+    override val bypassScheduleWindowLabel = "Khung giờ áp dụng"
+    override val bypassScheduleStartLabel = "Giờ bắt đầu"
+    override val bypassScheduleEndLabel = "Giờ kết thúc"
+    override val bypassScheduleTargetTitle = "Mốc pin trong khung giờ"
+    override val bypassScheduleModeTitle = "Chế độ trong khung giờ"
+    override val bypassScheduleActiveNow = "Đang áp dụng"
+    override val bypassScheduleInactiveNow = "Đang dùng cấu hình mặc định"
+    override val bypassScheduleOvernightTag = "Qua đêm"
+    override val bypassScheduleAddRuleBtn = "+ Thêm quy tắc theo giờ"
+    override val bypassScheduleEditRuleTitle = "Chỉnh sửa quy tắc"
+    override val bypassScheduleNewRuleTitle = "Thêm quy tắc theo giờ"
+    override val bypassScheduleEmptyHint = "Chưa có quy tắc nào. Bấm nút bên dưới để thêm nhiều khung giờ khác nhau (ưu tiên khớp từ trên xuống dưới)."
+    override val bypassScheduleDeleteBtn = "Xóa"
+    override val bypassScheduleSaveBtn = "Lưu"
+    override val bypassScheduleCancelBtn = "Hủy"
+    override val bypassModeShortDirect = "Cấp nguồn trực tiếp"
+    override val bypassModeShortSuspend = "Ngắt hẳn nguồn vào"
+    override val bypassModeShortNormal = "Sạc bình thường"
+    override val bypassNormalFullTitle = "Khi sạc đạt 100%"
+    override val bypassNormalFullKeep = "Tiếp tục sạc (mặc định của máy)"
+    override val bypassNormalFullDirect = "Ngắt sạc ngay — Cấp nguồn trực tiếp"
+    override val bypassNormalFullSuspend = "Ngắt sạc ngay — Ngắt hẳn nguồn vào"
+    override val bypassScheduleTapTimeHint = "Chạm vào khung giờ bên trên để chọn chính xác đến từng phút"
+    override val bypassScheduleResumeShort = "sạc lại"
+    override val bypassScheduleOverlapWarn = "Trùng giờ với"
+    override val bypassScheduleSameTimeError = "Giờ bắt đầu và giờ kết thúc không được giống nhau"
+    override val bypassDetailNote = "Sử dụng node phần cứng /sys/class/cms_class/disable_charge & keep_chg_soc / input_suspend trên máy vivo/iQOO (OriginOS 5 & 6). Hook và báo thức lịch chạy trực tiếp trong system_server nên không cần mở OriginHooks hay chạy ngầm. Tự động khôi phục sạc bình thường khi rút sạc, tắt tính năng hoặc pin ≤ 15%."
 
     override val backupRestoreSection = "Sao lưu & Khôi phục"
     override val backupExportTitle = "Sao lưu cấu hình"
@@ -1597,13 +2846,596 @@ object VietnameseStrings : AppStrings {
     override val backupRestoreSuccessPrefix = "Đã khôi phục cấu hình"
     override val backupRestoreLocalOnlyNote = "(chưa kết nối LSPosed, sẽ tự đồng bộ khi kích hoạt)"
     override val backupRestoreFailPrefix = "Khôi phục thất bại"
+
+    override val featKeepA11yTitle = "Giữ quyền Trợ năng vĩnh viễn"
+    override val featKeepA11yDesc = "Ngăn OriginOS tự tắt quyền Trợ năng khi bạn vuốt đóng ứng dụng ở đa nhiệm hoặc hệ thống dọn RAM, đồng thời tự kết nối lại dịch vụ."
+    override val featKeepA11yLsposedHint = "Yêu cầu LSPosed • Phạm vi: Khung hệ thống (system)"
+    override val keepA11yEditorTitle = "Giữ quyền Trợ năng"
+    override val keepA11yAllTitle = "Giữ cho tất cả app đã bật Trợ năng"
+    override val keepA11yAllDesc = "Bảo vệ toàn bộ ứng dụng đang có quyền Trợ năng không bị tự tắt khi đóng app."
+    override val keepA11yAppsTitle = "Chọn ứng dụng cần giữ riêng"
+    override val keepA11yRebindTitle = "Tự khởi chạy lại dịch vụ khi bị đóng"
+    override val keepA11yRebindDesc = "Tự động gỡ trạng thái lỗi và kết nối lại dịch vụ Trợ năng sau ~1.5 giây nếu app bị vuốt đóng hay dọn RAM."
+    override val keepA11yDetailNote = "Hỗ trợ cả OriginOS 5 & 6 (không cần root). Bạn vẫn có thể tự vào Cài đặt → Trợ năng để gạt tắt thủ công hoặc gỡ ứng dụng hoàn toàn bình thường. Tắt mục 'Giữ cho tất cả app' ở trên nếu chỉ muốn bảo vệ vài ứng dụng cụ thể."
+
+    override val featDisableHdrBoostTitle = "Tắt tăng sáng HDR / XDR"
+    override val featDisableHdrBoostDesc = "Ngăn màn hình tự tăng độ sáng chói mắt khi lướt trúng ảnh Ultra HDR hoặc video HDR (TikTok, Facebook, YouTube, Album...) mà vẫn giữ nguyên độ sáng ngoài trời nắng."
+    override val featDisableHdrBoostLsposedHint = "Yêu cầu LSPosed • Phạm vi: Khung hệ thống (system)"
+
+    override val featRandomPinTitle = "Trộn ngẫu nhiên bàn phím PIN"
+    override val featRandomPinDesc = "Đảo ngẫu nhiên vị trí các phím số 0–9 trên màn hình nhập mã PIN mở khóa mỗi lần vào để chống nhìn trộm mật khẩu (hỗ trợ cả PIN 4/6 số và PIN tùy chỉnh có nút OK)."
+    override val featRandomPinLsposedHint = "Yêu cầu LSPosed • Phạm vi: Giao diện hệ thống (com.android.systemui)"
+    override val featSafeMediaVolumeTitle = "Bỏ giới hạn âm lượng an toàn (Safe Media Volume)"
+    override val featSafeMediaVolumeDesc = "Tắt cảnh báo âm lượng lớn, tự động hạ âm lượng tai nghe Bluetooth/có dây và hộp thoại an toàn thính giác (CSD) khi nghe nhạc bằng tai nghe."
+    override val featSafeMediaVolumeLsposedHint = "Yêu cầu LSPosed • Phạm vi: Khung hệ thống (system)"
+    override val randomPinEditorTitle = "Trộn bàn phím PIN"
+    override val randomPinConfigSection = "Tùy chọn trộn số"
+    override val randomPinShuffleOnWrongTitle = "Trộn lại khi nhập sai mã PIN"
+    override val randomPinShuffleOnWrongDesc = "Tự động đảo vị trí các số 0–9 ngay sau mỗi lần nhập sai mật khẩu (ngoài việc trộn mỗi lần mở màn hình nhập PIN)."
+    override val randomPinAutoShuffleTitle = "Tự động đổi lại số định kỳ"
+    override val randomPinAutoShuffleDesc = "Liên tục đảo ngẫu nhiên vị trí phím số 0–9 sau mỗi 1–3 giây khi màn hình nhập PIN đang mở để tăng cường chống nhìn trộm (tự dừng ngay khi tắt/mở khóa máy)."
+    override val randomPinAutoShuffleIntervalTitle = "Chu kỳ tự đổi số"
+    override val randomPinAutoShuffleIntervalDesc = "Điều chỉnh khoảng thời gian tự trộn lại phím số (1s – 3s, mỗi nấc 0.5s)."
+    override val randomPinNote = "Tương thích OriginOS 5 & 6 (cả bàn phím PIN 4/6 số tự mở và PIN tùy độ dài có nút OK). Hoán vị đồng bộ 1–1 đủ 10 số 0–9 nên bấm số nào nhập đúng số đó, tắt công tắc sẽ tự trả về thứ tự 1–9, 0 ngay lập tức."
+override val diagSectionTitle = "Gỡ lỗi & Chẩn đoán"
+override val diagEntryTitle = "Kiểm tra lỗi & Xuất báo cáo"
+override val diagEntryDesc = "Quét trạng thái thực tế của toàn bộ hook đang bật, phát hiện thiếu scope hoặc lỗi trên ROM và xuất báo cáo gửi nhà phát triển."
+override val diagEntryBtn = "Mở"
+override val diagScreenTitle = "Gỡ lỗi & Chẩn đoán"
+override val diagReadyTitle = "Sẵn sàng chẩn đoán"
+override val diagReadyDesc = "Bấm Chạy kiểm tra để quét toàn bộ tiến trình và hook đang bật."
+override val diagScanningTitle = "Đang kiểm tra các tiến trình & hook..."
+override val diagSummaryAllGood = "Tất cả tính năng đang bật hoạt động tốt"
+override val diagSummaryHasWarnings = "Có cảnh báo cần chú ý"
+override val diagSummaryHasErrors = "Phát hiện tính năng bị lỗi"
+override val diagStatusPass = "Đạt"
+override val diagStatusWarn = "Cảnh báo"
+override val diagStatusIdle = "Chờ mở"
+override val diagStatusFail = "Lỗi"
+override val diagStatusOff = "Tắt"
+override val diagIncludeRootTitle = "Quét sâu bằng Root (logcat + LSPosed log)"
+override val diagIncludeRootDesc = "Tùy chọn: dùng quyền su (chỉ đọc) để kèm logcat, log LSPosed, PID tiến trình đích và danh sách module KSU/Magisk vào báo cáo."
+override val diagRunBtn = "Chạy kiểm tra"
+override val diagRerunBtn = "Chạy lại kiểm tra"
+override val diagRunningBtn = "Đang quét..."
+override val diagEnvSection = "Môi trường & Phạm vi (Scope)"
+override val diagCheckLsposedTitle = "Kết nối LSPosed Framework"
+override val diagCheckLsposedInactive = "Chưa kích hoạt module trong LSPosed"
+override val diagCheckPrefsSyncTitle = "Đồng bộ cấu hình (RemotePreferences)"
+override val diagCheckPrefsNoService = "Không đọc được RemotePreferences do LSPosed chưa hoạt động"
+override val diagCheckPrefsSynced = "Đồng bộ hoàn toàn"
+override val diagCheckPrefsMismatchPrefix = "Lệch khóa cấu hình"
+override val diagCheckProbeTitle = "Phản hồi trực tiếp từ các tiến trình đích (Live Probe)"
+override val diagCheckProbeCoreMissing = "Tiến trình lõi chưa phản hồi"
+override val diagCheckProbeRespondedUnit = "tiến trình phản hồi"
+override val diagCheckProbeNone = "Chưa có tiến trình nào phản hồi — hãy khởi động lại mềm hoặc kiểm tra LSPosed"
+override val diagCheckRootLogsTitle = "Thu thập log hệ thống (Root)"
+override val diagCheckRootDenied = "Chưa cấp quyền Root hoặc bị từ chối"
+override val diagFeaturesSection = "Kết quả kiểm tra tính năng"
+override val diagFilterEnabled = "Đang bật"
+override val diagFilterIssues = "Chỉ lỗi/cảnh báo"
+override val diagFilterAll = "Tất cả"
+override val diagNoIssuesFound = "Không phát hiện lỗi hay cảnh báo nào trên các tính năng đang bật."
+override val diagNoEnabledFeatures = "Chưa có tính năng nào đang bật."
+override val diagFeatureDisabled = "Đang tắt"
+override val diagMissingScopePrefix = "Thiếu Scope bắt buộc"
+override val diagOptionalScopeMissing = "Chưa tick Scope phụ"
+override val diagCoreProcNotHooked = "Tiến trình lõi chưa nạp module (cần khởi động lại mềm)"
+override val diagAppRunningNotHooked = "App đích đang chạy nhưng chưa nhận hook (hãy buộc dừng rồi mở lại)"
+override val diagTargetNotRunning = "App đích chưa khởi chạy trong RAM (hãy mở app để kích hoạt)"
+override val diagErrorsUnit = "lỗi"
+override val diagWarningsUnit = "cảnh báo"
+override val diagZeroHooksWarn = "Đã nạp vào tiến trình nhưng gắn 0 hooks (có thể khác phiên bản ROM hoặc chưa kích hoạt)"
+override val diagDetailTargets = "Phạm vi đích"
+override val diagDetailResponding = "Tiến trình đã phản hồi"
+override val diagForceStopTargetBtn = "Buộc dừng app đích"
+override val diagExportSection = "Xuất & Gửi báo cáo lỗi"
+override val diagPrivacyNote = "Báo cáo chỉ chứa thông tin ROM (OriginOS 5/6), phiên bản APK hệ thống mục tiêu, trạng thái hook và log lỗi OriginHooks — không thu thập IMEI, tài khoản, nội dung thông báo hay clipboard."
+override val diagShareBtn = "Chia sẻ file báo cáo (.txt)"
+override val diagShareChooserTitle = "Gửi báo cáo chẩn đoán OriginHooks"
+override val diagSaveFileBtn = "Lưu file .txt"
+override val diagCopySummaryBtn = "Sao chép tóm tắt"
+override val diagCopiedToast = "Đã sao chép tóm tắt báo cáo"
+override val diagSaveSuccessToast = "Đã lưu file báo cáo thành công"
+override val diagSaveFailPrefix = "Xuất báo cáo thất bại"
+override val diagConfirmedCachedPrefix = "xác nhận lúc"
+override val diagConfirmedLspLog = "Đã xác nhận hoạt động qua LSPosed log"
+override val diagMarkBrokenBtn = "Đánh dấu tính năng này bị lỗi (để soi Class & báo dev)"
+override val diagUnmarkBrokenBtn = "Đã đánh dấu báo lỗi ✓ (bấm để bỏ)"
+override val diagUserIssueHint = "Nếu tính năng hiện Đạt nhưng thực tế không hoạt động (ví dụ trên OriginOS 5), chỉ cần mở chi tiết tính năng đó → bấm Đánh dấu lỗi rồi bấm Chia sẻ hoặc Lưu file — app sẽ tự soi chữ ký Class (Reflection) trước khi xuất báo cáo."
+override val diagMarkedCountPrefix = "Tính năng bạn đánh dấu lỗi"
+override val diagInspectClassesBtn = "Soi chữ ký Class (Reflection)"
+override val diagInspectedReadyPrefix = "Đã thu thập chữ ký Reflection sẵn trong báo cáo"
+override val diagUserNoteLabel = "Mô tả lỗi bạn gặp (tùy chọn, VD: OS 5 không chạy...)"
+    override val featLsposedIslandDesc = "Chuyển thông báo cài đặt / cập nhật mô-đun của LSPosed lên Đảo Nguyên Tử dạng viên thuốc gọn gàng, tự ẩn khi đang phát nhạc."
+    override val featLsposedIslandLsposedHint = "Yêu cầu LSPosed • Phạm vi: Khung hệ thống (system) & Giao diện hệ thống (com.android.systemui)"
+    override val featLsposedIslandTitle = "Thông báo LSPosed trên Đảo"
+    override val featNotifGapFixDesc = "Sửa lỗi khoảng trắng thừa bên dưới thẻ tiện ích 4×2 / media trong Trung tâm thông báo."
+    override val featNotifGapFixLsposedHint = "Yêu cầu LSPosed • Phạm vi: Giao diện hệ thống (com.android.systemui)"
+    override val featNotifGapFixTitle = "Vá khoảng trống Trung tâm thông báo"
+    override val featPowerMenuDesc = "Thêm thanh trượt Khởi động lại mềm (giữ nguyên kernel & Temp Root) vào menu nguồn gốc, hỗ trợ giữ lâu nút Khởi động lại và ẩn nút SOS."
+    override val featPowerMenuLsposedHint = "Yêu cầu LSPosed • Phạm vi: Khung hệ thống (system) & Giao diện hệ thống (com.android.systemui / com.vivo.systemuiplugin)"
+    override val featPowerMenuTitle = "Menu nguồn nâng cao (Soft Reboot)"
+    override val featSettingsHomeEntryDesc = "Chèn mục lối tắt OriginHooks ngay đầu trang chủ ứng dụng Cài đặt hệ thống (hỗ trợ cả OriginOS 5, 6 & 7)."
+    override val featSettingsHomeEntryLsposedHint = "Yêu cầu LSPosed • Phạm vi: Cài đặt (com.android.settings)"
+    override val featSettingsHomeEntryTitle = "Lối tắt OriginHooks trong Cài đặt"
+    override val featSignalStackDesc = "Gộp 2 cột sóng di động thành 1 biểu tượng xếp chồng 2 tầng kiểu native kèm nhãn 5G/4G sắc nét, tự thu gọn khi Đảo Nguyên Tử mở rộng."
+    override val featSignalStackLsposedHint = "Yêu cầu LSPosed • Phạm vi: Giao diện hệ thống (com.android.systemui)"
+    override val featSignalStackTitle = "Xếp chồng sóng 2 SIM"
+    override val featSysFontDesc = "Đổi font toàn hệ thống từ file .ttf/.otf không cần khởi động lại (bền qua reboot mất TempRoot), tự vá lỗi Tiếng Việt tổ hợp NFD (ộ, ứ, ữ...) & dấu °/–, chỉnh khoảng trắng, giãn dòng, UPM, độ đậm và font riêng cho Thanh trạng thái."
+    override val featSysFontLsposedHint = "Yêu cầu LSPosed • Phạm vi: System Framework (system) • Tự chọn thêm System UI nếu dùng font riêng cho Thanh trạng thái."
+    override val featSysFontTitle = "Quản lý & Tùy chỉnh Font hệ thống"
+    override val powerMenuBelowRebootDesc = "Di chuyển thanh trượt Khởi động lại mềm xuống bên dưới nút Khởi động lại."
+    override val powerMenuBelowRebootTitle = "Đặt thanh trượt dưới nút Khởi động lại"
+    override val powerMenuHideSosDesc = "Ẩn nút gọi khẩn cấp SOS và dòng hướng dẫn ép khởi động lại phía dưới."
+    override val powerMenuHideSosTitle = "Ẩn nút SOS & chữ gợi ý"
+    override val powerMenuLongPressDesc = "Nhấn giữ biểu tượng Khởi động lại để kích hoạt Khởi động lại mềm nhanh."
+    override val powerMenuLongPressTitle = "Giữ lâu nút Khởi động lại"
+    override val powerMenuNote = "Khởi động lại mềm chỉ khởi động lại không gian người dùng (system_server / zygote) mà không khởi động lại kernel — rất an toàn cho máy dùng Temp Root. Hỗ trợ cả OriginOS 5 & 6."
+    override val powerMenuOptionsSection = "Tùy chọn Menu nguồn"
+    override val powerMenuSliderDesc = "Tái sử dụng thanh trượt cập nhật gốc thành thanh trượt Khởi động lại mềm (Soft Reboot)."
+    override val powerMenuSliderTextTitle = "Nhãn thanh trượt"
+    override val powerMenuSliderTitle = "Thanh trượt Khởi động lại mềm"
+    override val powerMenuSpacingDesc = "Tự cân đều khoảng cách giữa Khởi động lại mềm, Tắt nguồn và Khởi động lại."
+    override val powerMenuSpacingTitle = "Cân bằng khoảng cách"
+    override val sfActiveFontLabel = "Font hệ thống hiện tại"
+    override val sfApplySystemBtn = "Áp dụng toàn hệ thống"
+    override val sfApplyThisBtn = "Áp dụng"
+    override val sfApplyTypoBtn = "Áp dụng chữ hệ thống"
+    override val sfBuiltinSection = "Font gốc có sẵn trong ROM"
+    override val sfDeleteBtn = "Xóa"
+    override val sfFixCjkPunctDesc = "Tự thu gọn khoảng trắng thừa bên phải dấu độ ° (32.4° C → 32.4°C) và dấu gạch nối – trên các font Trung Quốc / Genshin."
+    override val sfFixCjkPunctTitle = "Tự vá khoảng trắng ký tự CJK (° , –)"
+    override val sfFixVnNfdDesc = "Tự bổ sung 8 dấu tổ hợp (U+0300..U+0323) & bảng OpenType GSUB ccmp — sửa dứt điểm lỗi chữ ộ, ứ, ữ, ệ, ì bị thu nhỏ lệch về Roboto trong Cài đặt & GameCube."
+    override val sfFixVnNfdTitle = "Tự vá lỗi Tiếng Việt tổ hợp (NFD → NFC)"
+    override val sfFontScaleLabel = "Cân cỡ riêng của file Font (UPM Scale)"
+    override val sfImportBtn = "Nhập file Font (.ttf / .otf)"
+    override val sfInspectNfdFixed = "Đã tự vá NFD → NFC"
+    override val sfInspectNfdMissing = "Thiếu dấu tổ hợp NFD"
+    override val sfInspectPunctFixed = "Đã tự vá dấu ° / –"
+    override val sfInspectPunctWide = "Dấu ° / – bị hở"
+    override val sfInspectStatic = "Font tĩnh"
+    override val sfInspectVariable = "Variable Font"
+    override val sfInspectVnOk = "Tiếng Việt"
+    override val sfLibraryEmpty = "Chưa có font nào. Bấm \"Nhập file Font\" ở trên để thêm font vào thư viện."
+    override val sfLibrarySection = "Thư viện Font đã lưu"
+    override val sfLineHeightLabel = "Giãn dòng (Line Height)"
+    override val sfNote = "• Tương thích OriginOS 5 (Android 15) & OriginOS 6 (Android 16), áp dụng nóng không cần khởi động lại và không cần mount /system.\n• Font lưu tại /data/vfonts/ nên vẫn giữ nguyên kể cả khi khởi động lại mất TempRoot.\n• Không bao giờ sửa file font gốc của bạn; nếu muốn về zin chỉ cần bấm Khôi phục vivo Sans gốc."
+    override val sfPatchSection = "Bộ vá & Tinh chỉnh file Font (trên bản sao)"
+    override val sfPreviewHint = "Nhập một file .ttf hoặc .otf để xem trước trực tiếp (hỗ trợ kiểm tra Tiếng Việt NFD/NFC và dấu °/– ngay tại đây)."
+    override val sfPreviewPatching = "Đang áp dụng bản vá xem trước..."
+    override val sfPreviewSection = "Xem trước trực tiếp (gồm mẫu NFD)"
+    override val sfResetPatchBtn = "Mặc định"
+    override val sfResetTypoBtn = "Mặc định"
+    override val sfRestoreDefaultBtn = "Khôi phục vivo Sans gốc (1 chạm)"
+    override val sfSbFontActivePrefix = "Font Thanh trạng thái đang dùng"
+    override val sfSbFontApplySelectedBtn = "Áp dụng font đang chọn cho Thanh trạng thái"
+    override val sfSbFontEnableDesc = "Dùng riêng một file font cho đồng hồ, thông số phụ và chữ chạy dưới thanh trạng thái mà không cần đổi font toàn hệ thống (không cần Root, áp dụng tức thì)."
+    override val sfSbFontEnableTitle = "Bật font riêng cho Thanh trạng thái & Marquee"
+    override val sfScreenTitle = "Font hệ thống & Chữ"
+    override val sfSelectedTag = "Đang chọn"
+    override val sfSpaceWidthLabel = "Độ rộng dấu cách (Space Width)"
+    override val sfStatusBarFontSection = "Font riêng cho Thanh trạng thái & Chữ chạy"
+    override val sfStatusSection = "Font đang áp dụng"
+    override val sfSysFontScaleLabel = "Cỡ chữ hệ thống siêu mịn"
+    override val sfSysWeightAdjLabel = "Độ đậm chữ hệ thống (Weight Adj)"
+    override val sfToastAppliedLive = "Đã áp dụng font hệ thống tức thì!"
+    override val sfToastAppliedRoot = "Đã áp dụng font hệ thống (qua Root)!"
+    override val sfToastFailedPrefix = "Áp dụng thất bại"
+    override val sfToastImportFailed = "Nhập font thất bại"
+    override val sfToastImported = "Đã nhập font"
+    override val sfToastPickFirst = "Hãy nhập và chọn một font trong thư viện trước"
+    override val sfToastRestored = "Đã khôi phục vivo Sans mặc định"
+    override val sfToastSbFontApplied = "Đã áp dụng font riêng cho Thanh trạng thái"
+    override val sfToastSbFontDisabled = "Đã tắt font riêng Thanh trạng thái"
+    override val sfToastTypoApplied = "Đã áp dụng tinh chỉnh chữ hệ thống"
+    override val sfTypographySection = "Tinh chỉnh chữ toàn hệ thống"
+    override val sfVarWeightLabel = "Độ dày mặc định Variable Font (wght)"
+    override val sfVivoWeightLabel = "Độ dày vivo Sans (persist.vivo.fontsize)"
+    override val sfVivoWeightOnlyNote = "Độ dày vivo Sans (persist.vivo.fontsize) chỉ có tác dụng khi dùng font gốc vivo Sans. Với Variable Font tùy chỉnh, hãy chỉnh mục Độ dày mặc định Variable Font (wght) ở trên."
+    override val signalStackHideTypeDesc = "Ẩn chữ loại mạng bên cạnh biểu tượng sóng, chỉ giữ lại 2 tầng vạch sóng."
+    override val signalStackHideTypeTitle = "Ẩn nhãn mạng (5G / 4G)"
+    override val signalStackNote = "Tự động kích hoạt khi lắp và bật 2 SIM (áp dụng cho cả thanh trạng thái và màn hình khóa). Nếu chỉ có 1 SIM hoạt động, hệ thống tự giữ biểu tượng gốc. Hỗ trợ OriginOS 5 & 6."
+    override val signalStackOptionsSection = "Tùy chọn xếp chồng sóng"
+    override val signalStackScaleDesc = "Điều chỉnh tỷ lệ hiển thị của nhãn 5G / 4G / LTE bên cạnh cột sóng."
+    override val signalStackScaleTitle = "Cỡ chữ nhãn mạng"
+    override val extinguishControlsSection = "Điều khiển & Bảo vệ"
+    override val extinguishEnableFirstToast = "Hãy bật công tắc tính năng trước khi thử"
+    override val extinguishFloatingBtnDesc = "Hiện nút tròn nhỏ kéo thả được trên mép màn hình (chạm tắt màn, giữ lâu chọn hẹn giờ)."
+    override val extinguishFloatingBtnTitle = "Nút nổi điều khiển nhanh"
+    override val extinguishGameCubeBtnDesc = "Thêm nút 'Tắt màn' ngay trong Công cụ trò chơi GameCube cạnh nút ROG Info (giữ lâu để đổi hẹn giờ)."
+    override val extinguishGameCubeBtnTitle = "Nút nhanh trong thanh bên GameCube"
+    override val extinguishModeBrightness = "Đèn nền -1 (OLED)"
+    override val extinguishModeDesc = "Ngắt nguồn tấm nền tiết kiệm pin tối đa; Đèn nền -1 tương thích cao nếu game bị dừng khi tắt hiển thị."
+    override val extinguishModePowerOff = "Ngắt nguồn (Power Off)"
+    override val extinguishModeSection = "Chế độ ngắt tấm nền"
+    override val extinguishNote = "Chạy trực tiếp qua system_server không cần Shizuku hay Trợ năng. Phím Nguồn, cuộc gọi đến, hoặc chạm nhanh 5 lần luôn tự động bật lại màn hình an toàn. Bạn cũng có thể thêm ô Quick Settings 'Extinguish' vào Trung tâm điều khiển."
+    override val extinguishTestBtn = "Thử tắt màn ngay (sau 1.2s)"
+    override val extinguishTestToast = "Đang tắt màn • Bấm phím Nguồn hoặc Âm lượng để mở lại"
+    override val extinguishTimerTitle = "Hẹn giờ tự bật sáng lại"
+    override val extinguishTouchLockDesc = "Chặn toàn bộ cảm ứng khi đang tắt màn (chạm nhanh 5 lần liên tiếp để mở khẩn cấp)."
+    override val extinguishTouchLockTitle = "Khóa chạm chống bấm nhầm"
+    override val extinguishWakeVolumeDesc = "Bấm Tăng hoặc Giảm âm lượng để bật sáng lại ngay lập tức (phím Nguồn luôn luôn mở lại được)."
+    override val extinguishWakeVolumeTitle = "Mở màn hình bằng phím Âm lượng"
+    override val featExtinguishDesc = "Ngắt nguồn tấm nền / đèn nền OLED thật trong system_server để treo game & chạy nền không cần Shizuku, tích hợp nút GameCube & Quick Settings."
+    override val featExtinguishLsposedHint = "Yêu cầu LSPosed • Phạm vi: system, com.android.systemui & com.vivo.gamecube"
+    override val featExtinguishTitle = "Tắt màn chạy ngầm (Extinguish)"
+    override val featHideDeviceAdminsDesc = "Khai báo với các ứng dụng đã chọn rằng không có Quản trị viên thiết bị hay Profile/Device Owner nào đang kích hoạt (che cả Shelter Work Profile)."
+    override val featHideDeviceAdminsLsposedHint = "Yêu cầu LSPosed • Phạm vi: Khung hệ thống (system)"
+    override val featHideDeviceAdminsTitle = "Ẩn Quản trị viên thiết bị (theo app)"
+    override val featHideRotationSuggestionDesc = "Ẩn hoàn toàn nút tròn gợi ý xoay màn hình nổi lên ở góc dưới khi nghiêng máy lúc tắt Tự động xoay (hỗ trợ cả cử chỉ và 3 phím, áp dụng ngay)."
+    override val featHideRotationSuggestionLsposedHint = "Yêu cầu LSPosed • Phạm vi: Khung hệ thống (system)"
+    override val featHideRotationSuggestionTitle = "Ẩn nút gợi ý xoay màn hình"
+    override val featIslandAodMusicDesc = "Hiển thị ảnh bìa, tên bài hát và ca sĩ của ứng dụng nhạc bên thứ 3 (Spotify, YouTube Music...) ngay trên AOD."
+    override val featIslandAodMusicLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.aod (Always-On Display)"
+    override val featIslandAodMusicTitle = "Bìa nhạc trên Màn hình luôn bật (AOD)"
+    override val featIslandGlowDesc = "Viền phát sáng (11 kiểu), Hào quang bên trong Đảo (13 hiệu ứng), Vòng tiến độ & Ảnh nền tùy chỉnh khi mở rộng."
+    override val featIslandGlowLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.android.systemui & com.vivo.systemuiplugin"
+    override val featIslandGlowTitle = "Trang trí & Hiệu ứng Đảo"
+    override val featIslandSysEventsDesc = "Hiển thị Đảo cho Sạc pin / FlashCharge, pin thiết bị Bluetooth, thẻ Đèn pin (nút Tắt + tùy chỉnh độ sáng/góc chiếu), và chỉ báo Mic / Camera."
+    override val featIslandSysEventsLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.android.systemui & com.vivo.systemuiplugin"
+    override val featIslandSysEventsTitle = "Sự kiện hệ thống trên Đảo"
+    override val featLyricStripDesc = "Hiển thị dải kính mờ chạy lời karaoke đồng bộ dưới Đảo Nguyên Tử cho Spotify, YouTube Music, Zing MP3... với màu theo ảnh bìa."
+    override val featLyricStripLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.android.systemui"
+    override val featLyricStripTitle = "Thanh lời bài hát Karaoke (Dưới Đảo)"
+    override val islandBgAlphaTitle = "Độ rõ ảnh nền"
+    override val islandBgEnableDesc = "Hiển thị ảnh tùy chọn phía sau thẻ Đảo mở rộng (trình phát nhạc, thẻ lớn)."
+    override val islandBgEnableTitle = "Bật ảnh nền Đảo mở rộng"
+    override val islandBgNoImage = "Chưa chọn ảnh nền"
+    override val islandBgPickBtn = "Chọn ảnh"
+    override val islandBgResetBtn = "Đặt lại"
+    override val islandBgResetToast = "Đã xóa ảnh nền Đảo mở rộng"
+    override val islandBgSavedToast = "Đã lưu ảnh nền Đảo mở rộng"
+    override val islandBgSection = "Ảnh nền Đảo khi mở rộng"
+    override val islandEdgeStyleAurora = "Cực quang"
+    override val islandEdgeStyleComet = "Sao chổi"
+    override val islandEdgeStyleDualComets = "Sao chổi đôi"
+    override val islandEdgeStyleMusicBeat = "Nhịp nhạc"
+    override val islandEdgeStyleNeon = "Neon Cyber"
+    override val islandEdgeStyleOff = "Tắt"
+    override val islandEdgeStylePrismCrystal = "Pha lê"
+    override val islandEdgeStylePulse = "Xung Cyan"
+    override val islandEdgeStyleRainbow = "Cầu vồng"
+    override val islandGlowColorAuto = "Tự động"
+    override val islandGlowColorCustom = "Tự chọn"
+    override val islandGlowColorModeTitle = "Nguồn màu viền"
+    override val islandGlowExpandedDesc = "Tiếp tục hiển thị viền phát sáng xung quanh thẻ Đảo lớn (nhạc, thông báo)."
+    override val islandGlowExpandedTitle = "Giữ viền khi Đảo mở rộng"
+    override val islandGlowIntensityTitle = "Cường độ phát sáng"
+    override val islandGlowNote = "Vẽ trực tiếp bằng phần cứng quanh khung động DynamicCapsuleContainer trên cả OriginOS 5 & 6 (giới hạn 30fps mượt mà), tự bám sát chuyển động co giãn lò xo và tự nghỉ 0% CPU khi ẩn đảo."
+    override val islandGlowSpeedTitle = "Tốc độ chuyển động"
+    override val islandGlowStyleBreathing = "Nhịp thở"
+    override val islandGlowStyleFlowing = "Chạy viền"
+    override val islandGlowStyleSection = "Viền phát sáng Đảo (Edge Glow)"
+    override val islandGlowStyleStatic = "Tĩnh"
+    override val islandGlowWidthTitle = "Độ dày viền sáng"
+    override val islandRingDefault = "Mặc định"
+    override val islandRingNormal = "Vừa"
+    override val islandRingSection = "Vòng tiến độ tải xuống (Progress Ring)"
+    override val islandRingThick = "Dày"
+    override val islandRingThicknessTitle = "Độ dày vòng tiến độ"
+    override val islandRingThin = "Mỏng"
+    override val islandSizeCompact = "Gọn"
+    override val islandSizeLarge = "Lớn"
+    override val islandSizeMedium = "Vừa"
+    override val islandSpeedFast = "Nhanh"
+    override val islandSpeedNormal = "Vừa"
+    override val islandSpeedSlow = "Chậm"
+    override val islandSpotAlphaTitle = "Độ rõ hào quang"
+    override val islandSpotAurora = "Bắc cực quang"
+    override val islandSpotAuroraCurtains = "Màn cực quang"
+    override val islandSpotExpandedDesc = "Tiếp tục hiệu ứng ánh sáng bên trong thẻ Đảo mở rộng."
+    override val islandSpotExpandedTitle = "Giữ hào quang khi mở rộng"
+    override val islandSpotHoloPrism = "Lăng kính Holo"
+    override val islandSpotLaserBeam = "Tia Laser"
+    override val islandSpotLiquidWave = "Sóng lỏng Neon"
+    override val islandSpotMusicGlow = "Màu bìa nhạc"
+    override val islandSpotMusicWave = "Sóng nhạc lỏng"
+    override val islandSpotNebula = "Tinh vân"
+    override val islandSpotOnlyMusicDesc = "Ẩn hào quang khi không có trình phát nhạc hoạt động."
+    override val islandSpotOnlyMusicTitle = "Chỉ hiện khi phát nhạc"
+    override val islandSpotOpal = "Ánh trăng"
+    override val islandSpotPrismMist = "Sương lăng kính"
+    override val islandSpotSection = "Hào quang bên trong Đảo (Aura)"
+    override val islandSpotSizeTitle = "Kích thước hào quang"
+    override val islandSpotSolarFlare = "Bão mặt trời"
+    override val islandSpotSpeedTitle = "Tốc độ hào quang"
+    override val islandSpotStardust = "Đom đóm sao"
+    override val islandSpotSunset = "Hoàng hôn"
+    override val islandSysBluetoothDesc = "Hiện tên thiết bị và % pin khi kết nối tai nghe / loa Bluetooth (cập nhật pin, chạm để mở Cài đặt Bluetooth)."
+    override val islandSysBluetoothTitle = "Bluetooth & Tai nghe TWS"
+    override val islandSysChargingDesc = "Hiện vòng % pin và trạng thái sạc nhanh / không dây khi cắm cáp."
+    override val islandSysChargingTitle = "Sạc pin & FlashCharge"
+    override val islandSysEventsNote = "Hoạt động ổn định trên cả OriginOS 5 & 6. Khi bật đèn pin, chỉ cần chạm lên viên thuốc Đảo để tắt ngay không cần kéo bảng điều khiển."
+    override val islandSysEventsSection = "Loại sự kiện hệ thống"
+    override val islandSysFlashlightDesc = "Hiện thẻ Đèn pin kèm nút Tắt; chạm vào đảo để mở rộng tùy chỉnh độ sáng và góc chiếu."
+    override val islandSysFlashlightTitle = "Thẻ Đèn pin"
+    override val islandSysPrivacyDesc = "Cảnh báo trực tiếp trên đảo khi ứng dụng đang dùng Micro hoặc Camera."
+    override val islandSysPrivacyTitle = "Chỉ báo Quyền riêng tư (Mic / Camera)"
+    override val lyricStripDualLineDesc = "Hiện thêm dòng lời tiếp theo mờ nhẹ phía dưới câu đang hát."
+    override val lyricStripDualLineTitle = "Hiển thị 2 dòng (Xem trước câu sau)"
+    override val lyricStripFontTitle = "Cỡ chữ lời bài hát"
+    override val lyricStripHideLandDesc = "Ẩn dải lời khi xem video toàn màn hình hoặc chơi game màn hình ngang."
+    override val lyricStripHideLandTitle = "Tự ẩn khi xoay ngang"
+    override val lyricStripNote = "Lấy trực tiếp MediaSession đang phát trong SystemUI và tự động ẩn khi khóa màn hình, khi đảo mở rộng thành thẻ lớn hoặc khi xoay ngang."
+    override val lyricStripOffsetYTitle = "Khoảng cách dưới Đảo"
+    override val lyricStripOnlineDesc = "Tự động tìm và lưu bộ nhớ đệm lời LRC chuẩn thời gian theo tên bài hát & ca sĩ."
+    override val lyricStripOnlineTitle = "Tự tải lời đồng bộ (LRCLIB)"
+    override val lyricStripOpacityTitle = "Độ mờ nền kính"
+    override val lyricStripOptionsSection = "Tuỳ chỉnh dải lời bài hát"
+    override val lyricStripSyncOffsetTitle = "Bù độ trễ lời (ms)"
+    override val bypassLinkNativeDesc = "Khi bật công tắc Sạc nhánh ở ô Cài đặt nhanh hoặc bảng GameCube, tự động áp dụng ngưỡng pin bên dưới để bật cấp nguồn trực tiếp phần cứng (disable_charge=1) và tạm dừng Charge Boost; tắt sẽ trả về quy tắc bình thường."
+    override val bypassLinkNativeTargetDesc = "Cho phép sạc tới mức này rồi mới bật cấp nguồn trực tiếp (nếu pin đang cao hơn sẽ ngắt sạc ngay). Khuyên dùng 50% – 60% khi chơi game lâu."
+    override val bypassLinkNativeTargetTitle = "Ngưỡng % khi bật Sạc nhánh"
+    override val bypassLinkNativeTitle = "Liên kết công tắc Sạc nhánh (QS & GameCube)"
+    override val catIsland = "Đảo Island"
+    override val ctsVoiceMatchUnlockDesc = "Cấp quyền Hotword & tự giữ dịch vụ giọng nói Google trên ROM CN để bật gọi \"Ok Google\" / \"Hey Google\" (hoạt động khi sáng màn hình; chọn Google làm Trợ lý mặc định)."
+    override val ctsVoiceMatchUnlockTitle = "Mở khóa Ok Google / Voice Match"
+    override val featMusicCoverFlipDesc = "Thêm hiệu ứng lật thẻ 3D trục Y kèm bật nảy nhẹ cho bìa album khi chuyển bài trên Đảo Nguyên Tử mở rộng."
+    override val featMusicCoverFlipLsposedHint = "Yêu cầu LSPosed • Phạm vi: com.vivo.musicwidgetmix (tùy chọn thêm com.vivo.sps)"
+    override val featMusicCoverFlipTitle = "Lật bìa nhạc 3D trên Đảo"
+    override val featPkgInstDesc = "Bỏ qua màn hình chờ quét sâu bảo mật, cảnh báo xác minh đăng ký ứng dụng, hộp thoại bật Bảo vệ siêu cấp và gợi ý V-Appstore trên trình cài đặt APK gốc của Vivo."
+    override val featPkgInstLsposedHint = "Yêu cầu LSPosed • Phạm vi: Trình cài đặt gói (com.android.packageinstaller)"
+    override val featPkgInstTitle = "Dọn sạch Trình cài đặt gói gốc"
+    override val featuresSwitchToGridDesc = "Đổi sang dạng lưới 2 cột"
+    override val featuresSwitchToListDesc = "Đổi về dạng danh sách thu gọn"
+    override val hideDeviceAdminsAppsDesc = "Các ứng dụng được chọn sẽ thấy danh sách Quản trị viên thiết bị trống hoàn toàn."
+    override val hideDeviceAdminsAppsSection = "Ứng dụng áp dụng"
+    override val hideDeviceAdminsAppsTitle = "Chọn ứng dụng cần che"
+    override val hideDeviceAdminsEditorTitle = "Ẩn Quản trị viên thiết bị"
+    override val hideDeviceAdminsNote = "Hook trực tiếp DevicePolicyManagerService trong system_server nên các ứng dụng được chọn không cần tích vào phạm vi LSPosed, không ảnh hưởng Cài đặt hay Shelter và có hiệu lực ngay (hỗ trợ OriginOS 5 & 6)."
+    override val islandCallsDesc = "Hiển thị sóng âm cuộc gọi Zalo, Messenger, Telegram, WhatsApp, Discord..."
+    override val islandCallsTitle = "Cuộc gọi & VoIP"
+    override val islandDownloadBlacklistDesc = "Bỏ qua thông báo tải xuống từ các app đã chọn"
+    override val islandDownloadBlacklistTitle = "Danh sách đen tải xuống"
+    override val islandDownloadExitAnimDesc = "Khi vuốt về màn hình chính từ app đang tải, cửa sổ sẽ thu thẳng vào Đảo (cần phạm vi Launcher)."
+    override val islandDownloadExitAnimTitle = "Hiệu ứng thu app tải về Đảo"
+    override val islandDownloadPercentOutsideDesc = "Vẽ con số % sắc nét ngay bên trái vòng tròn tải xuống."
+    override val islandDownloadPercentOutsideTitle = "Hiện % bên ngoài vòng tiến độ"
+    override val islandDownloadsDesc = "Hiện vòng tiến độ tải từ trình duyệt, Google Play, ADM, Telegram..."
+    override val islandDownloadsTitle = "Tiến độ tải xuống"
+    override val islandExpandAllDesc = "Chạm vào Đảo để mở thẻ lớn xem chi tiết & nút thao tác thay vì vào thẳng ứng dụng (OTP vẫn chạm 1 lần để sao chép)"
+    override val islandExpandAllTitle = "Mở rộng thẻ Đảo cho mọi ứng dụng"
+    override val islandExpandAppsDesc = "Chọn từng ứng dụng muốn chạm để mở rộng thẻ Đảo lớn (Đồng hồ bấm giờ/Hẹn giờ luôn hỗ trợ mở rộng)"
+    override val islandExpandAppsTitle = "Ứng dụng mở rộng thẻ Đảo"
+    override val islandGestureSection = "Cử chỉ & độ nhạy chuyển Đảo"
+    override val islandMusicBlacklistDesc = "Loại trừ các ứng dụng không muốn hiện lên đảo nhạc"
+    override val islandMusicBlacklistTitle = "Danh sách đen app nhạc"
+    override val islandMusicLockscreenDesc = "Cho phép Spotify, YouTube Music... hiển thị thẻ nhạc trên màn hình khóa."
+    override val islandMusicLockscreenTitle = "Hiện nhạc thứ 3 trên Màn hình khóa"
+    override val islandRecordingDesc = "Hiển thị đồng hồ ghi trực tiếp trên Đảo kèm thẻ mở rộng có nút Tạm dừng / Dừng ghi"
+    override val islandRecordingTitle = "Ghi màn hình & Ghi âm"
+    override val islandSpringBounceTitle = "Độ nảy hiệu ứng lò xo"
+    override val islandSpringSpeedTitle = "Tốc độ chuyển động lò xo"
+    override val islandSwipeSensitivityDesc = "Tăng để rút ngắn quãng vuốt và mở rộng góc vuốt ngang; giảm để tránh vuốt nhầm."
+    override val islandSwipeSensitivityTitle = "Độ nhạy vuốt Đảo"
+    override val islandSwipeSwitchDesc = "Vuốt ngang trực tiếp trên Đảo chính để xoay vòng giữa các ứng dụng nhạc hoặc sự kiện đang chạy."
+    override val islandSwipeSwitchTitle = "Vuốt trái/phải để chuyển Đảo"
+    override val islandSystemAppsDesc = "Cho phép thông báo từ ứng dụng hệ thống (Tin nhắn, Chụp/Ghi màn hình, Ghi âm, Lịch, Cài đặt...); vẫn tự lọc rác nền"
+    override val islandSystemAppsTitle = "Thông báo ứng dụng hệ thống"
+    override val islandTaxiDesc = "Theo dõi chuyến xe / đơn giao hàng trên Đảo (Grab, Be, Xanh SM, ShopeeFood, Gojek, Uber, Yandex...)."
+    override val islandTaxiTitle = "Đặt xe & Giao đồ ăn"
+    override val islandTimersDesc = "Hiển thị đồng hồ đếm ngược / bấm giờ trực tiếp trên Đảo."
+    override val islandTimersTitle = "Hẹn giờ & Bấm giờ"
+    override val sbCpuFreqRefreshTitle = "Chu kỳ cập nhật CPU GHz"
+    override val sbCpuRefreshTitle = "Chu kỳ cập nhật CPU %"
+    override val sbGpuRefreshTitle = "Chu kỳ cập nhật GPU %"
+    override val sbMarqueeShowInGameDesc = "Tắt để tự động ẩn dải chữ chạy khi đang vào game (Chế độ trò chơi)."
+    override val sbMarqueeShowInGameTitle = "Hiển thị khi chơi game"
+    override val sbMarqueeShowLandscapeDesc = "Tắt để tự động ẩn dải chữ chạy khi màn hình xoay ngang."
+    override val sbMarqueeShowLandscapeTitle = "Hiển thị khi xoay ngang"
+    override val sbPowerRefreshTitle = "Chu kỳ cập nhật công suất"
+    override val sbTempRefreshTitle = "Chu kỳ cập nhật nhiệt độ"
+    override val themeStudioDesc = "Tùy chỉnh màu sắc, nền ảnh/video, thẻ Trang chủ, Sticker, thanh nổi & gói .ohtheme"
+    override val themeStudioOpenBtn = "Mở Studio"
+    override val themeStudioResetBtn = "Đặt lại"
+    override val themeStudioResetConfirmMsg = "Toàn bộ màu tùy chỉnh, ảnh/video nền, ảnh thẻ Home, Sticker và thanh nổi sẽ trở về mặc định."
+    override val themeStudioResetConfirmTitle = "Đặt lại giao diện?"
+    override val themeStudioResetDoneToast = "Đã đặt lại giao diện mặc định"
+    override val themeStudioTitle = "Studio Giao diện"
+    override val tsAddStickerBtn = "Thêm Sticker"
+    override val tsBgActiveDynamic = "Đang dùng nền động"
+    override val tsBgActivePhoto = "Đang dùng ảnh tĩnh"
+    override val tsBgBlurLabel = "Độ mờ nền (Blur)"
+    override val tsBgCropBtn = "Cắt & Chỉnh vị trí"
+    override val tsBgMediaSection = "Ảnh nền & Hình nền động toàn app"
+    override val tsBgNone = "Chưa đặt hình nền tùy chỉnh"
+    override val tsBgScrimLabel = "Lớp phủ tối / sáng (Scrim)"
+    override val tsCardAlphaLabel = "Độ đậm thẻ kính (Card Alpha)"
+    override val tsClearBgBtn = "Xóa nền"
+    override val tsClearHeroBtn = "Xóa ảnh thẻ"
+    override val tsColorSpec2021 = "Spec 2021 (Cổ điển)"
+    override val tsColorSpec2025 = "Spec 2025 (Mới)"
+    override val tsColorSpecSection = "Chuẩn thuật toán màu"
+    override val tsCropDialogTitleBg = "Chỉnh khung hình nền"
+    override val tsCropDialogTitleHero = "Chỉnh khung ảnh thẻ"
+    override val tsCropHint = "Kéo bằng 1 ngón để chọn vùng hiển thị, chụm 2 ngón để thu phóng."
+    override val tsCropPosXLabel = "Vị trí ngang (Trái / Phải)"
+    override val tsCropPosYLabel = "Vị trí dọc (Trên / Dưới)"
+    override val tsCropPresetBottom = "Dưới"
+    override val tsCropPresetCenter = "Giữa"
+    override val tsCropPresetLeft = "Trái"
+    override val tsCropPresetRight = "Phải"
+    override val tsCropPresetTop = "Trên"
+    override val tsCropZoomLabel = "Thu phóng"
+    override val tsCustomHomeTitleHint = "VD: iQOO Neo 10 Pro+ • OriginHooks"
+    override val tsCustomHomeTitleLabel = "Tiêu đề tùy chỉnh (để trống = mặc định)"
+    override val tsDynamicMuteDesc = "Khuyên bật để không ảnh hưởng âm thanh nhạc hoặc game."
+    override val tsDynamicMuteTitle = "Tắt tiếng video nền"
+    override val tsDynamicSpeedLabel = "Tốc độ phát video"
+    override val tsExportSuccessFmt = "Đã xuất gói Theme (%d tệp • %s)"
+    override val tsExportThemeBtn = "Xuất gói .ohtheme"
+    override val tsExtractBgColorDesc = "Tự động trích màu nổi bật khi đổi ảnh hoặc video nền."
+    override val tsExtractBgColorTitle = "Tự lấy màu từ hình nền"
+    override val tsExtractNowBtn = "Trích màu ngay"
+    override val tsExtractedSwatchesLabel = "Màu trích từ hình nền (Palette)"
+    override val tsFeaturesGridDesc = "Chuyển tab Tính năng giữa danh sách thu gọn ban đầu và lưới ô danh mục 2 cột."
+    override val tsFeaturesGridTitle = "Tab Tính năng dạng lưới 2 cột"
+    override val tsFloatingBarDesc = "Chuyển thanh tab dưới đáy thành dạng viên thuốc nổi bo tròn kiểu Miuix."
+    override val tsFloatingBarTitle = "Thanh điều hướng nổi (Floating Bar)"
+    override val tsHeroCropBtn = "Cắt & Chỉnh vị trí"
+    override val tsHeroMediaSection = "Ảnh nền / Nền động thẻ Trang chủ"
+    override val tsHeroScrimLabel = "Lớp phủ đọc chữ thẻ Home"
+    override val tsHeroTextSection = "Nội dung & Trang trí thẻ Home"
+    override val tsHideHomeDecorDesc = "Ẩn biểu tượng vòng tròn tích xanh/cảnh báo ở góc dưới phải."
+    override val tsHideHomeDecorTitle = "Ẩn vòng tròn trạng thái góc phải"
+    override val tsHideHomeSubtitleDesc = "Giữ thẻ Trang chủ tối giản, tập trung vào ảnh banner & Sticker."
+    override val tsHideHomeSubtitleTitle = "Ẩn dòng trạng thái phụ"
+    override val tsImportSuccessFmt = "Đã áp dụng gói Theme (%d tài nguyên)"
+    override val tsImportThemeBtn = "Nhập gói .ohtheme"
+    override val tsIncludeVideoDesc = "Bao gồm tệp MP4/WebM khi xuất gói (tệp xuất sẽ nặng hơn)."
+    override val tsIncludeVideoTitle = "Đính kèm video nền động"
+    override val tsKeyColorAuto = "Tự động"
+    override val tsKeyColorCustomBtn = "Tự chọn HSV"
+    override val tsKeyColorSection = "Màu chủ đạo (Key Color)"
+    override val tsMediaErrorPrefix = "Không thể nạp tệp"
+    override val tsMediaPickedToast = "Đã cập nhật hình ảnh / video"
+    override val tsPackageDesc = "Đóng gói toàn bộ màu sắc, ảnh nền, banner thẻ Home và Sticker thành 1 tệp .ohtheme để sao lưu hoặc chia sẻ."
+    override val tsPackageSection = "Xuất & Nhập gói chủ đề (.ohtheme)"
+    override val tsPaletteStyleSection = "Phong cách bảng màu (10 kiểu)"
+    override val tsPickDynamicBgBtn = "Chọn Video / GIF"
+    override val tsPickHeroBannerBtn = "Chọn ảnh thẻ"
+    override val tsPickHeroDynamicBtn = "Chọn Video / GIF"
+    override val tsPickStaticBgBtn = "Chọn ảnh nền"
+    override val tsPreviewAccentBtn = "Điểm nhấn"
+    override val tsPreviewBadge = "Xem trước trực tiếp"
+    override val tsPreviewCardSubtitle = "Áp dụng toàn bộ 30+ màn hình"
+    override val tsPreviewCardTitle = "Thẻ kính mẫu"
+    override val tsPreviewStickerHint = "Chạm & kéo / 2 ngón phóng to xoay Sticker trực tiếp trên thẻ"
+    override val tsPureBlackDesc = "Đặt nền và bề mặt thành đen #000000 ở chế độ tối."
+    override val tsPureBlackTitle = "Nền đen tuyệt đối (AMOLED)"
+    override val tsPureMiuixChip = "Thuần Miuix"
+    override val tsShowBadgesDesc = "Hiện chấm báo và nhãn tính năng mới hoặc vừa sửa lỗi trên danh sách."
+    override val tsShowBadgesTitle = "Hiển thị nhãn Mới / Fix"
+    override val tsStickerCenterBtn = "Căn giữa"
+    override val tsStickerDeleteBtn = "Xóa Sticker"
+    override val tsStickerOpacityLabel = "Độ mờ đục"
+    override val tsStickerRemoveBgBtn = "Xóa nền sticker"
+    override val tsStickerRestoreBgBtn = "Khôi phục ảnh gốc"
+    override val tsStickerRotationLabel = "Góc xoay"
+    override val tsStickerSizeLabel = "Kích thước Sticker"
+    override val tsStickersEmpty = "Chưa có Sticker nào. Thêm ảnh PNG trong suốt hoặc GIF động rồi kéo thả ngay trên khung xem trước."
+    override val tsStickersSection = "Nhãn dán (Stickers — PNG / WebP / GIF)"
+    override val tsTabBackground = "Hình nền"
+    override val tsTabColors = "Màu sắc"
+    override val tsTabHomeCard = "Thẻ Home"
+    override val tsTabLayout = "Bố cục"
+    override val tsTabPackage = "Gói Theme"
+    override val tsTextColorCustomBtn = "Chọn màu chữ tùy chỉnh (HSV)"
+    override val tsTextColorDesc = "Chọn màu chữ nổi bật hơn nếu chữ bị trùng màu với hình nền tùy chỉnh."
+    override val tsTextColorSection = "Màu chữ tùy chỉnh"
+    override val tsVideoEngineExo = "ExoPlayer (Mượt)"
+    override val tsVideoEngineNative = "Native (Nhẹ pin)"
+    override val tsVideoEngineTitle = "Engine phát Video nền"
+    override val uiStyleDesc = "Chuyển giữa Miuix gốc và Material 3 Expressive (kiểu SukiSU Nova)."
+    override val uiStyleMaterial = "Material"
+    override val uiStyleMiuix = "Miuix"
+    override val uiStyleTitle = "Phong cách giao diện"
+    override val featLauncherGenieTitle = "Hoạt ảnh đóng mở app kiểu Genie"
+    override val featLauncherGenieDesc = "Bật hiệu ứng uốn cong/hút lỏng kiểu macOS Genie 120fps bằng GPU SurfaceFlinger khi mở và đóng ứng dụng trên OriginOS 5 & 6."
+    override val featLauncherGenieLsposedHint = "Yêu cầu LSPosed • Phạm vi: Màn hình chính (com.bbk.launcher2)"
+    override val genieStyleSection = "Kiểu hiệu ứng & Kích hoạt"
+    override val genieStyleTitle = "Kiểu uốn cong Genie"
+    override val genieStyleAuto = "Tự động bóp về hướng icon (Chuẩn)"
+    override val genieStyleBottom = "Luôn bóp đáy kiểu macOS Genie (\\_/)"
+    override val genieStyleTop = "Luôn bóp đỉnh (/‾\\)"
+    override val genieStyleSfLiquid = "Uốn cong lỏng OriginOS 6"
+    override val genieOnOpenTitle = "Áp dụng khi mở ứng dụng"
+    override val genieOnOpenDesc = "Cửa sổ app bung lỏng từ biểu tượng ra toàn màn hình."
+    override val genieOnCloseTitle = "Áp dụng khi đóng ứng dụng"
+    override val genieOnCloseDesc = "Cửa sổ app uốn cong hút mượt vào biểu tượng khi về màn hình chính."
+    override val genieKeepBlurTitle = "Giữ làm mờ động khi chuyển cảnh"
+    override val genieKeepBlurDesc = "Kết hợp hiệu ứng uốn GPU với làm mờ chuyển cảnh động của hệ thống."
+    override val genieTuningSection = "Tinh chỉnh vật lý"
+    override val geniePreviewSection = "Xem trước trực tiếp"
+    override val geniePreviewTapHint = "Chạm để phát lại • cập nhật tức thì theo cả 5 thanh trượt"
+    override val geniePresetsSection = "Preset nhanh"
+    override val geniePresetGentle = "Nhẹ nhàng"
+    override val geniePresetStandard = "Tiêu chuẩn"
+    override val geniePresetSnappy = "Nhanh gọn"
+    override val geniePresetExpressive = "Nổi bật"
+    override val genieIntensityTitle = "Cường độ uốn cong (Bóp hình thang)"
+    override val genieStretchTitle = "Độ kéo dài theo quỹ đạo"
+    override val genieThrowHeightTitle = "Độ cao khi hất về"
+    override val genieCornerRadiusTitle = "Độ bo góc tròn"
+    override val genieStiffnessTitle = "Tốc độ / Độ cứng lò xo"
+    override val genieForceStopLauncher = "Buộc dừng Màn hình chính (com.bbk.launcher2)"
+    override val genieNote = "Sử dụng trực tiếp dựng hình phối cảnh GPU SurfaceFlinger 120fps trên cả OriginOS 5 & 6 kèm tự động dò lớp R8. Tùy chỉnh có hiệu lực ngay; nếu mới cấp phạm vi Launcher thì bấm Buộc dừng Màn hình chính 1 lần."
+    override val featCorePatchTitle = "Vá chữ ký & Cài đặt APK (CorePatch)"
+    override val featCorePatchDesc = "Bỏ qua kiểm tra chữ ký APK, cho phép hạ cấp, cài đè khác chữ ký, vượt minSdk và tắt quét Play Protect (OriginOS 5 & 6)."
+    override val featCorePatchLsposedHint = "Cần bật phạm vi Khung hệ thống (system) trong LSPosed. Có hiệu lực ngay khi bật."
+    override val cpSignatureSection = "Bỏ qua chữ ký & Hạ cấp"
+    override val cpDowngradeTitle = "Cho phép hạ cấp ứng dụng (Downgrade)"
+    override val cpDowngradeDesc = "Cho phép cài đặt phiên bản cũ đè lên phiên bản mới hơn mà không cần gỡ."
+    override val cpVerificationTitle = "Bỏ qua xác minh chữ ký APK"
+    override val cpVerificationDesc = "Cho phép cài APK đã chỉnh sửa nội dung hoặc chữ ký không hợp lệ."
+    override val cpDigestTitle = "Cho phép cài đè khác chữ ký (Bypass Digest)"
+    override val cpDigestDesc = "Cho phép cài đè ứng dụng hiện có bằng bản APK ký bằng khóa khác."
+    override val cpExactSigTitle = "Cho phép Split APK khác chữ ký"
+    override val cpExactSigDesc = "Bỏ kiểm tra khớp chữ ký tuyệt đối giữa gói base và các gói split (.apks/.xapk)."
+    override val cpUsePrevSigTitle = "Dùng chữ ký cũ của ứng dụng đã cài (Thận trọng)"
+    override val cpUsePrevSigDesc = "Giữ nguyên chứng chỉ chữ ký của bản đang cài khi cập nhật đè. Chỉ bật khi thật sự cần."
+    override val cpSharedUserTitle = "Bỏ qua xác minh sharedUserId"
+    override val cpSharedUserDesc = "Cho phép các gói dùng chung sharedUserId sử dụng chữ ký khác nhau."
+    override val cpInstallChecksSection = "Ràng buộc cài đặt & Hệ thống"
+    override val cpMinSdkTitle = "Bỏ qua giới hạn minSdkVersion"
+    override val cpMinSdkDesc = "Cho phép cài APK yêu cầu phiên bản Android cao hơn phiên bản máy hiện tại."
+    override val cpArscAlignTitle = "Bỏ qua ràng buộc căn lề resources.arsc"
+    override val cpArscAlignDesc = "Cho phép cài APK có tệp resources.arsc bị nén hoặc chưa căn lề 4-byte."
+    override val cpDisableVerifierTitle = "Tắt tác nhân quét cài đặt (Play Protect)"
+    override val cpDisableVerifierDesc = "Bỏ qua bước gửi quét Play Protect / trình xác minh hệ thống khi cài APK."
+    override val cpDisableDevVerifTitle = "Tắt xác minh nhà phát triển (Android 16+)"
+    override val cpDisableDevVerifDesc = "Bỏ qua kiểm tra danh tính nhà phát triển trên các bản Android 16+ mới."
+    override val cpHiddenApiSysAppTitle = "Mở Hidden API cho app hệ thống đã sửa chữ ký"
+    override val cpHiddenApiSysAppDesc = "Giúp ứng dụng hệ thống đã mod (mất chữ ký platform) gọi được Hidden API không bị crash."
+    override val cpDisableAdbRestrictTitle = "Tắt hạn chế cài/gỡ qua ADB (OriginOS)"
+    override val cpDisableAdbRestrictDesc = "Bỏ qua bước xác minh / hỏi mật khẩu của Vivo khi cài đặt hoặc gỡ ứng dụng qua ADB."
+    override val cpBypassBlocklistTitle = "Bỏ qua danh sách đen cấm cài đặt (OriginOS)"
+    override val cpBypassBlocklistDesc = "Bỏ qua chặn cài từ danh sách đen máy chủ/nội bộ Vivo và CoreAppsGuard (mã lỗi -201/-903/-904/-909/-910)."
+    override val cpNote = "Bản vá sạch (clean-room) cho PackageManager trên OriginOS 5 & 6 (phạm vi system). Nếu đang cài module CorePatch rời trong LSPosed, hãy tắt module rời để tránh hook chồng nhau. Bật/tắt có hiệu lực tức thì không cần khởi động lại."
+    override val featInstallerLockerTitle = "Khóa trình cài đặt (Installer Locker)"
+    override val featInstallerLockerDesc = "Chặn và chuyển hướng mọi yêu cầu cài đặt APK, phiên cài đặt (CONFIRM_INSTALL) và gỡ cài đặt sang trình cài đặt bạn chọn."
+    override val featInstallerLockerLsposedHint = "Chỉ cần bật phạm vi Khung hệ thống (system) trong LSPosed — tự áp dụng toàn hệ thống không cần chọn từng app."
+    override val ilTargetSection = "Trình cài đặt đích (Chạm để chọn • Nhấn giữ để bật Force Component)"
+    override val ilSystemDefaultTitle = "Mặc định hệ thống"
+    override val ilSystemDefaultDesc = "Dùng trình cài đặt mặc định của hệ thống"
+    override val ilNoInstallersFound = "Không tìm thấy trình cài đặt APK nào trên thiết bị."
+    override val ilOptionsSection = "Tùy chọn chuyển hướng"
+    override val ilInterceptSessionTitle = "Chặn phiên cài đặt hiện đại (Session Install)"
+    override val ilInterceptSessionDesc = "Chuyển hướng hộp thoại xác nhận CONFIRM_INSTALL của các app dùng PackageInstaller.Session / split APK."
+    override val ilInterceptUninstallTitle = "Chuyển hướng gỡ cài đặt"
+    override val ilInterceptUninstallDesc = "Chuyển các yêu cầu gỡ ứng dụng (ACTION_DELETE / UNINSTALL_PACKAGE) sang trình cài đặt đã khóa."
+    override val ilForceComponentTitle = "Cưỡng chế gọi Activity đích (Force Component)"
+    override val ilForceComponentDesc = "Chỉ định thẳng lớp Activity của trình cài đặt đích để vượt qua app cố tình gọi cứng trình cài đặt hệ thống."
+    override val ilFixUriPermTitle = "Tự động cấp quyền đọc URI (Android 14–16)"
+    override val ilFixUriPermDesc = "Tự thêm FLAG_GRANT_READ_URI_PERMISSION khi chuyển hướng tệp APK để tránh lỗi quyền đọc đường dẫn."
+    override val ilNote = "Bộ định tuyến trình cài đặt clean-room trong system_server cho OriginOS 5 & 6. Tự động hoàn nguyên về trình cài đặt gốc nếu app đích bị gỡ hoặc không hỗ trợ hành động đó. Hãy tắt module InxLocker rời trong LSPosed nếu có."
 }
 
 object EnglishStrings : AppStrings {
-    override val appName = "OriginHooks"
+    override val appName = "OriginHooks Fork"
     override val tabHome = "Home"
     override val tabFeatures = "Features"
     override val tabSettings = "Settings"
+    override val tabExtras = "More"
+    override val extrasAppsSection = "Companion Apps (APK)"
+    override val extrasModulesSection = "TempRoot Modules (ZIP)"
+    override val extrasPurposeSection = "Purpose & Notes"
+    override val extrasDownloadSection = "Link & Download"
+    override val extrasGithubLinkLabel = "GitHub Link"
+    override val extrasDownloadBtn = "Download from GitHub"
+    override val extrasDownloadingBtn = "Downloading..."
+    override val extrasOpenBrowserBtn = "Open link in browser"
+    override val extrasDownloadSuccess = "Downloaded to Download/"
+    override val extrasDownloadFailed = "Download failed"
+    override val extrasApkBadge = "APK · GitHub"
+    override val extrasModuleBadge = "Module ZIP"
+    override val extrasGameCubeTitle = "GameCube Unlock by Koskori"
+    override val extrasGameCubeSubtitle = "Unlock MONSTER+, Frame Interpolation, VSR & thermal bypass"
+    override val extrasGameCubeDesc = "Dedicated LSPosed module for vivo / iQOO devices running OriginOS 5 & 6. Unlocks MONSTER+, Frame Interpolation (MEMC), Super Resolution (VSR), SuperGyro, GPU controls, per-app game profiles, and multi-tier thermal bypass (System / GameWatch / PEM)."
+    override val extrasGameCubeNote = "Version 0.1.42 (PD2463 v2 · ~5.2 MB). Tap Download to fetch the APK directly from GitHub, install it, and enable in LSPosed (scope: GameCube, GameWatch, System Framework, PEM).\n\n• How to enable Advanced Mode (Bypass): Open GameCube Unlock and tap the author's name multiple times to unlock Advanced Mode, then enable Bypass mode.\n• Note: May not be compatible with all devices."
+    override val extrasCompanionApkLabel = "Companion App (APK · GitHub)"
+    override val extrasDownloadCompanionApkBtn = "Download Companion APK from GitHub"
     override val refresh = "Refresh"
     override val back = "Back"
     override val applyNow = "Apply Now (No Force Stop Needed)"
@@ -1650,6 +3482,17 @@ object EnglishStrings : AppStrings {
     override val hookStatusNeedLsposed = "Activate OriginHooks in LSPosed to unlock this feature."
     override val hookStatusMissingScopePrefix = "Scope not enabled in LSPosed:"
     override val featureInfoBtnDesc = "Feature details"
+    override val featurePreviewBtn = "Preview"
+    override val featurePreviewHint = "Screenshot/video preview of this feature."
+    override val featurePreviewLoading = "Loading preview…"
+    override val featurePreviewEmptyTitle = "No preview yet"
+    override val featurePreviewEmptyDesc = "Add images or a short video to assets/previews/{id}/ (for example 1.webp, 2.png, preview.mp4)."
+    override val featurePreviewScreenshot = "Screenshot"
+    override val featurePreviewVideo = "Video"
+    override val featurePreviewNoScreenshot = "No screenshot available for this feature."
+    override val featurePreviewVideoError = "Could not load video preview."
+    override val featurePreviewImageError = "Could not load image preview."
+    override val featurePreviewAutoCaption = "Auto-generated illustrative preview"
     override val futureExtensibleNote = "Tap each row to open its custom settings."
     override val filterAll = "All"
     override val filterEnabled = "Enabled"
@@ -1657,7 +3500,10 @@ object EnglishStrings : AppStrings {
     override val catSystemNetwork = "System & Network"
     override val catCnRestrictions = "CN ROM Unlocks"
     override val catGesturesAi = "Gestures & AI"
+    override val catGames = "Games"
+    override val catCharging = "Charging"
     override val featureSearchHint = "Search features or target package..."
+    override val featureSearchNoResults = "No features found"
     override val featureSearchBtnDesc = "Search features"
     override val featureNoMatch = "No matching features found."
 
@@ -1725,7 +3571,10 @@ object EnglishStrings : AppStrings {
     override val actionForceStopOta = "Force Stop System Update"
     override val actionForceStopSystemUi = "Force Stop System UI (com.android.systemui)"
     override val actionForceStopSentPrefix = "Force-stopped:"
+    override val actionRestartMusicWidget = "Restart MusicWidget (com.vivo.musicwidgetmix)"
     override val actionForceStopFallbackToast = "System scope not granted — opened App Info so you can tap Force Stop."
+    override val actionRestartGameCube = "Restart GameCube (force-stop)"
+    override val actionRestartInstaller = "Restart Package Installer"
     override val actionLiveEffectBtn = "Instant Live Effect (No Force Stop Needed)"
     override val actionLiveEffectDialogTitle = "No Force Stop or Reboot Needed"
     override val bgNetLiveEffectDialogMsg = "This hook runs live inside system_server memory and takes effect immediately when toggled ON or OFF. You do not need to force-stop any app or reboot your device."
@@ -1926,6 +3775,8 @@ object EnglishStrings : AppStrings {
     override val wbOptionsSection = "Display Options"
     override val wbShowExitBtnTitle = "Show \"Exit Workbench\" button"
     override val wbShowExitBtnDesc = "Keep the top-right Exit button visible (turn off for a cleaner screen — you can still exit from the top bar menu)."
+    override val wbKeepSideAppsTitle = "Keep side apps running (Multi-Resume)"
+    override val wbKeepSideAppsDesc = "Prevent OriginOS from pausing (ForceInvisible) side/top strip apps when switching to another app in Workbench."
     override val wbQuickActionsSection = "Quick Access"
     override val wbLaunchNowBtn = "Launch Origin Workbench Now"
     override val wbPinShortcutBtn = "Pin Desktop Shortcut"
@@ -1971,7 +3822,9 @@ object EnglishStrings : AppStrings {
     override val multiFfLimitDesc = "Maximum number of floating windows open at once (2 to 10)."
     override val multiFfPadBoundsTitle = "Tablet-style wider windows"
     override val multiFfPadBoundsDesc = "Makes the default floating window size wider and more comfortable."
-    override val multiFfDetailNote = "Supports both OriginOS 5 and OriginOS 6. After 1 soft reboot on first install, slider and size changes apply immediately."
+    override val multiFfMiniGridTitle = "Auto 3-Col Mini Grid & Keep Pos"
+    override val multiFfMiniGridDesc = "Align mini windows Right → Center → Left in rows and restore each window to its exact slot."
+    override val multiFfDetailNote = "Supports both OriginOS 5 and OriginOS 6. After 1 soft reboot on first install, slider, size, and mini-grid changes apply immediately."
 
     override val featPrivacyTitle = "Disable Vivo Telemetry Services"
     override val featPrivacyDesc = "Turn off unwanted Vivo background logging, analytics, and telemetry services for a lighter, cooler phone — reversible anytime."
@@ -2071,6 +3924,7 @@ object EnglishStrings : AppStrings {
     override val aboutSection = "About"
     override val authorSection = "Author"
     override val authorLabel = "Author"
+    override val authorForkLabel = "Fork author"
     override val telegramLabel = "Telegram"
     override val versionTitle = "Version"
     override val modularTitle = "Extensible Hub"
@@ -2102,7 +3956,7 @@ object EnglishStrings : AppStrings {
     override val updateDownloadBtn = "Download"
     override val creditsSection = "Credits & Acknowledgments"
     override val creditsIntro = "Special thanks to the open-source projects, modules, and authors ported or referenced in OriginHooks:"
-    override val creditsList = "• OriginCTS (bonelag) — Circle to Search, Live Translate & Overlay Opacity\n• MiCTS — CTS launch & Pixel spoof\n• FCMFix — FCM push delivery hooks\n• FuckWB — Origin Workbench unlock\n• NeOrigin (nefanizzz) — Native SuperX Atomic Island & 3rd-party Music Island\n• Vivo Tool & Mooga — Multi-freeform, notification & privacy tools\n• Miuix (YuKongA), DexKit (LuckyPray), libxposed API 102"
+    override val creditsList = "• OriginCTS (bonelag) — Circle to Search & Live Translate\n• MiCTS — CTS launch & Pixel spoof\n• FCMFix — FCM push delivery hooks\n• FuckWB — Origin Workbench unlock\n• NeOrigin (nefanizzz) — Native SuperX Atomic Island & 3rd-party Music Island\n• Vivo Tool & Mooga — Multi-freeform, notification & privacy tools\n• Miuix (YuKongA), DexKit (LuckyPray), libxposed API 102\n• bmquang (@bmquang) — community contributions, custom effects & animations\n• Kishicaisei (@Kishicaisei) — Ultra Game Mode Plus"
     override val tempRootSection = "TempRoot"
     override val tempRootEntryTitle = "TempRoot Modules"
     override val tempRootEntryDesc = "Deploy helper modules into /data/adb/modules (requires su)"
@@ -2118,6 +3972,38 @@ object EnglishStrings : AppStrings {
     override val tempRootListSection = "Bundled Modules"
     override val tempRootPlaceholderTitle = "No module payloads bundled yet"
     override val tempRootPlaceholderDesc = "This slot is ready to deploy user-provided module packages into /data/adb/modules once you grant su permission."
+    override val tempRootManagerLabel = "Root manager"
+    override val tempRootManagerUnknown = "Unknown"
+    override val tempRootManagerFallback = "TempRoot (direct extract)"
+    override val tempRootInstalledBadge = "Installed"
+    override val tempRootDeployBtn = "Deploy Directly"
+    override val tempRootDeployingBtn = "Deploying..."
+    override val tempRootExportBtn = "Export ZIP to Download"
+    override val tempRootExportingBtn = "Exporting..."
+    override val tempRootDeploySuccess = "Deployed successfully! Reboot (or Soft Reboot) to activate."
+    override val tempRootDeployFailed = "Deployment failed — check the log below."
+    override val tempRootExportSuccess = "Exported to Download/"
+    override val tempRootExportFailed = "Failed to export ZIP"
+    override val tempRootLogSection = "Operation Log"
+    override val tempRootClearLogBtn = "Clear"
+    override val tempRootModVrKillerTitle = "vr.ko Killer (Disable vr.ko)"
+    override val tempRootModVrKillerDesc = "Disables vivo/iQOO's vr.ko anti-root kernel probe on __tracepoint_sys_exit (especially useful for TempRoot). Automatically runs after TempRoot or soft reboot, with a Vietnamese KernelSU WebUI."
+    override val tempRootModVrKillerNote = "Author: 404Neko • Android 12–17 kernels (5.10–6.18) • Localized VI"
+    override val tempRootModV4aTitle = "ViPER4Android RE (AIDL · vivo/iQOO Fix)"
+    override val tempRootModV4aDesc = "ViPER4Android Reverse Engineered audio processor for Android 15+ AIDL Audio HAL with vivo/iQOO compatibility fixes. Auto-patches audio_effects XMLs, declares viper.control, and applies SELinux rules."
+    override val tempRootModV4aNote = "Requires Android 15+ (AIDL) • Pair with ViPER4Android app • Localized VI"
+    override val tempRootModChargeBoostTitle = "Charge Boost for iQOO Neo devices (V2463A / V2425A)"
+    override val tempRootModChargeBoostDesc = "Safe fast-charging boost for iQOO Neo 10 Pro+ (V2463A) and iQOO Neo 10 (V2425A, Snapdragon 8 Gen 3, dual-cell 120W): injects USER_IBAT via pmic-votable while keeping all DCHG_FCC hardware protections, clamps to the 11500mA device-tree cap, and enforces dual thermal guards (board 45–52°C, battery 40.5–43.5°C). Auto-detects the device to install the matching module package."
+    override val tempRootModChargeBoostNote = "V2463A / V2425A only • TempRoot Safe (skip_mount) • VI / EN WebUI"
+    override val tempRootModThermalTitle = "vivo/iQOO Thermal Killer & CPU/GPU Unlock"
+    override val tempRootModThermalDesc = "v2.9.12-unlock (@huyzxr) for OriginOS 5/6: multilingual WebUI (VI/EN/ZH/RU) with 7 live toggles and instant rollback, Android thermal status lock to prevent FPS drops, preserves custom CPU/GPU clocks (3C/Scene/FKM), disables thermal/PEM/RSC FAS throttling, and fixes duplicate background daemons under TempRoot (SIGKILL + .daemon.lock)."
+    override val tempRootModThermalNote = "OriginOS 5/6 • Multilingual WebUI & 7 toggles • Thermal lock anti-FPS drop • TempRoot Safe\n\n• Tip: Open WebUI in KernelSU/SukiSU/APatch to toggle each feature live; pair with 3C CPU Manager for custom CPU/GPU clocks.\n• Recommended: Use an external semiconductor cooler (TEC) if playing heavy games at max clocks."
+    override val tempRootModSmartThermalMonsterTitle = "SmartThermal Monster Unlock (iQOO Neo 10)"
+    override val tempRootModSmartThermalMonsterDesc = "For iQOO Neo 10 (PD2425) only. Adaptively uncaps CPU/GPU ceilings (not fixed clocks) and disables thermal brightness/FPS caps only in Monster mode (power_save_type 5-8) inside Ultra-selected games. Balanced/Power Saving stay stock. Battery/PMIC hardware protections remain intact. Emergency guard restores stock at battery >= 55°C or CPU >= 108°C. OriginOS 6/7 support is experimental."
+    override val tempRootModSmartThermalMonsterNote = "iQOO Neo 10 (PD2425) only • OriginOS 5 stable, OriginOS 6/7 experimental • Activates only in Monster mode (Ultra Game Mode) • Use at your own risk"
+    override val tempRootModAntiMagicaTitle = "KernelSU Anti-Magica Fix (Multi-Manager)"
+    override val tempRootModAntiMagicaDesc = "Skips late-load --magica (adbd restart) when kernelsu.ko is already loaded, fixing manager freeze/reboot on cold start under TempRoot. Upgraded to auto-patch all installed KSU managers (KernelSU, FinaSU, Baku, KSU-Next, SukiSU)."
+    override val tempRootModAntiMagicaNote = "Author: NeFaniZzz • Multi-Manager support • Clean restore on uninstall"
 
     override val featStrongAuthTitle = "Lockscreen 3-Day Password Timeout"
     override val featStrongAuthDesc = "Customize the 3-day mandatory password prompt (1–365 days) or allow fingerprint unlock after a soft reboot."
@@ -2157,13 +4043,118 @@ object EnglishStrings : AppStrings {
     override val recentsStealthProtectDesc = "Stops the Clear All button in Recents from closing listed apps (manual Force Stop in Settings still works)."
     override val recentsStealthDetailNote = "Works on both OriginOS 5 & 6. Selected apps won't show up as cards in Recents while continuing to run normally."
 
-    override val featIslandAllAppsTitle = "Atomic Island for All Apps"
-    override val featIslandAllAppsDesc = "Show notifications, 3rd-party music players (YouTube, Spotify...), downloads, calls, and 1-tap OTP codes on Atomic Island with smooth OriginOS 7 animations."
+    override val featIslandAllAppsTitle = "Atomic Island Customization"
+    override val featIslandAllAppsDesc = "Customize Atomic Island: app notifications, third-party music players (YouTube, Spotify...), music visualizer, downloads/calls/timers, 1-tap OTP codes, and smooth spring animations."
     override val featIslandAllAppsLsposedHint = "Requires LSPosed • Scopes: com.android.systemui, com.vivo.systemuiplugin & com.vivo.musicwidgetmix"
-    override val islandEditorTitle = "Atomic Island for All Apps"
+    override val featMusicIslandVisualizerTitle = "Music Island Visualizer"
+    override val featMusicIslandVisualizerDesc = "Shows an audio visualizer in Origin Island while music is playing."
+    override val featMusicIslandVisualizerLsposedHint = "Requires LSPosed • Scopes: com.vivo.systemuiplugin"
+
+    override val featWindowStyleTitle = "Window Style Effects"
+    override val featWindowStyleDesc = "13 stackable live window effects (snow, fireworks, sakura, aurora, rain, stars…) on the home screen and lock screen, plus 4 season themes."
+    override val featWindowStyleLsposedHint = "Requires LSPosed • Scopes: com.bbk.launcher2, com.android.systemui"
+    override val featSettingsCaskTitle = "Settings Cask Scroll"
+    override val featSettingsCaskDesc = "iPhone-style 3D cask scroll animation for Settings lists (14 styles, adjustable speed and intensity)."
+    override val featSettingsCaskLsposedHint = "Requires LSPosed • Scopes: com.android.settings"
+    override val featLauncherCylinderTitle = "Home Cylinder Swipe"
+    override val featLauncherCylinderDesc = "iPhone-style cylinder page transition when swiping the home screen (14 styles, 120 Hz GPU path)."
+    override val featLauncherCylinderLsposedHint = "Requires LSPosed • Scopes: com.bbk.launcher2"
+    override val featLauncherGraviboardTitle = "Graviboard Icons"
+    override val featLauncherGraviboardDesc = "Shake the phone to drop all home screen icons with real physics; shake again to spring them back. Grab and throw icons with your finger."
+    override val featLauncherGraviboardLsposedHint = "Requires LSPosed • Scopes: com.bbk.launcher2"
+    override val featSbDtTitle = "Status Bar Double-Tap (Left / Right)"
+    override val featSbDtDesc = "Splits the status bar into independent Left and Right double-tap zones: lock screen, screenshot, screen record, flashlight, or launch any app / specific Activity."
+    override val featSbDtLsposedHint = "Requires LSPosed • Scope: System UI (com.android.systemui)"
+    override val sbMarqueeSection = "Below-Status-Bar Marquee"
+    override val sbMarqueeEnableTitle = "Enable scrolling marquee text"
+    override val sbMarqueeEnableDesc = "Floats a smooth click-through scrolling text strip right below the status bar without expanding status bar height. Auto-hides on lockscreen; stays visible in landscape & games."
+    override val sbMarqueeTextTitle = "Marquee phrases"
+    override val sbMarqueeTextHint = "Enter one phrase per line to rotate smoothly in sequence, then tap Save."
+    override val sbMarqueeTextPlaceholder = "Example:\nWelcome back\niQOO Neo 10 Pro+"
+    override val sbMarqueeDirectionTitle = "Scroll direction"
+    override val sbMarqueeDirLtr = "Left → Right"
+    override val sbMarqueeDirRtl = "Right → Left"
+    override val sbMarqueeSpeedTitle = "Scroll speed"
+    override val sbMarqueeOffsetYTitle = "Vertical position (Y)"
+    override val pkgInstBlockGuardDesc = "Automatically dismisses the post-install Super Guard prompt if triggered."
+    override val pkgInstBlockGuardTitle = "Block \"Super Guard\" upsell popup"
+    override val pkgInstConfigSection = "APK Install Options"
+    override val pkgInstEditorTitle = "Clean Stock Installer"
+    override val pkgInstNote = "Enable \"Package Installer\" (com.android.packageinstaller) in LSPosed scope and force-stop it once (no reboot needed). Supports OriginOS 5 & 6."
+    override val extrasHooksSection = "Built-in Extra Hooks"
+    override val extrasKsuHideTitle = "Fake Permanent Root (KSU)"
+    override val extrasKsuHideSubtitle = "Hide Jailbreak Mode & Custom badges in FinaSU, KernelSU, KSUNext, SukiSU, BakaSU, YukiSU..."
+    override val extrasKsuHideToggleTitle = "Enable Fake Permanent Root"
+    override val extrasKsuHideToggleDesc = "Takes effect as soon as the scoped root manager is reopened."
+    override val extrasKsuHideWarningTitle = "Important Warning"
+    override val extrasKsuHideWarningBody = "This is ONLY a cosmetic UI display spoof inside the app — your device is still running Temp Root (locked bootloader). DO NOT flash or overwrite any partition (boot, init_boot, vendor_boot...) or your device WILL BE BRICKED. Use at your own risk."
+    override val extrasKsuHideDetectedSection = "Detected KSU Managers on Device"
+    override val extrasKsuHideNoManagerFound = "No known KernelSU-family manager detected (if you use a custom-renamed manager, simply tick it in OriginHooks' LSPosed Scope)."
+    override val extrasKsuHideScopeGranted = "Scope granted"
+    override val extrasKsuHideScopeMissing = "Not in Scope"
+    override val extrasKsuHideForceStopBtn = "Force-stop managers to apply"
+    override val extrasKsuHideForceStopDone = "Managers force-stopped — reopen to apply"
+    override val extrasKsuHideDesc = "Purely cosmetic Home UI spoof for KernelSU-family root managers that hides Jailbreak / Late-load and Custom LKM badges while keeping Temp Root, automatic Soft Reboot, and locked-bootloader AVB flash warnings 100% intact."
+    override val extrasKsuHideNote = "• Supported: FinaSU, KernelSU, KernelSU-Next, SukiSU-Ultra, ReSukiSU, BakaSU, YukiSU, RKSU, MKSU, KOWSU, WildKSU, and custom-renamed builds.\n• How to enable: Turn on the switch above → open LSPosed → OriginHooks → check your root manager app in Scope (including renamed builds) → force-stop & reopen the manager.\n• You can uninstall any standalone KSU-Hide-Jailbreak APK once enabled here."
+    override val tempRootModV4aHidlTitle = "ViPER4Android RE (HIDL · vivo/iQOO Fix)"
+    override val tempRootModV4aHidlDesc = "ViPER4Android Reverse Engineered audio processor for vivo/iQOO devices using legacy HIDL Audio HAL (OriginOS 5 / Android 14–15). Auto-patches all audio_effects (.xml/.conf) with USB/Submix deviceEffects, TempRoot/KSU bind-mount, and full audio HAL restart."
+    override val tempRootModV4aHidlNote = "For HIDL (Non-AIDL) devices • Pair with ViPER4Android app • Localized VI"
+
+    override val tempRootModUgmpTitle = "Ultra Game Mode Plus (GameCube panel)"
+    override val tempRootModUgmpDesc = "GameCube performance panel skin and extra tools (frame interpolation, super resolution, GPU panel, KPL mode, sidebar blur). Installs a Magisk module with a smart-thermal daemon and the KPL skin."
+    override val tempRootModUgmpNote = "Magisk/KSU module • Reboot after install • Use together with the merged Ultra Game Mode Plus hooks in OriginHooks"
+    override val pkgInstUseAospDesc = "Routes directly to the clean AOSP installer embedded inside Vivo's PackageInstaller — instant 1-tap APK installs with zero deep-scan wait, unregistered-app warnings, sandbox checkboxes, or V-Appstore ads."
+    override val pkgInstUseAospTitle = "Use built-in clean AOSP installer (recommended)"
+    override val sbDtEditorTitle = "Status Bar Double-Tap"
+    override val sbDtLeftSection = "Left Half of Status Bar (0% – 50%)"
+    override val sbDtRightSection = "Right Half of Status Bar (50% – 100%)"
+    override val sbDtActionNone = "Do nothing (Off)"
+    override val sbDtActionSleep = "Lock / Turn off screen"
+    override val sbDtActionScreenshot = "Take screenshot"
+    override val sbDtActionScreenRecord = "Screen recording"
+    override val sbDtActionFlashlight = "Toggle flashlight"
+    override val sbDtActionLaunchActivity = "Launch custom App / Activity"
+    override val sbDtTargetLabel = "Selected target"
+    override val sbDtTargetNotSet = "No app / Activity selected"
+    override val sbDtPickTargetBtn = "Pick"
+    override val sbDtPickAppTitle = "Select App"
+    override val sbDtSearchHint = "Search app or Activity..."
+    override val sbDtLaunchDefaultApp = "Launch app directly (default)"
+    override val sbDtLoadingApps = "Loading..."
+    override val sbDtHapticTitle = "Haptic feedback on double-tap"
+    override val sbDtHapticDesc = "Trigger a subtle tick vibration whenever a status bar double-tap gesture fires."
+    override val sbDtNote = "Compatible with OriginOS 5 & 6 in both portrait and landscape. Does not interfere with swipe-down gestures for Notifications or Control Center."
+    override val musicWaveSettingsTitle = "Visualizer settings"
+    override val musicWaveSettingsDesc = "Choose the number of bars, frequencies and color of the visualizer."
+    override val musicWaveBarsTitle = "Number of bars"
+    override val musicWaveBarsDesc = "How many visualizer bars to show (1–12). Default is 5. Changing the count resets bar frequencies."
+    override val musicWaveFrequenciesTitle = "Bar frequencies"
+    override val musicWaveFrequenciesDesc = "Drag a bar's slider to set the frequency it reacts to. Neighboring frequencies split the spectrum automatically."
+    override val musicWaveBarLabelFmt = "Bar %1\$d"
+    override val musicWaveBandSummaryFmt = "Range: %1\$d–%2\$d Hz"
+    override val musicWaveFreqValueFmt = "%1\$d Hz"
+    override val musicWaveFreqDialogTitleFmt = "Bar %1\$d frequency"
+    override val musicWaveFreqDialogHint = "Frequency, Hz"
+    override val musicWaveFreqApply = "Apply"
+    override val musicWaveResetTitle = "Reset frequencies"
+    override val musicWaveResetDesc = "Restore log-spaced default frequencies for the current bar count."
+    override val musicWaveDetailNote = "A bar reacts to the frequency range between the midpoints to its neighboring bars. For example, 60 Hz covers bass while 2000 Hz covers the upper mids and highs. Changes apply to the island immediately."
+    override val musicWaveColorTitle = "Bar color"
+    override val musicWaveColorDesc = "Take colors from the track artwork automatically, or pick one fixed color for all bars."
+    override val musicWaveColorAuto = "Auto"
+    override val musicWaveColorPickerTitle = "Bar color"
+    override val musicWaveColorOpacity = "Opacity"
+    override val featIslandCoverFlipTitle = "Music Island 3D Cover Flip"
+    override val featIslandCoverFlipDesc = "Smoothly flips the album cover when switching tracks and syncs the playback buttons with third-party players."
+    override val featIslandCoverFlipLsposedHint = "Requires LSPosed • Scopes: com.vivo.musicwidgetmix & com.vivo.sps"
+    override val featIslandPlayPanelTitle = "Expanded Music Panel for Third-Party Apps"
+    override val featIslandPlayPanelDesc = "Shows real track title, artist, album art, playback controls and progress bar in the expanded music panel."
+    override val featIslandPlayPanelLsposedHint = "Requires LSPosed • Scope: com.vivo.musicwidgetmix"
+    override val islandEditorTitle = "Atomic Island Customization"
     override val islandConfigSection = "Atomic Island Settings"
     override val islandAllModeTitle = "Enable for all installed apps"
     override val islandAllModeDesc = "Automatically displays notifications, downloads & music players from all apps on Atomic Island (turn off to pick specific apps)."
+    override val islandAppsAllModeNote = "All user apps are currently shown on the island. Turn the toggle above off to show only the selected apps below."
     override val islandAppsTitle = "Select Island apps"
     override val islandMusicTitle = "Unlock 3rd-party Music Players"
     override val islandMusicDesc = "Enables YouTube, Spotify, Apple Music, SoundCloud, Zing MP3... on Music Island and hides duplicate music cards."
@@ -2255,8 +4246,8 @@ object EnglishStrings : AppStrings {
     override val sbBatteryUnitDesc = "Shows live charging (⚡) and discharging (-) values, selectable between Watts (W) and mA (mAh)."
     override val sbBatteryUnitW = "Watts (W)"
     override val sbBatteryUnitMa = "mA (mAh)"
-    override val sbBatteryRefreshTitle = "Battery temp & power refresh interval"
-    override val sbBatteryRefreshDesc = "Refresh live battery stats every N seconds while the screen is on (auto-pauses when screen turns off)."
+    override val sbBatteryRefreshTitle = "Temp, power & FPS refresh interval"
+    override val sbBatteryRefreshDesc = "Refresh live battery stats & FPS every N seconds while screen is on (auto-pauses when screen turns off)."
     override val sbSubSizeTitle = "Second-line text size"
     override val sbFontWeightTitle = "Text thickness (weight)"
     override val sbTabLeft = "Left"
@@ -2296,7 +4287,12 @@ object EnglishStrings : AppStrings {
     override val sbOptLunar = "Vietnamese lunar date (07/11 ÂL)"
     override val sbOptSolarLunar = "Solar + Lunar date (15/12 • 07/11)"
     override val sbOptCustom = "Custom text / name"
-    override val sbOptBattery = "Battery temperature & wattage"
+    override val sbOptBattery = "Battery temp, power & FPS"
+    override val sbBatteryItemsHint = "Pick any 1, 2, or all 3 items to show:"
+    override val sbBatteryItemTemp = "Temp"
+    override val sbBatteryItemPower = "Power"
+    override val sbBatteryItemFps = "FPS"
+    override val sbFpsRefreshTitle = "FPS refresh interval"
     override val sbDetailNote = "Works on both OriginOS 5 & 6. Automatically adapts light/dark text colors and hides cleanly in fullscreen videos or games. All options including height apply live after 1 soft reboot."
 
     override val featFlashNotifTitle = "Camera Flash Notification"
@@ -2327,8 +4323,41 @@ object EnglishStrings : AppStrings {
     override val flashNotifDetailNote = "Supports both OriginOS 5 & 6. Ignores silent/ongoing alerts and automatically skips if the camera is open or your flashlight is already turned on. Needs 1 soft reboot once to load the hook."
 
     override val featRogHudTitle = "ROG Real-Time Info (Game HUD)"
-    override val featRogHudDesc = "ROG Game Genie style floating HUD showing real FPS, CPU, GPU, temperatures, battery power & live FPS graph — with a built-in ON/OFF toggle right inside the GameCube sidebar."
+    override val featRogHudDesc = "ROG Game Genie style floating HUD showing real FPS, CPU, GPU, temperatures, battery power & live FPS graph — with a built-in ON/OFF toggle right inside the GameCube sidebar. Works on OriginOS 5, 6 and 7 (OS6/OS7 experimental)."
     override val featRogHudLsposedHint = "Requires LSPosed • Scope: com.vivo.gamecube"
+    override val featGameCubeUnlockTitle = "GameCube Unlock (All Games, OriginOS 5/6/7)"
+    override val featGameCubeUnlockDesc = "Unlocks all GameCube features — frame interpolation, 1.5K super resolution and more — for every game in Ultra Game Mode, not just Vivo-whitelisted titles. Hardware checks stay intact; toggle live from the in-game sidebar. Works on OriginOS 5, 6 and 7 — on OriginOS 7 it is installed automatically while Ultra Game Mode Plus is off (enabling UGMP disables the built-in unlock to avoid conflicts)."
+    override val featGameCubeUnlockLsposedHint = "Requires LSPosed • Scope: com.vivo.gamecube"
+    override val featCleanInstallerTitle = "Clean Package Installer"
+    override val featCleanInstallerDesc = "Replaces Vivo's nagging package installer with the plain Android installer: no security-scan waiting screen, no extra taps or countdowns, no V-Appstore ads. Works on OriginOS 5, 6 and 7 (OS6/OS7 experimental)."
+    override val featCleanInstallerLsposedHint = "Requires LSPosed • Scope: com.android.packageinstaller"
+    override val featPanelTempsTitle = "GameCube Panel Temperatures (OriginOS 5/6/7)"
+    override val featPanelTempsDesc = "Shows live CPU, GPU/SoC and battery temperatures (°C) inside the GameCube performance panel, next to the CPU/GPU indicators, plus a refresh-rate (Hz) chip on OriginOS 7 (GameCube 15.x removed the stock refresh line). Works on OriginOS 5, 6 and 7 (OS7 experimental) — on OriginOS 7 it runs alongside Ultra Game Mode Plus; thermal reads fall back to root if SELinux blocks them."
+    override val featPanelTempsLsposedHint = "Requires LSPosed • Scope: com.vivo.gamecube"
+    override val featPerfStatsTitle = "GameCube Perf Stats (OriginOS 5/6/7)"
+    override val featPerfStatsDesc = "Adds a live session block to the GameCube performance panel: FPS graph, average/min/1% low FPS, network ping and jitter, battery drain with remaining-time forecast, charging current & wattage, and game RAM usage. Works on OriginOS 5, 6 and 7 (OS7 experimental) — on OriginOS 7 it runs alongside Ultra Game Mode Plus."
+    override val featPerfStatsLsposedHint = "Requires LSPosed • Scope: com.vivo.gamecube"
+    override val featUgmpTitle = "Ultra Game Mode Plus (v7.4) — OriginOS 7"
+    override val featUgmpDesc = "Community GameCube hook suite by Kishicaisei (@Kishicaisei): Monster+ / KPL 3-mode switch with KPL skin, Q2 frame interpolation and 1.5K super resolution, Adreno GPU panel, sidebar tools, and G2 liquid-glass sidebar blur. Targets OriginOS 7 (GameCube 15.x) only — on OriginOS 5/6 use the built-in OriginHooks GameCube features (unsupported hooks are skipped safely here). Enabling it automatically turns off GameCube Unlock only — panel temperatures and perf stats can run alongside it. Disabled by default — enable here, then restart GameCube."
+    override val featUgmpLsposedHint = "Requires LSPosed • Scope: com.vivo.gamecube, com.vivo.gamewatch"
+    override val featUgmpOsRestriction = "Can only be enabled on OriginOS 7 — on OriginOS 5/6 use the built-in OriginHooks GameCube features instead."
+    override val featCrtScreenOffTitle = "CRT Screen-Off Animation"
+    override val featCrtScreenOffDesc = "Classic CRT power-off effect: the picture collapses to a bright line and vanishes when you press the power button. Uses Vivo's built-in vertical collapse shader (style 4002). Works on OriginOS 5, 6 and 7 (OS6/OS7 experimental)."
+    override val featCrtScreenOffLsposedHint = "Requires LSPosed • Scope: system"
+    override val crtStyleSection = "Effect Style"
+    override val crtStyleTitle = "CRT effect"
+    override val crtStylePreviewSection = "Preview"
+    override val crtStyleBeamTitle = "Electron Beam"
+    override val crtStyleBeamDesc = "The whole picture shrinks into a bright horizontal line, then collapses into a single dot."
+    override val crtStyleLinesTitle = "Double White Line"
+    override val crtStyleLinesDesc = "Two white lines close in from the sides and merge into one in the centre."
+    override val crtStyleNote = "The selected style and speed are used on the next screen off or screen on transition."
+    override val crtSpeedSection = "Speed"
+    override val crtSpeedTitle = "Effect speed"
+    override val crtSpeedDesc = "Duration of the screen off and screen on animation."
+    override val crtSpeedSlow = "Slow"
+    override val crtSpeedFast = "Fast"
+    override val featAospPowerTitle = "Power menu"
     override val rogHudEditorTitle = "ROG Real-Time Info"
     override val rogHudForceStopBtn = "Force-stop GameCube to Apply"
     override val rogHudBehaviorSection = "GameCube Integration & Behavior"
@@ -2353,13 +4382,75 @@ object EnglishStrings : AppStrings {
     override val rogHudScaleTitle = "HUD scale"
     override val rogHudRefreshTitle = "Telemetry refresh interval"
     override val rogHudMetricsSection = "Visible Metrics"
+    override val rogHudMetricTime = "Current Time (HH:mm:ss)"
     override val rogHudMetricFps = "Real-time FPS (SurfaceFlinger)"
-    override val rogHudMetricCpu = "CPU (load % & GHz)"
-    override val rogHudMetricGpu = "GPU (load % & MHz)"
-    override val rogHudMetricTemp = "Temperature (Battery & CPU °C)"
-    override val rogHudMetricBat = "Battery (% & Watt/mA)"
-    override val rogHudMetricRam = "RAM usage (% & GB)"
-    override val rogHudDetailNote = "Supports OriginOS 5 & 6 (Snapdragon & Dimensity), zero root required. Drag anywhere (remembers separate portrait/landscape positions) and double-tap the HUD to cycle Compact → Detailed → FPS Graph. Enable com.vivo.gamecube in LSPosed and force-stop GameCube once."
+    override val rogHudMetricCpu = "CPU Load (%)"
+    override val rogHudMetricCpuFreq = "CPU Frequency (GHz)"
+    override val rogHudMetricGpu = "GPU Load (%)"
+    override val rogHudMetricGpuFreq = "GPU Frequency (MHz)"
+    override val rogHudMetricTemp = "Battery Temperature (°C)"
+    override val rogHudMetricCpuTemp = "CPU Temperature (°C)"
+    override val rogHudMetricBat = "Battery Level (%)"
+    override val rogHudMetricPower = "Power / Current (W / mA)"
+    override val rogHudMetricRam = "RAM Usage (% & GB)"
+    override val rogHudDetailNote = "Supports OriginOS 5 & 6 (Snapdragon & Dimensity), zero root required. Drag anywhere (remembers separate portrait/landscape positions) and double-tap the HUD to cycle Compact → Detailed → FPS Graph. Enable com.vivo.gamecube in LSPosed."
+    override val featBypassTitle = "Auto Direct-Drive (Bypass Charging)"
+    override val featBypassDesc = "Automatically stops battery charging and switches to true hardware direct power at your target percentage (e.g. 90%) inside system_server — works even when OriginHooks is closed."
+    override val featBypassLsposedHint = "Requires LSPosed • Scope: System Framework (system) + one-time node grant (su)"
+    override val bypassEditorTitle = "Auto Direct-Drive"
+    override val bypassNodeStatusLabel = "disable_charge node"
+    override val bypassNodeReady = "Writable (system)"
+    override val bypassNodePartial = "Partial — tap grant again"
+    override val bypassNodeFailed = "Permission needed (tap below)"
+    override val bypassNodeUnsupported = "Unsupported on this device"
+    override val bypassNodeUnchecked = "Not checked"
+    override val bypassGrantBtn = "Grant Hardware Node (su) & Auto-Persist"
+    override val bypassGrantingBtn = "Granting..."
+    override val bypassGrantSuccess = "Granted nodes & installed auto-boot module (service.d + modules)"
+    override val bypassGrantFailed = "Grant failed"
+    override val bypassConfigSection = "Bypass Thresholds"
+    override val bypassTargetTitle = "Stop charging & enable Direct Drive at"
+    override val bypassTargetDesc = "When plugged in and battery reaches this level, sets disable_charge=1 for true 0 mA hardware bypass."
+    override val bypassResumeTitle = "Resume charging hysteresis"
+    override val bypassResumeDesc = "How many percent battery must drop before normal charging resumes, preventing rapid toggling."
+    override val bypassModeTitle = "Cutoff Behavior at Target Level"
+    override val bypassModeDirectDriveTitle = "Direct System Power (Hold Battery %)"
+    override val bypassModeDirectDriveDesc = "Cuts battery charging (disable_charge=1) while powering the phone directly from the charger so battery % stays steady."
+    override val bypassModeInputSuspendTitle = "Cut Charger Power Completely (Battery May Drain)"
+    override val bypassModeInputSuspendDesc = "Suspends charger input power (keep_chg_soc / input_suspend) as if unplugged; battery drains naturally until the resume threshold."
+    override val bypassModeNormalTitle = "Normal Charging (No Limit)"
+    override val bypassModeNormalDesc = "Do not stop charging — charges normally to 100% (great with Schedule to auto-top-up after the overnight window)."
+    override val bypassModeDefaultSection = "Default Mode (Outside Schedule)"
+    override val bypassScheduleSection = "Scheduled Charging Window"
+    override val bypassScheduleToggleTitle = "Auto-Switch Mode by Time Window"
+    override val bypassScheduleToggleDesc = "Automatically switches target % & mode on schedule inside system_server — no need to reopen OriginHooks."
+    override val bypassScheduleWindowLabel = "Active Time Window"
+    override val bypassScheduleStartLabel = "Start Hour"
+    override val bypassScheduleEndLabel = "End Hour"
+    override val bypassScheduleTargetTitle = "Target % During Window"
+    override val bypassScheduleModeTitle = "Mode During Window"
+    override val bypassScheduleActiveNow = "Active now"
+    override val bypassScheduleInactiveNow = "Using default policy"
+    override val bypassScheduleOvernightTag = "Overnight"
+    override val bypassScheduleAddRuleBtn = "+ Add Time Rule"
+    override val bypassScheduleEditRuleTitle = "Edit Time Rule"
+    override val bypassScheduleNewRuleTitle = "Add Time Rule"
+    override val bypassScheduleEmptyHint = "No rules yet. Tap below to add multiple time windows (matched top to bottom)."
+    override val bypassScheduleDeleteBtn = "Delete"
+    override val bypassScheduleSaveBtn = "Save"
+    override val bypassScheduleCancelBtn = "Cancel"
+    override val bypassModeShortDirect = "Direct Drive"
+    override val bypassModeShortSuspend = "Cut Input"
+    override val bypassModeShortNormal = "Normal Charge"
+    override val bypassNormalFullTitle = "When reaching 100%"
+    override val bypassNormalFullKeep = "Keep charging (stock behavior)"
+    override val bypassNormalFullDirect = "Stop at 100% — Direct Drive"
+    override val bypassNormalFullSuspend = "Stop at 100% — Cut Charger Input"
+    override val bypassScheduleTapTimeHint = "Tap either time above to pick exact hour & minute"
+    override val bypassScheduleResumeShort = "resume"
+    override val bypassScheduleOverlapWarn = "Overlaps with"
+    override val bypassScheduleSameTimeError = "Start time and end time must be different"
+    override val bypassDetailNote = "Uses vivo/iQOO hardware nodes /sys/class/cms_class/disable_charge & keep_chg_soc / input_suspend (OriginOS 5 & 6). Runs directly inside system_server BatteryService with exact RTC wake alarms — zero background app needed. Automatically restores normal charging when unplugged, disabled, or battery ≤ 15%."
 
     override val backupRestoreSection = "Backup & Restore"
     override val backupExportTitle = "Backup configuration"
@@ -2377,6 +4468,570 @@ object EnglishStrings : AppStrings {
     override val backupRestoreSuccessPrefix = "Configuration restored"
     override val backupRestoreLocalOnlyNote = "(LSPosed inactive, saved locally)"
     override val backupRestoreFailPrefix = "Restore failed"
+
+    override val featKeepA11yTitle = "Keep Accessibility Permanently On"
+    override val featKeepA11yDesc = "Prevents OriginOS from disabling Accessibility permissions when apps are swiped away from Recents or force-stopped, and auto-rebinds killed services."
+    override val featKeepA11yLsposedHint = "Requires LSPosed • Scope: System Framework (system)"
+    override val keepA11yEditorTitle = "Keep Accessibility On"
+    override val keepA11yAllTitle = "Protect all enabled Accessibility apps"
+    override val keepA11yAllDesc = "Keep every enabled Accessibility service active even after closing or swiping the app away."
+    override val keepA11yAppsTitle = "Pick specific apps to protect"
+    override val keepA11yRebindTitle = "Auto-rebind killed services"
+    override val keepA11yRebindDesc = "Automatically clears crashed state and reconnects the Accessibility service after ~1.5s if the process is killed."
+    override val keepA11yDetailNote = "Supports OriginOS 5 & 6 (zero root). Manual toggle-off in Settings → Accessibility and app uninstall continue to work normally. Turn off 'Protect all' above to choose specific apps."
+
+    override val featDisableHdrBoostTitle = "Disable HDR / XDR Brightness Boost"
+    override val featDisableHdrBoostDesc = "Stops the screen from suddenly brightening when scrolling past Ultra HDR photos or HDR videos (TikTok, Facebook, YouTube, Gallery...) while keeping outdoor sunlight HBM intact."
+    override val featDisableHdrBoostLsposedHint = "Requires LSPosed • Scope: System Framework (system)"
+
+    override val featRandomPinTitle = "Scramble Lockscreen PIN Pad"
+    override val featRandomPinDesc = "Randomizes the 0–9 digit positions on the lockscreen PIN keypad every time you enter it to prevent shoulder-surfing (supports both fixed 4/6-digit PIN and custom PIN with OK button)."
+    override val featRandomPinLsposedHint = "Requires LSPosed • Scope: System UI (com.android.systemui)"
+    override val featSafeMediaVolumeTitle = "Volume panel settings"
+    override val featSafeMediaVolumeDesc = "Removes loud-volume warnings, automatic headphone volume lowering and hearing-safety (CSD) dialogs when listening via Bluetooth or wired headphones."
+    override val featSafeMediaVolumeLsposedHint = "Requires LSPosed • Scope: System Framework (system)"
+    override val randomPinEditorTitle = "Scramble PIN Pad"
+    override val randomPinConfigSection = "Scramble Options"
+    override val randomPinShuffleOnWrongTitle = "Reshuffle on wrong PIN"
+    override val randomPinShuffleOnWrongDesc = "Automatically re-randomize the 0–9 digits immediately after an incorrect PIN attempt (in addition to shuffling every time the keypad opens)."
+    override val randomPinAutoShuffleTitle = "Auto-reshuffle periodically"
+    override val randomPinAutoShuffleDesc = "Continuously re-randomize the 0–9 keys every 1–3 seconds while the PIN keypad is visible for extra anti-shoulder-surfing security (stops immediately on unlock or screen off)."
+    override val randomPinAutoShuffleIntervalTitle = "Auto-reshuffle interval"
+    override val randomPinAutoShuffleIntervalDesc = "Choose how often digits re-shuffle while on the PIN screen (1s – 3s, 0.5s steps)."
+    override val randomPinNote = "Compatible with OriginOS 5 & 6 (both fixed 4/6-digit and custom-length PIN keypads). Uses a strict 1-to-1 permutation of 0–9 so every tapped digit matches its label; disabling immediately restores standard 1–9, 0 order."
+override val diagSectionTitle = "Debug & Diagnostics"
+override val diagEntryTitle = "Run Health Check & Bug Report"
+override val diagEntryDesc = "Inspect live status of every enabled hook, detect missing scopes or ROM mismatches, and export a diagnostic report to send to the developer."
+override val diagEntryBtn = "Open"
+override val diagScreenTitle = "Debug & Diagnostics"
+override val diagReadyTitle = "Ready to run diagnostics"
+override val diagReadyDesc = "Tap Run Check to inspect all active processes and hooks."
+override val diagScanningTitle = "Probing active processes & hooks..."
+override val diagSummaryAllGood = "All enabled features look healthy"
+override val diagSummaryHasWarnings = "Warnings detected"
+override val diagSummaryHasErrors = "Broken features detected"
+override val diagStatusPass = "OK"
+override val diagStatusWarn = "Warn"
+override val diagStatusIdle = "Idle"
+override val diagStatusFail = "Fail"
+override val diagStatusOff = "Off"
+override val diagIncludeRootTitle = "Deep Root Scan (logcat + LSPosed log)"
+override val diagIncludeRootDesc = "Optional read-only su scan to attach filtered logcat, LSPosed module logs, live target PIDs, and KSU/Magisk module list."
+override val diagRunBtn = "Run Check"
+override val diagRerunBtn = "Re-run Check"
+override val diagRunningBtn = "Scanning..."
+override val diagEnvSection = "Environment & Scope Audit"
+override val diagCheckLsposedTitle = "LSPosed Framework Connection"
+override val diagCheckLsposedInactive = "Module is not active in LSPosed"
+override val diagCheckPrefsSyncTitle = "Configuration Sync (RemotePreferences)"
+override val diagCheckPrefsNoService = "Cannot read RemotePreferences because LSPosed is inactive"
+override val diagCheckPrefsSynced = "Fully synced"
+override val diagCheckPrefsMismatchPrefix = "Mismatched keys"
+override val diagCheckProbeTitle = "Live Process Telemetry (Hook Probe)"
+override val diagCheckProbeCoreMissing = "Core process did not reply"
+override val diagCheckProbeRespondedUnit = "processes replied"
+override val diagCheckProbeNone = "No hooked process replied — try soft reboot or verify LSPosed"
+override val diagCheckRootLogsTitle = "Deep System Logs (Root)"
+override val diagCheckRootDenied = "Root permission denied or unavailable"
+override val diagFeaturesSection = "Feature Health Results"
+override val diagFilterEnabled = "Enabled"
+override val diagFilterIssues = "Issues only"
+override val diagFilterAll = "All"
+override val diagNoIssuesFound = "No errors or warnings found on any enabled feature."
+override val diagNoEnabledFeatures = "No features are currently enabled."
+override val diagFeatureDisabled = "Disabled"
+override val diagMissingScopePrefix = "Missing required scope"
+override val diagOptionalScopeMissing = "Optional scope not ticked"
+override val diagCoreProcNotHooked = "Core process not hooked (soft reboot required)"
+override val diagAppRunningNotHooked = "Target app is running without hooks (force-stop & reopen)"
+override val diagTargetNotRunning = "Target app not running in RAM (open it to activate)"
+override val diagErrorsUnit = "errors"
+override val diagWarningsUnit = "warnings"
+override val diagZeroHooksWarn = "Loaded in process with 0 hooks attached (possible ROM mismatch or lazy trigger)"
+override val diagDetailTargets = "Target scopes"
+override val diagDetailResponding = "Responding processes"
+override val diagForceStopTargetBtn = "Force-stop target app"
+override val diagExportSection = "Export & Send Bug Report"
+override val diagPrivacyNote = "The report only contains ROM/OriginOS info, target system APK versions, hook status, and filtered OriginHooks logs — no IMEI, accounts, notifications, or clipboard data."
+override val diagShareBtn = "Share Report File (.txt)"
+override val diagShareChooserTitle = "Send OriginHooks Diagnostic Report"
+override val diagSaveFileBtn = "Save .txt File"
+override val diagCopySummaryBtn = "Copy Summary"
+override val diagCopiedToast = "Diagnostic summary copied"
+override val diagSaveSuccessToast = "Report saved successfully"
+override val diagSaveFailPrefix = "Failed to export report"
+override val diagConfirmedCachedPrefix = "verified at"
+override val diagConfirmedLspLog = "Verified active via LSPosed log"
+override val diagMarkBrokenBtn = "Mark as broken (inspect Classes & report)"
+override val diagUnmarkBrokenBtn = "Marked as broken ✓ (tap to unmark)"
+override val diagUserIssueHint = "If a feature shows OK but doesn't work in practice (e.g. on OriginOS 5), expand it → tap Mark as broken → tap Share or Save — the app will automatically inspect Class signatures via Reflection before exporting."
+override val diagMarkedCountPrefix = "Marked broken features"
+override val diagInspectClassesBtn = "Inspect Class Signatures (Reflection)"
+override val diagInspectedReadyPrefix = "Reflection signatures captured in report"
+override val diagUserNoteLabel = "Describe the issue (optional, e.g. OS 5 hook not firing...)"
+    override val featLsposedIslandDesc = "Routes LSPosed module install/update alerts into a clean Origin Island capsule and automatically yields while music is playing."
+    override val featLsposedIslandLsposedHint = "Requires LSPosed • Scope: System Framework (system) & System UI (com.android.systemui)"
+    override val featLsposedIslandTitle = "LSPosed Notifications on Island"
+    override val featNotifGapFixDesc = "Fixes excessive blank vertical spacing below the 4×2 widget / media card in the Notification Center."
+    override val featNotifGapFixLsposedHint = "Requires LSPosed • Scope: System UI (com.android.systemui)"
+    override val featNotifGapFixTitle = "Notification Shade Gap Fix"
+    override val featPowerMenuDesc = "Adds a Soft Reboot slider (preserves kernel & Temp Root) to the native power menu, with long-press Reboot shortcut and optional Hide SOS."
+    override val featPowerMenuLsposedHint = "Requires LSPosed • Scope: System Framework (system) & System UI (com.android.systemui / com.vivo.systemuiplugin)"
+    override val featPowerMenuTitle = "Power Menu+ (Soft Reboot)"
+    override val featSettingsHomeEntryDesc = "Injects an OriginHooks shortcut card at the top of the native System Settings home screen (OriginOS 5, 6 & 7)."
+    override val featSettingsHomeEntryLsposedHint = "Requires LSPosed • Scope: Settings (com.android.settings)"
+    override val featSettingsHomeEntryTitle = "OriginHooks Entry in Settings"
+    override val featSignalStackDesc = "Combines two SIM signal indicators into a compact native-style stacked icon with crisp 5G/4G badges that auto-hide when Island expands."
+    override val featSignalStackLsposedHint = "Requires LSPosed • Scope: System UI (com.android.systemui)"
+    override val featSignalStackTitle = "Dual-SIM Stacked Signal Bars"
+    override val featSysFontDesc = "Change system-wide font from any .ttf/.otf live without reboot (persists across TempRoot reboots), auto-fix Vietnamese NFD combining marks & CJK °/– spacing, tune space/line-height/UPM/weight, and set a separate Status Bar font."
+    override val featSysFontLsposedHint = "Requires LSPosed • Scope: System Framework (system) • Optional: System UI for independent Status Bar font."
+    override val featSysFontTitle = "System Font Manager & Customizer"
+    override val powerMenuBelowRebootDesc = "Moves the Soft Reboot slider beneath the Reboot action."
+    override val powerMenuBelowRebootTitle = "Place slider below Reboot"
+    override val powerMenuHideSosDesc = "Hides the SOS emergency button and forced-restart hint text."
+    override val powerMenuHideSosTitle = "Hide SOS & bottom hints"
+    override val powerMenuLongPressDesc = "Long-pressing the Reboot icon triggers a quick Soft Reboot."
+    override val powerMenuLongPressTitle = "Long-press Reboot icon"
+    override val powerMenuNote = "Soft Reboot restarts userspace (system_server / zygote) without rebooting the kernel — ideal for Temp Root devices. Supports both OriginOS 5 & 6."
+    override val powerMenuOptionsSection = "Power Menu options"
+    override val powerMenuSliderDesc = "Repurposes the built-in update slider into a Soft Reboot slider."
+    override val powerMenuSliderTextTitle = "Slider label"
+    override val powerMenuSliderTitle = "Soft Reboot slider"
+    override val powerMenuSpacingDesc = "Evenly spaces Soft Reboot, Power Off, and Reboot sliders."
+    override val powerMenuSpacingTitle = "Balance spacing"
+    override val sfActiveFontLabel = "Current System Font"
+    override val sfApplySystemBtn = "Apply System-Wide"
+    override val sfApplyThisBtn = "Apply"
+    override val sfApplyTypoBtn = "Apply Typography"
+    override val sfBuiltinSection = "Built-in ROM Stock Fonts"
+    override val sfDeleteBtn = "Delete"
+    override val sfFixCjkPunctDesc = "Trims excessive full-width trailing whitespace on ° (32.4° C → 32.4°C) and en-dash – in CJK / game fonts."
+    override val sfFixCjkPunctTitle = "Tighten CJK Punctuation Spacing (° , –)"
+    override val sfFixVnNfdDesc = "Injects missing combining diacritics (U+0300..U+0323) and an OpenType GSUB ccmp table so OriginOS NFD strings (ộ, ứ, ữ, ệ, ì...) never shrink or fall back to Roboto."
+    override val sfFixVnNfdTitle = "Auto-Fix Vietnamese NFD → NFC (ccmp)"
+    override val sfFontScaleLabel = "Per-Font Glyph Scale (UPM)"
+    override val sfImportBtn = "Import Font File (.ttf / .otf)"
+    override val sfInspectNfdFixed = "NFD → NFC Auto-Fixed"
+    override val sfInspectNfdMissing = "Missing NFD Marks"
+    override val sfInspectPunctFixed = "° / – Tightened"
+    override val sfInspectPunctWide = "Wide ° / – Gap"
+    override val sfInspectStatic = "Static Font"
+    override val sfInspectVariable = "Variable Font"
+    override val sfInspectVnOk = "Vietnamese"
+    override val sfLibraryEmpty = "No custom fonts saved yet. Tap \"Import Font File\" above to add one."
+    override val sfLibrarySection = "Saved Font Library"
+    override val sfLineHeightLabel = "Line Height"
+    override val sfNote = "• Supports OriginOS 5 (Android 15) & OriginOS 6 (Android 16) with live no-reboot reload and zero /system mount.\n• Stored in /data/vfonts/ so your custom font survives full reboots even after losing TempRoot.\n• Original files are never modified; restore stock vivo Sans in 1 tap anytime."
+    override val sfPatchSection = "Binary Font Patcher (Copy Only)"
+    override val sfPreviewHint = "Import a .ttf or .otf file to inspect coverage and preview live patched rendering right here."
+    override val sfPreviewPatching = "Patching live preview..."
+    override val sfPreviewSection = "Live Preview (incl. NFD Test)"
+    override val sfResetPatchBtn = "Reset"
+    override val sfResetTypoBtn = "Default"
+    override val sfRestoreDefaultBtn = "Restore Default vivo Sans (1-Tap)"
+    override val sfSbFontActivePrefix = "Active Status Bar Font"
+    override val sfSbFontApplySelectedBtn = "Apply Selected Font to Status Bar"
+    override val sfSbFontEnableDesc = "Apply a dedicated font to the status bar clock, sublines, and scrolling marquee without changing the global system font (zero root, live reload)."
+    override val sfSbFontEnableTitle = "Use Custom Font for Status Bar & Marquee"
+    override val sfScreenTitle = "System Font & Typography"
+    override val sfSelectedTag = "Selected"
+    override val sfSpaceWidthLabel = "Space Width"
+    override val sfStatusBarFontSection = "Independent Status Bar & Marquee Font"
+    override val sfStatusSection = "Active System Font"
+    override val sfSysFontScaleLabel = "Fine System Font Scale"
+    override val sfSysWeightAdjLabel = "System Font Weight Adjustment"
+    override val sfToastAppliedLive = "System font applied live!"
+    override val sfToastAppliedRoot = "System font applied (via Root)!"
+    override val sfToastFailedPrefix = "Failed"
+    override val sfToastImportFailed = "Font import failed"
+    override val sfToastImported = "Font imported"
+    override val sfToastPickFirst = "Import and select a font from the library first"
+    override val sfToastRestored = "Restored default vivo Sans"
+    override val sfToastSbFontApplied = "Status Bar custom font applied"
+    override val sfToastSbFontDisabled = "Status Bar custom font disabled"
+    override val sfToastTypoApplied = "System typography applied"
+    override val sfTypographySection = "System Typography Tuning"
+    override val sfVarWeightLabel = "Variable Font Default Weight (wght)"
+    override val sfVivoWeightLabel = "vivo Sans Weight (persist.vivo.fontsize)"
+    override val sfVivoWeightOnlyNote = "vivo Sans Weight (persist.vivo.fontsize) only applies when stock vivo Sans is active. For custom Variable Fonts, use the Variable Font Weight (wght) slider above."
+    override val signalStackHideTypeDesc = "Hides the 5G/4G/LTE badge next to the stacked signal bars."
+    override val signalStackHideTypeTitle = "Hide network label (5G / 4G)"
+    override val signalStackNote = "Activates automatically when 2 SIMs are active (status bar & lockscreen). Single-SIM mode keeps stock icons untouched. Supports OriginOS 5 & 6."
+    override val signalStackOptionsSection = "Signal Stack options"
+    override val signalStackScaleDesc = "Adjusts the size of the 5G / 4G / LTE badge beside the stacked signal."
+    override val signalStackScaleTitle = "Network label scale"
+    override val extinguishControlsSection = "Controls & Safety"
+    override val extinguishEnableFirstToast = "Please enable this feature first"
+    override val extinguishFloatingBtnDesc = "Shows a compact draggable edge pill (tap to extinguish, long-press for quick timer picker)."
+    override val extinguishFloatingBtnTitle = "Floating Control Button"
+    override val extinguishGameCubeBtnDesc = "Injects a native 'Screen Off' tile into GameCube's Game Tools grid next to ROG Info (long-press to cycle timer)."
+    override val extinguishGameCubeBtnTitle = "GameCube Sidebar Tile"
+    override val extinguishModeBrightness = "Brightness -1 (OLED)"
+    override val extinguishModeDesc = "Power Mode Off saves the most battery; Brightness -1 offers maximum compatibility if a game pauses when the display powers down."
+    override val extinguishModePowerOff = "Power Mode Off"
+    override val extinguishModeSection = "Display Cut-Off Mode"
+    override val extinguishNote = "Runs natively in system_server without Shizuku or Accessibility. Power key, incoming calls, or 5 rapid taps always restore the display safely. You can also add the 'Extinguish' Quick Settings tile."
+    override val extinguishTestBtn = "Extinguish Now (1.2s delay)"
+    override val extinguishTestToast = "Extinguishing display • Press Power or Volume to wake"
+    override val extinguishTimerTitle = "Auto-Wake Timer"
+    override val extinguishTouchLockDesc = "Absorbs accidental pocket touches while extinguished (5 rapid taps always triggers emergency wake)."
+    override val extinguishTouchLockTitle = "Touch Lock Protection"
+    override val extinguishWakeVolumeDesc = "Press Volume Up or Down to restore the display instantly (Power key always wakes safely)."
+    override val extinguishWakeVolumeTitle = "Wake with Volume Keys"
+    override val featExtinguishDesc = "Cuts real OLED panel power or backlight inside system_server for AFK gaming & background runs with zero Shizuku, plus a native GameCube button & QS Tile."
+    override val featExtinguishLsposedHint = "Requires LSPosed • Scopes: system, com.android.systemui & com.vivo.gamecube"
+    override val featExtinguishTitle = "True Screen-Off Run (Extinguish)"
+    override val featHideDeviceAdminsDesc = "Reports no active Device Admins or Profile/Device Owner to selected apps (including hiding Shelter Work Profile owner)."
+    override val featHideDeviceAdminsLsposedHint = "Requires LSPosed • Scope: System Framework (system)"
+    override val featHideDeviceAdminsTitle = "Hide Active Device Admins (Per-App)"
+    override val featHideRotationSuggestionDesc = "Hides the floating rotate-screen suggestion icon that pops up in the corner when tilting the phone with Auto-Rotate off (works on both gesture and 3-button nav, applies immediately)."
+    override val featHideRotationSuggestionLsposedHint = "Requires LSPosed • Scope: System Framework (system)"
+    override val featHideRotationSuggestionTitle = "Hide Rotate Suggestion Button"
+    override val featIslandAodMusicDesc = "Display album artwork, track title, and artist for third-party players (Spotify, YouTube Music, etc.) on Always-On Display."
+    override val featIslandAodMusicLsposedHint = "Requires LSPosed • Scope: com.vivo.aod (Always-On Display)"
+    override val featIslandAodMusicTitle = "AOD Third-Party Music Cover"
+    override val featIslandGlowDesc = "Edge Glow (11 styles), Dynamic Island Aura (13 effects), Progress Ring styles & Custom Expanded Background."
+    override val featIslandGlowLsposedHint = "Requires LSPosed • Scopes: com.android.systemui & com.vivo.systemuiplugin"
+    override val featIslandGlowTitle = "Island Styling & Effects"
+    override val featIslandSysEventsDesc = "Show Atomic Island capsules for Charging / FlashCharge, Bluetooth device battery, a rich Flashlight card (Off button + brightness/angle controls), and Mic / Camera privacy."
+    override val featIslandSysEventsLsposedHint = "Requires LSPosed • Scopes: com.android.systemui & com.vivo.systemuiplugin"
+    override val featIslandSysEventsTitle = "Island System Events"
+    override val featLyricStripDesc = "Floating frosted glass pill below Atomic Island showing synced karaoke lyrics for Spotify, YouTube Music, Apple Music, etc. tinted by album art."
+    override val featLyricStripLsposedHint = "Requires LSPosed • Scope: com.android.systemui"
+    override val featLyricStripTitle = "Karaoke Live Lyrics Strip"
+    override val islandBgAlphaTitle = "Image Opacity"
+    override val islandBgEnableDesc = "Display a custom photo behind expanded island cards (music player, live cards)."
+    override val islandBgEnableTitle = "Enable Custom Background"
+    override val islandBgNoImage = "No image selected yet"
+    override val islandBgPickBtn = "Select Image"
+    override val islandBgResetBtn = "Reset"
+    override val islandBgResetToast = "Island background reset"
+    override val islandBgSavedToast = "Island background saved"
+    override val islandBgSection = "Expanded Island Background"
+    override val islandEdgeStyleAurora = "Golden Aurora"
+    override val islandEdgeStyleComet = "Comet"
+    override val islandEdgeStyleDualComets = "Twin Comets"
+    override val islandEdgeStyleMusicBeat = "Music Beat"
+    override val islandEdgeStyleNeon = "Neon Cyber"
+    override val islandEdgeStyleOff = "Off"
+    override val islandEdgeStylePrismCrystal = "Prism Crystal"
+    override val islandEdgeStylePulse = "Pulse Aura"
+    override val islandEdgeStyleRainbow = "Rainbow"
+    override val islandGlowColorAuto = "Auto"
+    override val islandGlowColorCustom = "Custom"
+    override val islandGlowColorModeTitle = "Color Source"
+    override val islandGlowExpandedDesc = "Continue drawing border glow around expanded island cards."
+    override val islandGlowExpandedTitle = "Keep Edge Glow When Expanded"
+    override val islandGlowIntensityTitle = "Glow Intensity"
+    override val islandGlowNote = "Hardware-accelerated drawing around DynamicCapsuleContainer on both OriginOS 5 & 6 (capped at 30fps), tracking every spring morph frame and idling at 0% CPU when hidden."
+    override val islandGlowSpeedTitle = "Animation Speed"
+    override val islandGlowStyleBreathing = "Breathing"
+    override val islandGlowStyleFlowing = "Flowing"
+    override val islandGlowStyleSection = "Border Edge Glow"
+    override val islandGlowStyleStatic = "Static"
+    override val islandGlowWidthTitle = "Border Thickness"
+    override val islandRingDefault = "Default"
+    override val islandRingNormal = "Normal"
+    override val islandRingSection = "Progress Ring Customization"
+    override val islandRingThick = "Thick"
+    override val islandRingThicknessTitle = "Ring Thickness"
+    override val islandRingThin = "Thin"
+    override val islandSizeCompact = "Compact"
+    override val islandSizeLarge = "Large"
+    override val islandSizeMedium = "Medium"
+    override val islandSpeedFast = "Fast"
+    override val islandSpeedNormal = "Normal"
+    override val islandSpeedSlow = "Slow"
+    override val islandSpotAlphaTitle = "Aura Opacity"
+    override val islandSpotAurora = "Aurora"
+    override val islandSpotAuroraCurtains = "Aurora Curtains"
+    override val islandSpotExpandedDesc = "Keep interior aura active inside expanded island cards."
+    override val islandSpotExpandedTitle = "Keep Aura When Expanded"
+    override val islandSpotHoloPrism = "Holo Prism"
+    override val islandSpotLaserBeam = "Laser Beam"
+    override val islandSpotLiquidWave = "Neon Wave"
+    override val islandSpotMusicGlow = "Album Glow"
+    override val islandSpotMusicWave = "Music Wave"
+    override val islandSpotNebula = "Deep Space"
+    override val islandSpotOnlyMusicDesc = "Show interior aura only while media playback is active."
+    override val islandSpotOnlyMusicTitle = "Only During Music"
+    override val islandSpotOpal = "Moonlight Opal"
+    override val islandSpotPrismMist = "Prism Mist"
+    override val islandSpotSection = "Dynamic Island Aura"
+    override val islandSpotSizeTitle = "Aura Size"
+    override val islandSpotSolarFlare = "Solar Plasma"
+    override val islandSpotSpeedTitle = "Aura Speed"
+    override val islandSpotStardust = "Stardust"
+    override val islandSpotSunset = "Sunset Haze"
+    override val islandSysBluetoothDesc = "Show device name and battery percentage on connect, with battery updates and a shortcut to Bluetooth settings."
+    override val islandSysBluetoothTitle = "Bluetooth & Earphones"
+    override val islandSysChargingDesc = "Show battery percentage ring and fast/wireless charging status on plug-in."
+    override val islandSysChargingTitle = "Charging & FlashCharge"
+    override val islandSysEventsNote = "Works on both OriginOS 5 & 6. When Flashlight is active, simply tap the Island pill to switch it off without pulling down Quick Settings."
+    override val islandSysEventsSection = "System Event Capsules"
+    override val islandSysFlashlightDesc = "Show the persistent Flashlight capsule with an Off button; tap the island to expand brightness and beam angle controls."
+    override val islandSysFlashlightTitle = "Flashlight card"
+    override val islandSysPrivacyDesc = "Show live island badge whenever an app accesses Microphone or Camera."
+    override val islandSysPrivacyTitle = "Privacy Indicator (Mic / Camera)"
+    override val lyricStripDualLineDesc = "Shows a subtle preview of the upcoming lyric line beneath the active karaoke line."
+    override val lyricStripDualLineTitle = "Dual-Line Mode (Next Line Preview)"
+    override val lyricStripFontTitle = "Lyrics Font Size"
+    override val lyricStripHideLandDesc = "Automatically hides the lyrics pill during fullscreen videos or landscape games."
+    override val lyricStripHideLandTitle = "Auto-Hide in Landscape"
+    override val lyricStripNote = "Reads the active MediaSession in SystemUI and automatically hides on lockscreen, when Atomic Island expands into a big card, or in landscape."
+    override val lyricStripOffsetYTitle = "Offset Below Island"
+    override val lyricStripOnlineDesc = "Automatically fetches and caches time-synced lyrics by track title and artist."
+    override val lyricStripOnlineTitle = "Auto-Fetch Synced LRC (LRCLIB)"
+    override val lyricStripOpacityTitle = "Glass Background Opacity"
+    override val lyricStripOptionsSection = "Lyrics Strip Options"
+    override val lyricStripSyncOffsetTitle = "Sync Offset (ms)"
+    override val bypassLinkNativeDesc = "When toggling the stock Bypass Charging switch in Quick Settings or GameCube sidebar, apply the % threshold below to engage hardware Direct Drive (disable_charge=1) and auto-pause Charge Boost; turning it off restores normal rules."
+    override val bypassLinkNativeTargetDesc = "Charge up to this level before engaging hardware Direct Drive (cuts off immediately if battery is already at or above this %). Recommended 50%–60% for long gaming."
+    override val bypassLinkNativeTargetTitle = "Bypass Switch Target %"
+    override val bypassLinkNativeTitle = "Link Native Bypass Switch (QS & GameCube)"
+    override val catIsland = "Dynamic Island"
+    override val ctsVoiceMatchUnlockDesc = "Grants Hotword privileges & keeps Google VoiceInteraction active on CN ROMs to enable \"Ok Google\" / \"Hey Google\" wake (works while screen is on; set Google as default assistant)."
+    override val ctsVoiceMatchUnlockTitle = "Unlock Ok Google / Voice Match"
+    override val featMusicCoverFlipDesc = "Adds a smooth Y-axis 3D card flip with spring wobble when switching tracks in the expanded Origin Island music card."
+    override val featMusicCoverFlipLsposedHint = "Requires LSPosed • Scope: com.vivo.musicwidgetmix (optionally com.vivo.sps)"
+    override val featMusicCoverFlipTitle = "3D Music Cover Flip on Island"
+    override val featPkgInstDesc = "Skips Vivo's slow deep-security scan, unregistered-app warning, Super Guard upsell popups, and V-Appstore banners when installing APKs."
+    override val featPkgInstLsposedHint = "Requires LSPosed • Scope: Package Installer (com.android.packageinstaller)"
+    override val featPkgInstTitle = "Clean Stock Package Installer"
+    override val featuresSwitchToGridDesc = "Switch to 2-column category grid"
+    override val featuresSwitchToListDesc = "Switch to collapsible category list"
+    override val hideDeviceAdminsAppsDesc = "Selected apps will see an empty active Device Admin & Profile/Device Owner list."
+    override val hideDeviceAdminsAppsSection = "Target Apps"
+    override val hideDeviceAdminsAppsTitle = "Select apps to hide from"
+    override val hideDeviceAdminsEditorTitle = "Hide Device Admins"
+    override val hideDeviceAdminsNote = "Hooks DevicePolicyManagerService directly in system_server so target apps do not need to be added to LSPosed scope, without affecting Settings or Shelter (applies immediately on OriginOS 5 & 6)."
+    override val islandCallsDesc = "Show call waveform for Telegram, WhatsApp, Zalo, Messenger, Discord & dialer."
+    override val islandCallsTitle = "Phone & VoIP Calls"
+    override val islandDownloadBlacklistDesc = "Ignore download notifications from selected apps"
+    override val islandDownloadBlacklistTitle = "Download Blacklist"
+    override val islandDownloadExitAnimDesc = "Collapse downloading apps smoothly into the Island when swiping home (requires Launcher scope)."
+    override val islandDownloadExitAnimTitle = "Return-to-Island Exit Animation"
+    override val islandDownloadPercentOutsideDesc = "Draw crisp percentage text next to the circular download ring."
+    override val islandDownloadPercentOutsideTitle = "Percentage Outside Ring"
+    override val islandDownloadsDesc = "Show live progress ring for browsers, Google Play, Telegram & download managers."
+    override val islandDownloadsTitle = "Downloads Progress"
+    override val islandExpandAllDesc = "Tap the Island pill to expand a full card with details & action buttons instead of opening the app directly (1-tap OTP still copies immediately)"
+    override val islandExpandAllTitle = "Expand Island Card for All Apps"
+    override val islandExpandAppsDesc = "Choose specific apps whose Island pill expands into a large card on tap (Stopwatch/Timer always supports expanding)"
+    override val islandExpandAppsTitle = "Expandable Island Card Apps"
+    override val islandGestureSection = "Island Gesture & Sensitivity"
+    override val islandMusicBlacklistDesc = "Exclude apps from appearing on the Music Island"
+    override val islandMusicBlacklistTitle = "Music App Blacklist"
+    override val islandMusicLockscreenDesc = "Allow third-party music players to show lockscreen media controls."
+    override val islandMusicLockscreenTitle = "Third-Party Music on Lockscreen"
+    override val islandRecordingDesc = "Show a live recording timer on the Island with an expandable card for Pause / Stop controls"
+    override val islandRecordingTitle = "Screen & Voice Recording"
+    override val islandSpringBounceTitle = "Spring Bounce Elasticity"
+    override val islandSpringSpeedTitle = "Spring Transition Speed"
+    override val islandSwipeSensitivityDesc = "Increase for shorter swipe distance and wider horizontal angle; decrease to prevent accidental swipes."
+    override val islandSwipeSensitivityTitle = "Island Swipe Sensitivity"
+    override val islandSwipeSwitchDesc = "Swipe horizontally directly on the Main Pill to rotate between active music apps or live events."
+    override val islandSwipeSwitchTitle = "Swipe Left/Right to Switch Island"
+    override val islandSystemAppsDesc = "Allow notifications from user-facing system apps (Messages, Screen Recorder, Sound Recorder, Calendar, Settings...); background daemon spam stays filtered"
+    override val islandSystemAppsTitle = "System App Notifications"
+    override val islandTaxiDesc = "Track ride-hailing & food deliveries on the Island (Grab, Be, Xanh SM, ShopeeFood, Gojek, Uber, Yandex...)."
+    override val islandTaxiTitle = "Taxi & Food Delivery"
+    override val islandTimersDesc = "Show live countdown and stopwatch indicators on the Island."
+    override val islandTimersTitle = "Timers & Stopwatch"
+    override val sbCpuFreqRefreshTitle = "CPU GHz refresh interval"
+    override val sbCpuRefreshTitle = "CPU % refresh interval"
+    override val sbGpuRefreshTitle = "GPU % refresh interval"
+    override val sbMarqueeShowInGameDesc = "Turn off to automatically hide the marquee strip while Game Mode is active."
+    override val sbMarqueeShowInGameTitle = "Show While Gaming"
+    override val sbMarqueeShowLandscapeDesc = "Turn off to automatically hide the marquee strip in landscape mode."
+    override val sbMarqueeShowLandscapeTitle = "Show in Landscape"
+    override val sbPowerRefreshTitle = "Power refresh interval"
+    override val sbTempRefreshTitle = "Temperature refresh interval"
+    override val themeStudioDesc = "Customize colors, photo/video wallpaper, Home card, stickers, floating bar & .ohtheme packages"
+    override val themeStudioOpenBtn = "Open Studio"
+    override val themeStudioResetBtn = "Reset"
+    override val themeStudioResetConfirmMsg = "All custom colors, wallpaper/video, Home banner, stickers, and floating bar will be restored to defaults."
+    override val themeStudioResetConfirmTitle = "Reset Appearance?"
+    override val themeStudioResetDoneToast = "Restored default appearance"
+    override val themeStudioTitle = "Theme Studio"
+    override val tsAddStickerBtn = "Add Sticker"
+    override val tsBgActiveDynamic = "Dynamic media active"
+    override val tsBgActivePhoto = "Static photo active"
+    override val tsBgBlurLabel = "Background Blur"
+    override val tsBgCropBtn = "Crop & Position"
+    override val tsBgMediaSection = "App-Wide Photo & Dynamic Wallpaper"
+    override val tsBgNone = "No custom wallpaper set"
+    override val tsBgScrimLabel = "Dark / Light Scrim"
+    override val tsCardAlphaLabel = "Glass Card Opacity"
+    override val tsClearBgBtn = "Clear"
+    override val tsClearHeroBtn = "Clear Banner"
+    override val tsColorSpec2021 = "Spec 2021 (Classic)"
+    override val tsColorSpec2025 = "Spec 2025 (New)"
+    override val tsColorSpecSection = "Color Spec"
+    override val tsCropDialogTitleBg = "Frame Wallpaper"
+    override val tsCropDialogTitleHero = "Frame Card Media"
+    override val tsCropHint = "Drag with 1 finger to pan the visible area, pinch with 2 fingers to zoom."
+    override val tsCropPosXLabel = "Horizontal position (Left / Right)"
+    override val tsCropPosYLabel = "Vertical position (Top / Bottom)"
+    override val tsCropPresetBottom = "Bottom"
+    override val tsCropPresetCenter = "Center"
+    override val tsCropPresetLeft = "Left"
+    override val tsCropPresetRight = "Right"
+    override val tsCropPresetTop = "Top"
+    override val tsCropZoomLabel = "Zoom"
+    override val tsCustomHomeTitleHint = "e.g. iQOO Neo 10 Pro+ • OriginHooks"
+    override val tsCustomHomeTitleLabel = "Custom title (blank = default)"
+    override val tsDynamicMuteDesc = "Recommended so background video never interrupts music or games."
+    override val tsDynamicMuteTitle = "Mute background video"
+    override val tsDynamicSpeedLabel = "Playback Speed"
+    override val tsExportSuccessFmt = "Exported Theme Pack (%d files • %s)"
+    override val tsExportThemeBtn = "Export .ohtheme"
+    override val tsExtractBgColorDesc = "Automatically picks a vibrant seed color whenever wallpaper changes."
+    override val tsExtractBgColorTitle = "Auto-extract color from wallpaper"
+    override val tsExtractNowBtn = "Extract Now"
+    override val tsExtractedSwatchesLabel = "Extracted from wallpaper (Palette)"
+    override val tsFeaturesGridDesc = "Switches the Features tab between the classic collapsible list and 2-column category tiles."
+    override val tsFeaturesGridTitle = "2-Column Category Grid (Features)"
+    override val tsFloatingBarDesc = "Switches the bottom tab bar into a rounded Miuix floating pill."
+    override val tsFloatingBarTitle = "Floating Navigation Bar"
+    override val tsHeroCropBtn = "Crop & Position"
+    override val tsHeroMediaSection = "Hero Card Photo / Dynamic Banner"
+    override val tsHeroScrimLabel = "Hero Card Readability Scrim"
+    override val tsHeroTextSection = "Hero Card Text & Decoration"
+    override val tsHideHomeDecorDesc = "Hides the check/warning ring emblem in the bottom-right corner."
+    override val tsHideHomeDecorTitle = "Hide corner emblem ring"
+    override val tsHideHomeSubtitleDesc = "Keeps the Home card clean to showcase your banner & stickers."
+    override val tsHideHomeSubtitleTitle = "Hide status subtitle lines"
+    override val tsImportSuccessFmt = "Applied Theme Pack (%d assets)"
+    override val tsImportThemeBtn = "Import .ohtheme"
+    override val tsIncludeVideoDesc = "Bundles MP4/WebM files inside the archive (increases file size)."
+    override val tsIncludeVideoTitle = "Include dynamic video files"
+    override val tsKeyColorAuto = "Auto"
+    override val tsKeyColorCustomBtn = "HSV Picker"
+    override val tsKeyColorSection = "Seed Color (Key Color)"
+    override val tsMediaErrorPrefix = "Failed to load media"
+    override val tsMediaPickedToast = "Media updated"
+    override val tsPackageDesc = "Bundles all colors, wallpaper, Home banner, and stickers into one portable .ohtheme archive."
+    override val tsPackageSection = "Theme Package Export & Import (.ohtheme)"
+    override val tsPaletteStyleSection = "Palette Style (10 styles)"
+    override val tsPickDynamicBgBtn = "Pick Video / GIF"
+    override val tsPickHeroBannerBtn = "Pick Banner"
+    override val tsPickHeroDynamicBtn = "Pick Video / GIF"
+    override val tsPickStaticBgBtn = "Pick Photo"
+    override val tsPreviewAccentBtn = "Accent"
+    override val tsPreviewBadge = "Live Preview"
+    override val tsPreviewCardSubtitle = "Applies across all 30+ screens"
+    override val tsPreviewCardTitle = "Sample Glass Card"
+    override val tsPreviewStickerHint = "Tap & drag / pinch-rotate stickers directly on the card"
+    override val tsPureBlackDesc = "Uses true #000000 background and surface in dark mode."
+    override val tsPureBlackTitle = "AMOLED Pure Black"
+    override val tsPureMiuixChip = "Pure Miuix"
+    override val tsShowBadgesDesc = "Shows indicator dots and New/Fix pills on updated features."
+    override val tsShowBadgesTitle = "Show New / Fix Badges"
+    override val tsStickerCenterBtn = "Center"
+    override val tsStickerDeleteBtn = "Delete Sticker"
+    override val tsStickerOpacityLabel = "Opacity"
+    override val tsStickerRemoveBgBtn = "Remove Sticker Background"
+    override val tsStickerRestoreBgBtn = "Restore Original"
+    override val tsStickerRotationLabel = "Rotation"
+    override val tsStickerSizeLabel = "Sticker Size"
+    override val tsStickersEmpty = "No stickers yet. Add transparent PNG, WebP, or animated GIF stickers and drag them directly on the live preview."
+    override val tsStickersSection = "Stickers (PNG / WebP / GIF)"
+    override val tsTabBackground = "Wallpaper"
+    override val tsTabColors = "Colors"
+    override val tsTabHomeCard = "Home Card"
+    override val tsTabLayout = "Layout"
+    override val tsTabPackage = "Theme Pack"
+    override val tsTextColorCustomBtn = "Pick Custom Text Color (HSV)"
+    override val tsTextColorDesc = "Pick a higher-contrast text color when text blends into your custom wallpaper."
+    override val tsTextColorSection = "Custom Text Color"
+    override val tsVideoEngineExo = "ExoPlayer (Smooth)"
+    override val tsVideoEngineNative = "Native (Low Power)"
+    override val tsVideoEngineTitle = "Dynamic Video Engine"
+    override val uiStyleDesc = "Switch between stock Miuix and SukiSU Nova-style Material 3 Expressive."
+    override val uiStyleMaterial = "Material"
+    override val uiStyleMiuix = "Miuix"
+    override val uiStyleTitle = "UI Style"
+    override val featLauncherGenieTitle = "Genie App Animation (Liquid Warp)"
+    override val featLauncherGenieDesc = "Enables hardware GPU Genie warp animation when opening and closing desktop apps on OriginOS 5 & 6."
+    override val featLauncherGenieLsposedHint = "Requires LSPosed • Scope: OriginOS Launcher (com.bbk.launcher2)"
+    override val genieStyleSection = "Animation Style & Triggers"
+    override val genieStyleTitle = "Deform Curve Style"
+    override val genieStyleAuto = "Auto (Pinch Toward Icon)"
+    override val genieStyleBottom = "Bottom Pinch (macOS Genie \\_/)"
+    override val genieStyleTop = "Top Pinch (/‾\\)"
+    override val genieStyleSfLiquid = "OriginOS 6 Liquid Mesh"
+    override val genieOnOpenTitle = "Apply on App Open"
+    override val genieOnOpenDesc = "Unfold app windows with liquid Genie warp from the icon."
+    override val genieOnCloseTitle = "Apply on App Close"
+    override val genieOnCloseDesc = "Suck app windows smoothly into the icon when returning home."
+    override val genieKeepBlurTitle = "Keep Dynamic Motion Blur"
+    override val genieKeepBlurDesc = "Combine SurfaceFlinger deform mesh with live transition blur."
+    override val genieTuningSection = "Physics Tuning"
+    override val geniePreviewSection = "Live Preview"
+    override val geniePreviewTapHint = "Tap preview to replay • updates live with all 5 sliders"
+    override val geniePresetsSection = "Quick Presets"
+    override val geniePresetGentle = "Gentle"
+    override val geniePresetStandard = "Standard"
+    override val geniePresetSnappy = "Snappy"
+    override val geniePresetExpressive = "Bold"
+    override val genieIntensityTitle = "Bend / Trapezoid Intensity"
+    override val genieStretchTitle = "Flight Stretch"
+    override val genieThrowHeightTitle = "Swipe-Up Throw Height"
+    override val genieCornerRadiusTitle = "Corner Radius"
+    override val genieStiffnessTitle = "Spring Speed / Stiffness"
+    override val genieForceStopLauncher = "Force Stop OriginOS Launcher (com.bbk.launcher2)"
+    override val genieNote = "Uses hardware SurfaceFlinger projective Genie rendering on OriginOS 5 & 6 at full 120fps with dynamic R8 discovery. Changes apply immediately; if you just granted Launcher scope, tap Force Stop Launcher once."
+    override val featCorePatchTitle = "Package Signature Patch (CorePatch)"
+    override val featCorePatchDesc = "Bypass APK signature verification, downgrade restrictions, digest mismatch, minSdk, and Play Protect verifier on OriginOS 5 & 6."
+    override val featCorePatchLsposedHint = "Requires System Framework (system) scope in LSPosed. Changes apply immediately."
+    override val cpSignatureSection = "Signature & Downgrade Bypasses"
+    override val cpDowngradeTitle = "Bypass App Downgrade"
+    override val cpDowngradeDesc = "Allow installing an older version over a newer installed version."
+    override val cpVerificationTitle = "Bypass APK Signature Verification"
+    override val cpVerificationDesc = "Allow installing APKs with modified contents or invalid signatures."
+    override val cpDigestTitle = "Bypass Different Signature Reinstall"
+    override val cpDigestDesc = "Allow installing over an existing app signed with a different key."
+    override val cpExactSigTitle = "Bypass Split APK Exact Signature Match"
+    override val cpExactSigDesc = "Allow base and split APKs to use mismatched signatures."
+    override val cpUsePrevSigTitle = "Use Previous Installed Signatures (Caution)"
+    override val cpUsePrevSigDesc = "Adopt the existing app's signing certificates during replacement. Enable only when needed."
+    override val cpSharedUserTitle = "Bypass Shared User Verification"
+    override val cpSharedUserDesc = "Allow packages sharing a sharedUserId to use different signing certificates."
+    override val cpInstallChecksSection = "Installation & Runtime Restrictions"
+    override val cpMinSdkTitle = "Bypass Minimum SDK Version Check"
+    override val cpMinSdkDesc = "Allow installing APKs whose minSdkVersion exceeds the current Android API level."
+    override val cpArscAlignTitle = "Bypass resources.arsc Alignment Check"
+    override val cpArscAlignDesc = "Allow APKs with compressed or non-4-byte-aligned resources.arsc."
+    override val cpDisableVerifierTitle = "Disable Package Verification Agent"
+    override val cpDisableVerifierDesc = "Skip Google Play Protect / system verifier scans during APK installation."
+    override val cpDisableDevVerifTitle = "Disable Developer Verification (Android 16+)"
+    override val cpDisableDevVerifDesc = "Skip developer identity verification on newer Android 16+ builds."
+    override val cpHiddenApiSysAppTitle = "Allow Hidden APIs for Modified System Apps"
+    override val cpHiddenApiSysAppDesc = "Prevent hidden-API crashes on system apps whose platform signature changed."
+    override val cpDisableAdbRestrictTitle = "Disable OriginOS ADB Install Restrictions"
+    override val cpDisableAdbRestrictDesc = "Skip Vivo's ADB install and uninstall verification prompts."
+    override val cpBypassBlocklistTitle = "Bypass OriginOS Installation Blocklist"
+    override val cpBypassBlocklistDesc = "Bypass Vivo's local/cloud install blacklists and CoreAppsGuard restrictions (-201/-903/-904/-909/-910)."
+    override val cpNote = "Clean-room AOSP PackageManager patch for OriginOS 5 & 6 (system scope). Disable any standalone CorePatch module in LSPosed to avoid duplicate hooks. Toggles take effect immediately without rebooting."
+    override val featInstallerLockerTitle = "Installer Locker"
+    override val featInstallerLockerDesc = "Lock APK installation, Session installs (CONFIRM_INSTALL), and optional uninstall requests to your preferred installer."
+    override val featInstallerLockerLsposedHint = "Requires System Framework (system) scope in LSPosed. Works system-wide without selecting individual apps."
+    override val ilTargetSection = "Target Installer (Tap to Select • Long-Press to Force Component)"
+    override val ilSystemDefaultTitle = "System Default"
+    override val ilSystemDefaultDesc = "Use the system default installer"
+    override val ilNoInstallersFound = "No APK installer apps detected on this device."
+    override val ilOptionsSection = "Redirect Options"
+    override val ilInterceptSessionTitle = "Intercept Session Installs (CONFIRM_INSTALL)"
+    override val ilInterceptSessionDesc = "Redirect modern PackageInstaller.Session confirmation dialogs (split APKs / app stores)."
+    override val ilInterceptUninstallTitle = "Redirect Uninstall Requests"
+    override val ilInterceptUninstallDesc = "Forward ACTION_DELETE and ACTION_UNINSTALL_PACKAGE requests to the locked installer."
+    override val ilForceComponentTitle = "Force Explicit Activity Component"
+    override val ilForceComponentDesc = "Specify the installer's Activity class directly to bypass apps that hardcode the system installer."
+    override val ilFixUriPermTitle = "Auto-Grant URI Read Permission (Android 14–16)"
+    override val ilFixUriPermDesc = "Add FLAG_GRANT_READ_URI_PERMISSION when redirecting APK URIs to prevent path permission errors."
+    override val ilNote = "Clean-room system_server installer router for OriginOS 5 & 6. Automatically falls back to the stock installer if the selected app is uninstalled or doesn't handle an action. Disable standalone InxLocker in LSPosed to avoid conflicts."
 }
 
 val LocalAppStrings = staticCompositionLocalOf<AppStrings> { VietnameseStrings }

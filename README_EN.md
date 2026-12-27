@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# OriginHooks Fork v3.4.6.7
+# OriginHooks Fork v3.5.1.3
 
 > **[Tiếng Việt](README.md)** · **[English](README_EN.md)**
 
@@ -12,9 +12,11 @@
 >
 > This app modifies OriginOS system behavior via LSPosed. **Built and tested on iQOO Neo 10 (OriginOS 5). OriginOS 6/7 support is experimental — other devices or ROM versions may not work as expected. Please use at your own risk.**
 
-**OriginHooks Fork** is a community fork of [OriginHooks](https://github.com/Doctor1911/OriginHooks) by **Vaccinator424**, based on **OriginHooks 3.4.6**. It brings **47 core tweaks**, built-in GameCube hooks (including **Ultra Game Mode Plus v7.4** for OriginOS 7), 9 bundled TempRoot modules and a clean Miuix interface with **12 languages** (**Vietnamese, English, Simplified Chinese, Traditional Chinese, Russian, Ukrainian, Indonesian, Thai, Spanish, Portuguese, Japanese, Korean**) and LSPosed Hot Reload support.
+**OriginHooks Fork** is a community fork of [OriginHooks](https://github.com/Doctor1911/OriginHooks) by **Vaccinator424**, based on **OriginHooks 3.6.0**. It brings **67 core tweaks**, built-in GameCube hooks (including **Ultra Game Mode Plus v7.4** for OriginOS 7), 9 bundled TempRoot modules and a clean Miuix interface with **12 languages** (**Vietnamese, English, Simplified Chinese, Traditional Chinese, Russian, Ukrainian, Indonesian, Thai, Spanish, Portuguese, Japanese, Korean**) and LSPosed Hot Reload support.
 
 ## Highlights of this Fork
+
+- **Rebased on OriginHooks 3.6.0 & OriginOS 5/6/7 compatibility:** automatic OriginOS detection; OriginOS 5 uses the live-tested fork hooks, while OriginOS 6/7 dispatches to the upstream v3.6.0 handlers (OS 6/7 support remains experimental). Build 3.5.1.x fixes the Material shell feature info dialog scrolling and Preview dialog, adds fork author **Vaccinator 424 (@Bridge_Rectifier)** with original author Telegram **@The_Doctor_N**, keeps the expanded island open when switching tracks prev/next, and removes fake word/letter karaoke highlighting on plain LRC without word timings.
 
 - **Ultra Game Mode Plus v7.4 built in (OriginOS 7):** community GameCube / GameWatch hook suite by **Kishicaisei (@Kishicaisei)** — Monster+ / KPL 3-mode switch with KPL skin, Q2 frame interpolation and 1.5K super resolution, Adreno GPU panel, sidebar tools and G2 liquid-glass sidebar blur. Disabled by default.
 - **Clear OS split for GameCube features:** built-in **GameCube Unlock**, **GameCube Panel Temperatures** and **GameCube Perf Stats** are marked **OriginOS 5/6 only**. On OriginOS 7 use Ultra Game Mode Plus instead. Enabling Ultra Game Mode Plus automatically disables those three features.

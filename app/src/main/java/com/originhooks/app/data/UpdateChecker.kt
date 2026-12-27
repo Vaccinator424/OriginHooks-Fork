@@ -23,11 +23,11 @@ sealed class UpdateCheckResult {
 }
 
 object UpdateChecker {
-    const val REPO_URL = "https://github.com/Doctor1911/OriginHooks"
+    const val REPO_URL = "https://github.com/Vaccinator424/OriginHooks-Fork"
     private const val RELEASES_API_URL =
-        "https://api.github.com/repos/Doctor1911/OriginHooks/releases?per_page=5"
+        "https://api.github.com/repos/Vaccinator424/OriginHooks-Fork/releases?per_page=5"
     private const val LATEST_WEB_URL =
-        "https://github.com/Doctor1911/OriginHooks/releases/latest"
+        "https://github.com/Vaccinator424/OriginHooks-Fork/releases/latest"
 
     suspend fun checkForUpdates(): UpdateCheckResult = withContext(Dispatchers.IO) {
         val apiResult = fetchFromGitHubApi()
@@ -139,7 +139,7 @@ object UpdateChecker {
                     tag.contains("rc", ignoreCase = true)
                 val info = ReleaseInfo(
                     tagName = tag,
-                    title = "OriginHooks $tag",
+                    title = "OriginHooks Fork $tag",
                     isPrerelease = pre,
                     htmlUrl = htmlUrl,
                     apkDownloadUrl = apkUrl,
@@ -163,7 +163,7 @@ object UpdateChecker {
     internal fun isNewerVersion(remoteTag: String, localVersion: String): Boolean {
         val r = parseSemver(remoteTag)
         val l = parseSemver(localVersion)
-        for (i in 0..2) {
+        for (i in 0..3) {
             if (r[i] != l[i]) return r[i] > l[i]
         }
         // Same numeric version: stable beats beta/pre-release
@@ -185,6 +185,7 @@ object UpdateChecker {
             parts.getOrNull(0)?.toIntOrNull() ?: 0,
             parts.getOrNull(1)?.toIntOrNull() ?: 0,
             parts.getOrNull(2)?.toIntOrNull() ?: 0,
+            parts.getOrNull(3)?.toIntOrNull() ?: 0,
         )
     }
 }

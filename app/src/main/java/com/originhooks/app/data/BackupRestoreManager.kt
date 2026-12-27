@@ -43,10 +43,13 @@ object BackupRestoreManager {
 
     private val EPHEMERAL_HOOK_KEYS = setOf(
         HookPreferences.KEY_FORCE_STOP_REQUEST,
+        HookPreferences.KEY_SOFT_REBOOT_REQUEST,
+        HookPreferences.KEY_DIAG_PROBE_REQUEST,
         HookPreferences.KEY_CTS_TRIGGER_REQUEST,
         HookPreferences.KEY_FCM_RECONNECT_REQUEST,
         HookPreferences.KEY_PRIVACY_ACTION_REQUEST,
         HookPreferences.KEY_FLASH_NOTIF_TEST_REQUEST,
+        HookPreferences.KEY_SF_APPLY_REQUEST,
     )
 
     private val UI_KEYS_TO_BACKUP = setOf(
@@ -55,6 +58,26 @@ object BackupRestoreManager {
         "language",
         "ui_scale_percent",
         "auto_check_update",
+        "theme_ui_style",
+        "theme_key_color",
+        "theme_text_color",
+        "theme_pure_black",
+        "theme_palette_style",
+        "theme_color_spec",
+        "theme_extract_bg_color",
+        "theme_dynamic_bg_muted",
+        "theme_dynamic_bg_speed",
+        "theme_video_engine",
+        "theme_bg_blur",
+        "theme_bg_scrim",
+        "theme_card_alpha",
+        "theme_hero_scrim",
+        "theme_custom_home_title",
+        "theme_hide_home_subtitle",
+        "theme_hide_home_decor",
+        "theme_floating_bottom_bar",
+        "theme_show_new_fix_badges",
+        "theme_features_grid_layout",
     )
 
     fun defaultBackupFileName(): String {
@@ -178,6 +201,8 @@ object BackupRestoreManager {
                 }
                 localEditor.commit()
                 syncedToLsposed = remoteEditor?.commit() == true
+                // Old backups may contain removed duplicate feature keys; fold them into supersets.
+                HookPreferences.migrateDeduplicatedFeaturePrefs(context, service)
                 HookPreferences.getUiPrefs(context).edit()
                     .putBoolean(KEY_PENDING_REMOTE_SYNC, !syncedToLsposed && restoredHooks > 0)
                     .apply()

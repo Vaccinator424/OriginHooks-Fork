@@ -238,6 +238,7 @@ class ForceStopBridgeHook(
             FeatureRegistry.PKG_BBK_UPDATER,
             FeatureRegistry.PKG_VIVO_DAEMON,
             FeatureRegistry.PKG_SYSTEMUI,
+            FeatureRegistry.PKG_VIVO_MUSIC_WIDGET,
             FeatureRegistry.PKG_VIVO_GAMECUBE,
         )
     }

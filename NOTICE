@@ -1,0 +1,30 @@
+OriginHooks Fork
+Copyright (C) 2026 Doctor1911
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+--------------------------------------------------------------------------
+Third-party attribution
+--------------------------------------------------------------------------
+
+Portions of this project are adapted from Z10-Vip
+(https://github.com/minhkhoi1516/Z10-Vip), Copyright (C) 2026 minhkhoi1516,
+licensed under the GNU General Public License v3.0.
+
+Z10-Vip is distributed under GPL-3.0; OriginHooks Fork is likewise licensed
+under GPL-3.0. Modified files derived from Z10-Vip carry a notice of the
+changes made for OriginHooks Fork.
+
+Other upstream projects whose ideas/inspiration are credited in README.md
+retain their respective licenses and copyrights.

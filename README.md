@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# OriginHooks Fork v3.4.6.7
+# OriginHooks Fork v3.5.1.3
 
 > **[Tiếng Việt](README.md)** · **[English](README_EN.md)**
 
@@ -12,9 +12,11 @@
 >
 > Ứng dụng can thiệp sâu vào hệ thống OriginOS qua LSPosed. **Đã build và test trên iQOO Neo 10 (OriginOS 5). Hỗ trợ OriginOS 6/7 vẫn đang thử nghiệm — máy khác hoặc phiên bản ROM khác có thể hoạt động không như mong đợi. Vui lòng tự chịu trách nhiệm khi sử dụng.**
 
-**OriginHooks Fork** là bản fork cộng đồng của [OriginHooks](https://github.com/Doctor1911/OriginHooks) do **Vaccinator424** duy trì, dựa trên **OriginHooks 3.4.6**. Ứng dụng gom **47 tinh chỉnh cốt lõi**, các hook GameCube tích hợp (bao gồm **Ultra Game Mode Plus v7.4** cho OriginOS 7), 9 module TempRoot đi kèm và giao diện Miuix gọn đẹp, hỗ trợ **12 ngôn ngữ** (**Tiếng Việt, English, 简体中文, 繁體中文, Русский, Українська, Bahasa Indonesia, ภาษาไทย, Español, Português, 日本語, 한국어**) cùng LSPosed Hot Reload.
+**OriginHooks Fork** là bản fork cộng đồng của [OriginHooks](https://github.com/Doctor1911/OriginHooks) do **Vaccinator424** duy trì, dựa trên **OriginHooks 3.6.0**. Ứng dụng gom **67 tinh chỉnh cốt lõi**, các hook GameCube tích hợp (bao gồm **Ultra Game Mode Plus v7.4** cho OriginOS 7), 9 module TempRoot đi kèm và giao diện Miuix gọn đẹp, hỗ trợ **12 ngôn ngữ** (**Tiếng Việt, English, 简体中文, 繁體中文, Русский, Українська, Bahasa Indonesia, ภาษาไทย, Español, Português, 日本語, 한국어**) cùng LSPosed Hot Reload.
 
 ## Điểm mới của bản Fork
+
+- **Cập nhật nền tảng lên OriginHooks 3.6.0 & tương thích OriginOS 5/6/7:** tự động nhận diện OriginOS; trên OriginOS 5 dùng bộ hook fork đã kiểm chứng, trên OriginOS 6/7 dùng các hook upstream v3.6.0 (hỗ trợ OS 6/7 vẫn đang thử nghiệm). Bản 3.5.1.x sửa lỗi giao diện Material (cuộn hộp thoại thông tin, mở cửa sổ Xem trước), thêm tác giả fork **Vaccinator 424 (@Bridge_Rectifier)** và Telegram tác giả gốc **@The_Doctor_N**, sửa Đảo Island không còn đóng khi chuyển bài prev/next, và sửa dòng karaoke không còn giả lập tô sáng từng chữ khi phụ đề không có timing theo từ/ký tự.
 
 - **Tích hợp sẵn Ultra Game Mode Plus v7.4 (OriginOS 7):** bộ hook GameCube / GameWatch cộng đồng của **Kishicaisei (@Kishicaisei)** — chuyển 3 chế độ Monster+ / KPL với giao diện KPL, nội suy khung hình Q2 và siêu phân giải 1.5K, bảng GPU Adreno, công cụ thanh bên và hiệu ứng kính mờ G2. Mặc định tắt.
 - **Phân chia rõ ràng cho GameCube:** **Mở khóa GameCube**, **Nhiệt độ trong bảng GameCube** và **Thống kê hiệu năng GameCube** được ghi rõ **chỉ dành cho OriginOS 5/6**. Trên OriginOS 7 hãy dùng Ultra Game Mode Plus. Khi bật Ultra Game Mode Plus, ba tính năng này sẽ tự động tắt.

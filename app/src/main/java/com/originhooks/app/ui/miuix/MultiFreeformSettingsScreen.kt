@@ -29,18 +29,19 @@ import com.originhooks.app.data.HookPreferences
 import com.originhooks.app.ui.AppIcons
 import com.originhooks.app.ui.LocalAppStrings
 import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import com.originhooks.app.ui.adaptive.Card
+import com.originhooks.app.ui.adaptive.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.Slider
-import top.yukonga.miuix.kmp.basic.SmallTitle
+import com.originhooks.app.ui.adaptive.Scaffold
+import com.originhooks.app.ui.adaptive.Slider
+import com.originhooks.app.ui.adaptive.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TopAppBar
+import com.originhooks.app.ui.theme.originTopBarColor
+import com.originhooks.app.ui.adaptive.TopAppBar
 import top.yukonga.miuix.kmp.basic.rememberTopAppBarState
-import top.yukonga.miuix.kmp.preference.SwitchPreference
+import com.originhooks.app.ui.adaptive.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import kotlin.math.roundToInt
 
@@ -65,6 +66,9 @@ fun MultiFreeformSettingsScreen(
     var padBounds by remember {
         mutableStateOf(HookPreferences.isMultiFreeformPadBounds(context, service))
     }
+    var miniGrid by remember {
+        mutableStateOf(HookPreferences.isMultiFreeformMiniGrid(context, service))
+    }
     var showRebootDialog by remember { mutableStateOf(false) }
 
     val activeGreen = Color(0xFF2E9E5B)
@@ -75,6 +79,7 @@ fun MultiFreeformSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                color = originTopBarColor(),
                 title = strings.multiFfEditorTitle,
                 navigationIcon = {
                     IconButton(onClick = onBack) {
@@ -179,6 +184,20 @@ fun MultiFreeformSettingsScreen(
                         onCheckedChange = { checked ->
                             padBounds = checked
                             HookPreferences.setMultiFreeformPadBounds(
+                                context,
+                                OriginHooksApplication.currentService,
+                                checked,
+                            )
+                        },
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SwitchPreference(
+                        title = strings.multiFfMiniGridTitle,
+                        summary = strings.multiFfMiniGridDesc,
+                        checked = miniGrid,
+                        onCheckedChange = { checked ->
+                            miniGrid = checked
+                            HookPreferences.setMultiFreeformMiniGrid(
                                 context,
                                 OriginHooksApplication.currentService,
                                 checked,

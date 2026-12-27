@@ -2,6 +2,8 @@ package com.originhooks.app.ui
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -34,15 +36,24 @@ import com.originhooks.app.data.UpdateCheckResult
 import com.originhooks.app.data.UpdateChecker
 import com.originhooks.app.model.AppLanguage
 import com.originhooks.app.model.AppUiSettings
+import com.originhooks.app.model.AppUiStyle
 import com.originhooks.app.model.FeatureBadge
 import com.originhooks.app.model.FeatureRegistry
 import com.originhooks.app.model.FeatureRuntimeState
+import com.originhooks.app.model.HomeCardSticker
+import com.originhooks.app.model.ThemeColorSpecOption
 import com.originhooks.app.model.ThemeMode
+import com.originhooks.app.model.ThemePaletteStyleOption
+import com.originhooks.app.theme.ThemeMediaStorage
+import com.originhooks.app.theme.ThemePackageResult
 import com.originhooks.app.ui.miuix.MiuixShell
 import com.originhooks.app.workbench.WorkbenchShortcutHelper
 import io.github.libxposed.service.XposedService
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
+import java.util.UUID
 
 data class OriginHooksUiState(
     val selectedTab: Int,
@@ -59,8 +70,8 @@ data class OriginHooksUiState(
     val isSpsScopeGranted: Boolean,
     val isSystemUiPluginScopeGranted: Boolean,
     val isMusicWidgetScopeGranted: Boolean,
+    val isPackageInstallerScopeGranted: Boolean,
     val isGameCubeScopeGranted: Boolean,
-    val openTempRootModules: Boolean,
     val updateAvailable: ReleaseInfo?,
     val isCheckingUpdate: Boolean,
     val updateStatusMessage: String?,
@@ -70,6 +81,10 @@ data class OriginHooksUiState(
     val wifiFlowShowWifi: Boolean,
     val wifiFlowShowMobile: Boolean,
     val wifiFlowPeriodMode: String,
+    val crtEffectStyle: String,
+    val crtEffectSpeedOff: Int,
+    val crtEffectSpeedOn: Int,
+    val crtChromaStrength: Int,
     val ctsGestureHold: Boolean,
     val ctsCornerSwipe: Boolean,
     val ctsPowerGemini: Boolean,
@@ -109,6 +124,10 @@ data class OriginHooksActions(
     val onToggleWifiFlowShowWifi: (Boolean) -> Unit,
     val onToggleWifiFlowShowMobile: (Boolean) -> Unit,
     val onChangeWifiFlowPeriodMode: (String) -> Unit,
+    val onChangeCrtEffectStyle: (String) -> Unit,
+    val onChangeCrtEffectSpeedOff: (Int) -> Unit,
+    val onChangeCrtEffectSpeedOn: (Int) -> Unit,
+    val onChangeCrtChromaStrength: (Int) -> Unit,
     val onToggleCtsGestureHold: (Boolean) -> Unit,
     val onToggleCtsCornerSwipe: (Boolean) -> Unit,
     val onToggleCtsPowerGemini: (Boolean) -> Unit,
@@ -135,13 +154,24 @@ data class OriginHooksActions(
     val onLaunchWorkbenchNow: () -> Unit,
     val onPinWorkbenchShortcut: () -> Unit,
     val onForceStopPackages: (List<String>) -> Unit,
+    val onSoftReboot: () -> Unit,
     val onChangeThemeMode: (ThemeMode) -> Unit,
     val onChangeUseMonet: (Boolean) -> Unit,
     val onChangeLanguage: (AppLanguage) -> Unit,
     val onChangeUiScalePercent: (Int) -> Unit,
     val onChangeAutoCheckUpdate: (Boolean) -> Unit,
-    val onOpenTempRootModules: () -> Unit,
-    val onCloseTempRootModules: () -> Unit,
+    val onUpdateUiSettings: (AppUiSettings) -> Unit,
+    val onPickStaticBg: () -> Unit,
+    val onPickDynamicBg: () -> Unit,
+    val onClearGlobalBg: () -> Unit,
+    val onPickHeroBanner: () -> Unit,
+    val onPickHeroDynamic: () -> Unit,
+    val onClearHeroBg: () -> Unit,
+    val onAddSticker: () -> Unit,
+    val onDeleteSticker: (String) -> Unit,
+    val onExportThemePackage: (Boolean) -> Unit,
+    val onImportThemePackage: () -> Unit,
+    val onResetTheme: () -> Unit,
     val onCheckUpdates: () -> Unit,
     val onOpenUrl: (String) -> Unit,
     val onRequestBackupExport: () -> Unit,
@@ -158,7 +188,6 @@ fun OriginHooksApp() {
 
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var openFeatureSettingsId by rememberSaveable { mutableStateOf<String?>(null) }
-    var openTempRootModules by rememberSaveable { mutableStateOf(false) }
     var updateAvailable by remember { mutableStateOf<ReleaseInfo?>(null) }
     var isCheckingUpdate by remember { mutableStateOf(false) }
     var updateStatusMessage by remember { mutableStateOf<String?>(null) }
@@ -184,6 +213,18 @@ fun OriginHooksApp() {
     }
     var wifiFlowPeriodMode by remember {
         mutableStateOf(HookPreferences.getWifiFlowPeriodMode(context, xposedService))
+    }
+    var crtEffectStyle by remember {
+        mutableStateOf(HookPreferences.getCrtEffectStyle(context, xposedService))
+    }
+    var crtEffectSpeedOff by remember {
+        mutableIntStateOf(HookPreferences.getCrtEffectSpeedOff(context, xposedService))
+    }
+    var crtEffectSpeedOn by remember {
+        mutableIntStateOf(HookPreferences.getCrtEffectSpeedOn(context, xposedService))
+    }
+    var crtChromaStrength by remember {
+        mutableIntStateOf(HookPreferences.getCrtChromaStrength(context, xposedService))
     }
     var ctsGestureHold by remember {
         mutableStateOf(HookPreferences.isCtsGestureHold(context, xposedService))
@@ -258,6 +299,10 @@ fun OriginHooksApp() {
         wifiFlowShowWifi = HookPreferences.isWifiFlowShowWifi(context, svc)
         wifiFlowShowMobile = HookPreferences.isWifiFlowShowMobile(context, svc)
         wifiFlowPeriodMode = HookPreferences.getWifiFlowPeriodMode(context, svc)
+        crtEffectStyle = HookPreferences.getCrtEffectStyle(context, svc)
+        crtEffectSpeedOff = HookPreferences.getCrtEffectSpeedOff(context, svc)
+        crtEffectSpeedOn = HookPreferences.getCrtEffectSpeedOn(context, svc)
+        crtChromaStrength = HookPreferences.getCrtChromaStrength(context, svc)
         ctsGestureHold = HookPreferences.isCtsGestureHold(context, svc)
         ctsCornerSwipe = HookPreferences.isCtsCornerSwipe(context, svc)
         ctsPowerGemini = HookPreferences.isCtsPowerGemini(context, svc)
@@ -303,13 +348,36 @@ fun OriginHooksApp() {
         when (settings.language) {
             AppLanguage.VI -> VietnameseStrings
             AppLanguage.EN -> EnglishStrings
-            AppLanguage.RU -> RussianStrings
             AppLanguage.ZH -> ChineseStrings
+            AppLanguage.ZH_TW -> TraditionalChineseStrings
+            AppLanguage.RU -> RussianStrings
+            AppLanguage.UK -> UkrainianStrings
+            AppLanguage.ID -> IndonesianStrings
+            AppLanguage.TH -> ThaiStrings
+            AppLanguage.ES -> SpanishStrings
+            AppLanguage.PT -> PortugueseStrings
+            AppLanguage.JA -> JapaneseStrings
+            AppLanguage.KO -> KoreanStrings
             AppLanguage.SYSTEM -> {
-                when (Locale.getDefault().language.lowercase(Locale.ROOT)) {
+                val loc = Locale.getDefault()
+                val lang = loc.language.lowercase(Locale.ROOT)
+                val country = loc.country.uppercase(Locale.ROOT)
+                val script = loc.script
+                when (lang) {
                     "vi" -> VietnameseStrings
+                    "zh" -> if (script.equals("Hant", true) || country in setOf("TW", "HK", "MO")) {
+                        TraditionalChineseStrings
+                    } else {
+                        ChineseStrings
+                    }
                     "ru" -> RussianStrings
-                    "zh" -> ChineseStrings
+                    "uk" -> UkrainianStrings
+                    "id", "in" -> IndonesianStrings
+                    "th" -> ThaiStrings
+                    "es" -> SpanishStrings
+                    "pt" -> PortugueseStrings
+                    "ja" -> JapaneseStrings
+                    "ko" -> KoreanStrings
                     else -> EnglishStrings
                 }
             }
@@ -354,6 +422,296 @@ fun OriginHooksApp() {
                         Toast.LENGTH_LONG,
                     ).show()
                 }
+        }
+    }
+
+    var pendingThemeExportIncludeVideo by remember { mutableStateOf(false) }
+
+    fun applyAndPersistUiSettings(next: AppUiSettings) {
+        settings = next
+        HookPreferences.saveUiSettings(context, next)
+    }
+
+    val staticBgPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            coroutineScope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    val copied = ThemeMediaStorage.copyPickedMedia(
+                        context = context,
+                        uri = uri,
+                        slotPrefix = "bg_photo",
+                        replaceExistingPath = settings.bgImagePath,
+                        fallbackExt = "jpg",
+                    )
+                    copied.map { path ->
+                        if (settings.dynamicBgPath.isNotBlank()) {
+                            ThemeMediaStorage.deleteManagedFile(context, settings.dynamicBgPath)
+                        }
+                        val autoHex = if (settings.extractColorFromBg) {
+                            ThemeMediaStorage.extractPaletteSwatches(context, path)
+                                .firstOrNull()
+                                ?.let { ThemeMediaStorage.argbToHex(it) }
+                        } else {
+                            null
+                        }
+                        path to autoHex
+                    }
+                }
+                res.onSuccess { (path, autoHex) ->
+                    applyAndPersistUiSettings(
+                        settings.copy(
+                            bgImagePath = path,
+                            dynamicBgPath = "",
+                            bgFocusX = 0f,
+                            bgFocusY = 0f,
+                            bgZoomPercent = 100,
+                            bgUpdatedAt = System.currentTimeMillis(),
+                            keyColorHex = autoHex ?: settings.keyColorHex,
+                            useMonet = if (autoHex != null) true else settings.useMonet,
+                        ),
+                    )
+                    Toast.makeText(context, strings.tsMediaPickedToast, Toast.LENGTH_SHORT).show()
+                }.onFailure { err ->
+                    Toast.makeText(
+                        context,
+                        "${strings.tsMediaErrorPrefix}: ${err.message}",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val dynamicBgPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            coroutineScope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    val copied = ThemeMediaStorage.copyPickedMedia(
+                        context = context,
+                        uri = uri,
+                        slotPrefix = "bg_dyn",
+                        replaceExistingPath = settings.dynamicBgPath,
+                        fallbackExt = "mp4",
+                    )
+                    copied.map { path ->
+                        val autoHex = if (settings.extractColorFromBg) {
+                            ThemeMediaStorage.extractPaletteSwatches(context, path)
+                                .firstOrNull()
+                                ?.let { ThemeMediaStorage.argbToHex(it) }
+                        } else {
+                            null
+                        }
+                        path to autoHex
+                    }
+                }
+                res.onSuccess { (path, autoHex) ->
+                    applyAndPersistUiSettings(
+                        settings.copy(
+                            dynamicBgPath = path,
+                            bgFocusX = 0f,
+                            bgFocusY = 0f,
+                            bgZoomPercent = 100,
+                            bgUpdatedAt = System.currentTimeMillis(),
+                            keyColorHex = autoHex ?: settings.keyColorHex,
+                            useMonet = if (autoHex != null) true else settings.useMonet,
+                        ),
+                    )
+                    Toast.makeText(context, strings.tsMediaPickedToast, Toast.LENGTH_SHORT).show()
+                }.onFailure { err ->
+                    Toast.makeText(
+                        context,
+                        "${strings.tsMediaErrorPrefix}: ${err.message}",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val heroBannerPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            coroutineScope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    ThemeMediaStorage.copyPickedMedia(
+                        context = context,
+                        uri = uri,
+                        slotPrefix = "hero_photo",
+                        replaceExistingPath = settings.heroBannerPath,
+                        fallbackExt = "jpg",
+                    ).also { copied ->
+                        if (copied.isSuccess && settings.heroDynamicPath.isNotBlank()) {
+                            ThemeMediaStorage.deleteManagedFile(context, settings.heroDynamicPath)
+                        }
+                    }
+                }
+                res.onSuccess { path ->
+                    applyAndPersistUiSettings(
+                        settings.copy(
+                            heroBannerPath = path,
+                            heroDynamicPath = "",
+                            heroFocusX = 0f,
+                            heroFocusY = 0f,
+                            heroZoomPercent = 100,
+                            bgUpdatedAt = System.currentTimeMillis(),
+                        ),
+                    )
+                    Toast.makeText(context, strings.tsMediaPickedToast, Toast.LENGTH_SHORT).show()
+                }.onFailure { err ->
+                    Toast.makeText(
+                        context,
+                        "${strings.tsMediaErrorPrefix}: ${err.message}",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val heroDynamicPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            coroutineScope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    ThemeMediaStorage.copyPickedMedia(
+                        context = context,
+                        uri = uri,
+                        slotPrefix = "hero_dyn",
+                        replaceExistingPath = settings.heroDynamicPath,
+                        fallbackExt = "mp4",
+                    )
+                }
+                res.onSuccess { path ->
+                    applyAndPersistUiSettings(
+                        settings.copy(
+                            heroDynamicPath = path,
+                            heroFocusX = 0f,
+                            heroFocusY = 0f,
+                            heroZoomPercent = 100,
+                            bgUpdatedAt = System.currentTimeMillis(),
+                        ),
+                    )
+                    Toast.makeText(context, strings.tsMediaPickedToast, Toast.LENGTH_SHORT).show()
+                }.onFailure { err ->
+                    Toast.makeText(
+                        context,
+                        "${strings.tsMediaErrorPrefix}: ${err.message}",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val stickerPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            coroutineScope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    ThemeMediaStorage.copyPickedMedia(
+                        context = context,
+                        uri = uri,
+                        slotPrefix = "sticker",
+                        replaceExistingPath = null,
+                        fallbackExt = "png",
+                    )
+                }
+                res.onSuccess { path ->
+                    val idx = settings.homeStickers.size
+                    val xPos = (0.76f - (idx % 3) * 0.14f).coerceIn(0.18f, 0.86f)
+                    val yPos = (0.50f + ((idx % 2) * 0.14f - 0.07f)).coerceIn(0.22f, 0.78f)
+                    val newSticker = HomeCardSticker(
+                        id = UUID.randomUUID().toString(),
+                        fileName = path,
+                        xPercent = xPos,
+                        yPercent = yPos,
+                    )
+                    applyAndPersistUiSettings(
+                        settings.copy(
+                            homeStickers = settings.homeStickers + newSticker,
+                            bgUpdatedAt = System.currentTimeMillis(),
+                        ),
+                    )
+                    Toast.makeText(context, strings.tsMediaPickedToast, Toast.LENGTH_SHORT).show()
+                }.onFailure { err ->
+                    Toast.makeText(
+                        context,
+                        "${strings.tsMediaErrorPrefix}: ${err.message}",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val themeExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/zip"),
+    ) { uri ->
+        if (uri != null) {
+            val includeVideo = pendingThemeExportIncludeVideo
+            coroutineScope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    ThemeMediaStorage.exportThemePackage(context, settings, uri, includeVideo)
+                }
+                when (res) {
+                    is ThemePackageResult.ExportSuccess -> {
+                        Toast.makeText(
+                            context,
+                            String.format(
+                                strings.tsExportSuccessFmt,
+                                res.fileCount,
+                                ThemeMediaStorage.formatSizeMb(res.bytesWritten),
+                            ),
+                            Toast.LENGTH_LONG,
+                        ).show()
+                    }
+                    is ThemePackageResult.Failed -> {
+                        Toast.makeText(
+                            context,
+                            "${strings.backupExportFailPrefix}: ${res.reason}",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                    }
+                    else -> Unit
+                }
+            }
+        }
+    }
+
+    val themeImportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            coroutineScope.launch {
+                val res = withContext(Dispatchers.IO) {
+                    ThemeMediaStorage.importThemePackage(context, settings, uri)
+                }
+                when (res) {
+                    is ThemePackageResult.ImportSuccess -> {
+                        settings = res.settings
+                        Toast.makeText(
+                            context,
+                            String.format(strings.tsImportSuccessFmt, res.restoredAssets),
+                            Toast.LENGTH_LONG,
+                        ).show()
+                    }
+                    is ThemePackageResult.Failed -> {
+                        Toast.makeText(
+                            context,
+                            "${strings.backupRestoreFailPrefix}: ${res.reason}",
+                            Toast.LENGTH_LONG,
+                        ).show()
+                    }
+                    else -> Unit
+                }
+            }
         }
     }
 
@@ -412,8 +770,8 @@ fun OriginHooksApp() {
         isSpsScopeGranted = HookPreferences.isSpsScopeGranted(xposedService),
         isSystemUiPluginScopeGranted = HookPreferences.isSystemUiPluginScopeGranted(xposedService),
         isMusicWidgetScopeGranted = HookPreferences.isMusicWidgetScopeGranted(xposedService),
+        isPackageInstallerScopeGranted = HookPreferences.isPackageInstallerScopeGranted(xposedService),
         isGameCubeScopeGranted = HookPreferences.isGameCubeScopeGranted(xposedService),
-        openTempRootModules = openTempRootModules,
         updateAvailable = updateAvailable,
         isCheckingUpdate = isCheckingUpdate,
         updateStatusMessage = updateStatusMessage,
@@ -423,6 +781,10 @@ fun OriginHooksApp() {
         wifiFlowShowWifi = wifiFlowShowWifi,
         wifiFlowShowMobile = wifiFlowShowMobile,
         wifiFlowPeriodMode = wifiFlowPeriodMode,
+        crtEffectStyle = crtEffectStyle,
+        crtEffectSpeedOff = crtEffectSpeedOff,
+        crtEffectSpeedOn = crtEffectSpeedOn,
+        crtChromaStrength = crtChromaStrength,
         ctsGestureHold = ctsGestureHold,
         ctsCornerSwipe = ctsCornerSwipe,
         ctsPowerGemini = ctsPowerGemini,
@@ -464,7 +826,10 @@ fun OriginHooksApp() {
         onToggleFeature = { featureId, enabled ->
             val feature = FeatureRegistry.findById(featureId)
             val svc = xposedService
-            if (feature != null && HookPreferences.isFeatureHookReady(svc, feature)) {
+            if (feature != null &&
+                HookPreferences.isFeatureHookReady(svc, feature) &&
+                HookPreferences.isFeatureSupportedOnCurrentOs(feature)
+            ) {
                 HookPreferences.setFeatureEnabled(context, svc, featureId, enabled)
             }
             refreshState(svc)
@@ -495,6 +860,22 @@ fun OriginHooksApp() {
         onChangeWifiFlowPeriodMode = { mode ->
             HookPreferences.setWifiFlowPeriodMode(context, xposedService, mode)
             wifiFlowPeriodMode = mode
+        },
+        onChangeCrtEffectStyle = { style ->
+            HookPreferences.setCrtEffectStyle(context, xposedService, style)
+            crtEffectStyle = style
+        },
+        onChangeCrtEffectSpeedOff = { speed ->
+            HookPreferences.setCrtEffectSpeedOff(context, xposedService, speed)
+            crtEffectSpeedOff = speed
+        },
+        onChangeCrtEffectSpeedOn = { speed ->
+            HookPreferences.setCrtEffectSpeedOn(context, xposedService, speed)
+            crtEffectSpeedOn = speed
+        },
+        onChangeCrtChromaStrength = { strength ->
+            HookPreferences.setCrtChromaStrength(context, xposedService, strength)
+            crtChromaStrength = strength
         },
         onToggleCtsGestureHold = { enabled ->
             HookPreferences.setCtsGestureHold(context, xposedService, enabled)
@@ -644,13 +1025,46 @@ fun OriginHooksApp() {
                 }
             }
         },
+        onSoftReboot = {
+            val dispatched = HookPreferences.requestSoftReboot(xposedService)
+            Toast.makeText(context, strings.actionSoftRebootSentToast, Toast.LENGTH_SHORT).show()
+            val mainHandler = Handler(Looper.getMainLooper())
+            val rootFallback = Runnable {
+                Thread({
+                    val ok = runCatching {
+                        val proc = ProcessBuilder("su", "-c", "setprop ctl.restart zygote").start()
+                        proc.waitFor() == 0
+                    }.getOrDefault(false)
+                    if (!ok) {
+                        mainHandler.post {
+                            Toast.makeText(context, strings.actionSoftRebootFailToast, Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }, "originhooks-soft-reboot-root").start()
+            }
+            // If the system_server hook is still the previous module version (or scope is
+            // missing), fall back to the kernel-level zygote restart while the app is alive.
+            if (dispatched) {
+                mainHandler.postDelayed(rootFallback, 2_500L)
+            } else {
+                rootFallback.run()
+            }
+        },
         onChangeThemeMode = { mode ->
             HookPreferences.saveThemeMode(context, mode)
             settings = settings.copy(themeMode = mode)
         },
         onChangeUseMonet = { useMonet ->
-            HookPreferences.saveUseMonet(context, useMonet)
-            settings = settings.copy(useMonet = useMonet)
+            val updated = if (useMonet) {
+                settings.copy(useMonet = true)
+            } else {
+                settings.copy(
+                    useMonet = false,
+                    keyColorHex = "",
+                    extractColorFromBg = false,
+                )
+            }
+            applyAndPersistUiSettings(updated)
         },
         onChangeLanguage = { lang ->
             HookPreferences.saveLanguage(context, lang)
@@ -665,8 +1079,129 @@ fun OriginHooksApp() {
             HookPreferences.saveAutoCheckUpdate(context, enabled)
             settings = settings.copy(autoCheckUpdate = enabled)
         },
-        onOpenTempRootModules = { openTempRootModules = true },
-        onCloseTempRootModules = { openTempRootModules = false },
+        onUpdateUiSettings = { next ->
+            applyAndPersistUiSettings(next)
+        },
+        onPickStaticBg = {
+            runCatching { staticBgPickerLauncher.launch(arrayOf("image/*")) }
+        },
+        onPickDynamicBg = {
+            runCatching {
+                dynamicBgPickerLauncher.launch(arrayOf("video/*", "image/gif", "image/webp"))
+            }
+        },
+        onClearGlobalBg = {
+            val oldPhoto = settings.bgImagePath
+            val oldDyn = settings.dynamicBgPath
+            applyAndPersistUiSettings(
+                settings.copy(
+                    bgImagePath = "",
+                    dynamicBgPath = "",
+                    bgFocusX = 0f,
+                    bgFocusY = 0f,
+                    bgZoomPercent = 100,
+                    bgUpdatedAt = System.currentTimeMillis(),
+                ),
+            )
+            coroutineScope.launch(Dispatchers.IO) {
+                ThemeMediaStorage.deleteManagedFile(context, oldPhoto)
+                ThemeMediaStorage.deleteManagedFile(context, oldDyn)
+            }
+        },
+        onPickHeroBanner = {
+            runCatching { heroBannerPickerLauncher.launch(arrayOf("image/*")) }
+        },
+        onPickHeroDynamic = {
+            runCatching {
+                heroDynamicPickerLauncher.launch(arrayOf("video/*", "image/gif", "image/webp"))
+            }
+        },
+        onClearHeroBg = {
+            val oldBanner = settings.heroBannerPath
+            val oldDyn = settings.heroDynamicPath
+            applyAndPersistUiSettings(
+                settings.copy(
+                    heroBannerPath = "",
+                    heroDynamicPath = "",
+                    heroFocusX = 0f,
+                    heroFocusY = 0f,
+                    heroZoomPercent = 100,
+                    bgUpdatedAt = System.currentTimeMillis(),
+                ),
+            )
+            coroutineScope.launch(Dispatchers.IO) {
+                ThemeMediaStorage.deleteManagedFile(context, oldBanner)
+                ThemeMediaStorage.deleteManagedFile(context, oldDyn)
+            }
+        },
+        onAddSticker = {
+            runCatching {
+                stickerPickerLauncher.launch(arrayOf("image/png", "image/webp", "image/gif", "image/*"))
+            }
+        },
+        onDeleteSticker = { stickerId ->
+            val target = settings.homeStickers.firstOrNull { it.id == stickerId }
+            applyAndPersistUiSettings(
+                settings.copy(
+                    homeStickers = settings.homeStickers.filterNot { it.id == stickerId },
+                    bgUpdatedAt = System.currentTimeMillis(),
+                ),
+            )
+            if (target != null) {
+                coroutineScope.launch(Dispatchers.IO) {
+                    ThemeMediaStorage.deleteManagedFile(context, target.fileName)
+                    if (target.originalFileName.isNotBlank() && target.originalFileName != target.fileName) {
+                        ThemeMediaStorage.deleteManagedFile(context, target.originalFileName)
+                    }
+                }
+            }
+        },
+        onExportThemePackage = { includeVideo ->
+            pendingThemeExportIncludeVideo = includeVideo
+            runCatching {
+                themeExportLauncher.launch(ThemeMediaStorage.defaultThemePackageFileName())
+            }.onFailure { err ->
+                Toast.makeText(
+                    context,
+                    "${strings.backupExportFailPrefix}: ${err.message}",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        },
+        onImportThemePackage = {
+            runCatching {
+                themeImportLauncher.launch(arrayOf("application/zip", "application/octet-stream", "*/*"))
+            }.onFailure { err ->
+                Toast.makeText(
+                    context,
+                    "${strings.backupRestoreFailPrefix}: ${err.message}",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        },
+        onResetTheme = {
+            val reset = AppUiSettings(
+                uiStyle = AppUiStyle.MIUIX,
+                themeMode = ThemeMode.SYSTEM,
+                useMonet = false,
+                language = settings.language,
+                autoCheckUpdate = settings.autoCheckUpdate,
+                keyColorHex = "",
+                customTextColorHex = "",
+                pureBlack = false,
+                paletteStyle = ThemePaletteStyleOption.TONAL_SPOT,
+                colorSpec = ThemeColorSpecOption.SPEC_2021,
+                extractColorFromBg = false,
+                floatingBottomBar = false,
+                featuresGridLayout = false,
+                uiScalePercent = 100,
+            )
+            applyAndPersistUiSettings(reset)
+            coroutineScope.launch(Dispatchers.IO) {
+                ThemeMediaStorage.clearAllThemeMedia(context)
+            }
+            Toast.makeText(context, strings.themeStudioResetDoneToast, Toast.LENGTH_SHORT).show()
+        },
         onCheckUpdates = { runUpdateCheck(manual = true) },
         onOpenUrl = { url ->
             runCatching {

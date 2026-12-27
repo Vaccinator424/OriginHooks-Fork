@@ -35,7 +35,7 @@ import kotlin.math.min
 class CtsVivoGestureHook(
     private val module: XposedModule,
     private val prefsProvider: () -> SharedPreferences?,
-) {
+) : CtsVivoGestureCompat {
     private val enabledKey = HookPreferences.featureEnabledKey(
         FeatureRegistry.FEATURE_CIRCLE_TO_SEARCH,
     )
@@ -45,7 +45,7 @@ class CtsVivoGestureHook(
     private val mainHandler = Handler(Looper.getMainLooper())
 
     @SuppressLint("PrivateApi", "BlockedPrivateApi")
-    fun install(classLoader: ClassLoader) {
+    override fun install(classLoader: ClassLoader) {
         if (Build.VERSION.SDK_INT < 35) return
         hookLeftBottomSmallWindowOverride(classLoader)
         runCatching {
@@ -111,7 +111,7 @@ class CtsVivoGestureHook(
         }
     }
 
-    fun onRemotePrefsChanged(key: String?) {
+    override fun onRemotePrefsChanged(key: String?) {
         if (key == null || key == enabledKey || key == HookPreferences.KEY_CTS_CORNER_SWIPE) {
             mainHandler.post { syncVivoLeftBottomSetting(upslideContext) }
         }
@@ -119,7 +119,9 @@ class CtsVivoGestureHook(
 
     @SuppressLint("PrivateApi", "BlockedPrivateApi")
     private fun hookLeftBottomSmallWindowOverride(cl: ClassLoader) {
+        // OriginOS 5/6
         // 1. Hook NavigationSettingsUtils.getLeftBottomCornerSideGestureValue(...) -> "side_none"
+        var cornerGetterHooked = false
         runCatching {
             val utilCls = Class.forName(
                 "com.vivo.upslide.navigation.settings.misc.NavigationSettingsUtils",
@@ -128,20 +130,46 @@ class CtsVivoGestureHook(
             )
             for (m in utilCls.declaredMethods) {
                 if (m.name == "getLeftBottomCornerSideGestureValue" && m.returnType == String::class.java) {
-                    module.hook(m)
-                        .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
-                        .intercept { chain ->
-                            if (isEnabled() && isCornerSwipeEnabled()) {
-                                return@intercept VALUE_CORNER_NONE
-                            }
-                            chain.proceed()
-                        }
+                    hookCornerStringMethod(m)
+                    cornerGetterHooked = true
                 }
             }
             module.log(Log.INFO, TAG, "Hooked NavigationSettingsUtils.getLeftBottomCornerSideGestureValue")
         }
 
+        // OriginOS 6/7: NavigationSettingsUtils moved to com.vivo.upslide.navigation and
+        // its methods are obfuscated.
+        // - OS 6: P(Context, String) reads "navigation_gesture_left_bottom_corner_side"
+        //   (O(Context) delegates to P; x1(Context, String) writes it).
+        // - OS 7: Q(Context) delegates to R(Context, String) for the same key.
+        runCatching {
+            val utilCls = Class.forName(
+                "com.vivo.upslide.navigation.NavigationSettingsUtils",
+                false,
+                cl,
+            )
+            var hooked = 0
+            for (m in utilCls.declaredMethods) {
+                val params = m.parameterTypes
+                val isQ = m.name == "Q" && params.size == 1 && params[0] == Context::class.java
+                val isR = m.name == "R" && params.size == 2 &&
+                    params[0] == Context::class.java && params[1] == String::class.java
+                val isP = m.name == "P" && params.size == 2 &&
+                    params[0] == Context::class.java && params[1] == String::class.java
+                if ((isQ || isR || isP) && m.returnType == String::class.java) {
+                    hookCornerStringMethod(m)
+                    hooked++
+                    if (isP) cornerGetterHooked = true
+                }
+            }
+            if (hooked > 0) {
+                module.log(Log.INFO, TAG, "Hooked OS6/7 NavigationSettingsUtils corner reader ($hooked methods)")
+            }
+        }
+
+        // OriginOS 5/6
         // 2. Hook NavigationConfiguration.getGestureSlideLeftBottomCornerOrder() -> "side_none"
+        var cornerOrderHooked = false
         runCatching {
             val cfgCls = Class.forName(
                 "com.vivo.upslide.navigation.NavigationConfiguration",
@@ -149,16 +177,56 @@ class CtsVivoGestureHook(
                 cl,
             )
             val m = cfgCls.getDeclaredMethod("getGestureSlideLeftBottomCornerOrder")
-            module.hook(m)
-                .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
-                .intercept { chain ->
-                    if (isEnabled() && isCornerSwipeEnabled()) {
-                        return@intercept VALUE_CORNER_NONE
-                    }
-                    chain.proceed()
-                }
+            hookCornerStringMethod(m)
+            cornerOrderHooked = true
             module.log(Log.INFO, TAG, "Hooked NavigationConfiguration.getGestureSlideLeftBottomCornerOrder")
         }
+
+        // OriginOS 6: the same order field (mLeftBottomCornerOrder) is exposed via M() returning
+        // String. Only used when the OS5 getter is absent, so OS5 semantics stay untouched.
+        if (!cornerOrderHooked) runCatching {
+            val cfgCls = Class.forName(
+                "com.vivo.upslide.navigation.NavigationConfiguration",
+                false,
+                cl,
+            )
+            val m = cfgCls.getDeclaredMethod("M")
+            if (m.returnType == String::class.java) {
+                hookCornerStringMethod(m)
+                module.log(Log.INFO, TAG, "Hooked OS6 NavigationConfiguration.M() corner order")
+            }
+        }
+
+        // OriginOS 7: the same order field is exposed via N() returning String.
+        runCatching {
+            val cfgCls = Class.forName(
+                "com.vivo.upslide.navigation.NavigationConfiguration",
+                false,
+                cl,
+            )
+            val m = cfgCls.getDeclaredMethod("N")
+            if (m.returnType == String::class.java) {
+                hookCornerStringMethod(m)
+                module.log(Log.INFO, TAG, "Hooked OS7 NavigationConfiguration.N() corner order")
+            }
+        }
+
+        // OriginOS 6 VivoLauncherHelper: static k(Context), then j() + u(boolean)/v(boolean)
+        // (handled by the existing obfuscated branch in GestureTracker.cancelVivoLauncherGesture).
+        if (!cornerGetterHooked) {
+            module.log(Log.WARN, TAG, "Left-bottom corner getter not found on this build")
+        }
+    }
+
+    private fun hookCornerStringMethod(m: Method) {
+        module.hook(m)
+            .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE)
+            .intercept { chain ->
+                if (isEnabled() && isCornerSwipeEnabled()) {
+                    return@intercept VALUE_CORNER_NONE
+                }
+                chain.proceed()
+            }
     }
 
     private fun syncVivoLeftBottomSetting(ctx: Context?) {
@@ -415,10 +483,24 @@ class CtsVivoGestureHook(
                     classLoader,
                 )
                 // OriginOS 6 (obfuscated): k(Context) -> j() + u(boolean)
+                // OriginOS 7: k(Context) -> j() + v(boolean) (onSideSlipStatusChanged),
+                //             p(boolean) (notifyGestureBarShrink)
                 val os6Done = runCatching {
                     val helper = helperCls.getMethod("k", Context::class.java).invoke(null, view.context)
                     helper?.javaClass?.getMethod("j")?.invoke(helper)
-                    helper?.javaClass?.getMethod("u", Boolean::class.javaPrimitiveType)?.invoke(helper, false)
+                    var statusDone = false
+                    for (name in arrayOf("u", "v", "p")) {
+                        val ok = runCatching {
+                            helper?.javaClass?.getMethod(name, Boolean::class.javaPrimitiveType)
+                                ?.invoke(helper, false)
+                            true
+                        }.getOrDefault(false)
+                        if (ok) {
+                            statusDone = true
+                            if (name != "p") break
+                        }
+                    }
+                    if (!statusDone) error("no side-slip status method")
                     true
                 }.getOrDefault(false)
                 // OriginOS 5 (unobfuscated): getInstance(Context) -> cancelRecentAnimation() + onSideSlipStatusChanged(boolean)
@@ -462,7 +544,9 @@ class CtsVivoGestureHook(
             recycleDown()
         }
 
-        override fun onViewAttachedToWindow(v: View) {}
+        override fun onViewAttachedToWindow(v: View) {
+            // No-op: gesture buffer only needs cleanup on detach.
+        }
 
         override fun onViewDetachedFromWindow(v: View) {
             reset()

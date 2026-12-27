@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
+import android.app.KeyguardManager
 import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.hardware.display.DisplayManager
@@ -77,18 +78,38 @@ class LockIslandHook(
     private val emptyRect = Rect()
 
     private val finishUnlock = Runnable {
+        unlocking = false
         view?.show(LockIslandView.Mode.HIDDEN)
+        mainHandler.removeCallbacks(hardHide)
+        mainHandler.postDelayed(hardHide, HARD_HIDE_FALLBACK_MS)
+    }
+
+    private val hardHide = Runnable {
+        if (!enabled) {
+            hideNow()
+            return@Runnable
+        }
+        when (isKeyguardLocked(app)) {
+            false -> hideNow()
+            null -> if (!showing) hideNow()
+            true -> {
+                unlocking = false
+                update()
+            }
+        }
     }
 
     private val faceFailUpdate = Runnable { update() }
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            if (intent?.action == Intent.ACTION_SCREEN_OFF) {
-                face = FACE_IDLE
-                hideNow()
-            } else {
-                update()
+            when (intent?.action) {
+                Intent.ACTION_SCREEN_OFF -> {
+                    face = FACE_IDLE
+                    hideNow()
+                }
+                Intent.ACTION_USER_PRESENT -> onUserPresent(context)
+                else -> update()
             }
         }
     }
@@ -255,6 +276,7 @@ class LockIslandHook(
         runCatching {
             val filter = IntentFilter(Intent.ACTION_SCREEN_ON).apply {
                 addAction(Intent.ACTION_SCREEN_OFF)
+                addAction(Intent.ACTION_USER_PRESENT)
             }
             @Suppress("DEPRECATION")
             context.registerReceiver(screenReceiver, filter, null, mainHandler, Context.RECEIVER_EXPORTED)
@@ -294,18 +316,67 @@ class LockIslandHook(
 
     private fun onKeyguard(nowShowing: Boolean, nowOccluded: Boolean, context: Context?) {
         val wasShowing = showing
-        showing = nowShowing
+        val locked = isKeyguardLocked(context)
+        val effectiveShowing = if (nowShowing) locked != false else false
+        if (nowShowing != effectiveShowing) {
+            module.log(Log.INFO, TAG, "Ignoring stale keyguard showing=true (locked=$locked)")
+        }
+        if (unlocking && effectiveShowing) {
+            module.log(Log.INFO, TAG, "Ignoring keyguard showing=true while unlock is finishing")
+            occluded = nowOccluded
+            return
+        }
+        showing = effectiveShowing
         occluded = nowOccluded
+        module.log(
+            Log.INFO,
+            TAG,
+            "onKeyguard showing=$nowShowing occluded=$nowOccluded -> effective=$effectiveShowing " +
+                "wasShowing=$wasShowing unlocking=$unlocking windowShown=$windowShown",
+        )
         if (start(context)) {
-            if (!nowShowing) {
-                if (wasShowing) unlock()
+            if (!effectiveShowing) {
+                when {
+                    unlocking -> {
+                        module.log(Log.INFO, TAG, "Keyguard hidden while unlocking; keeping hide fallback")
+                        mainHandler.removeCallbacks(hardHide)
+                        mainHandler.postDelayed(hardHide, HARD_HIDE_FALLBACK_MS)
+                    }
+                    windowShown || wasShowing -> unlock()
+                    else -> hideNow()
+                }
             } else {
                 if (unlocking) {
                     unlocking = false
                     mainHandler.removeCallbacks(finishUnlock)
+                    mainHandler.removeCallbacks(hardHide)
                 }
                 update()
             }
+        }
+    }
+
+    private fun onUserPresent(context: Context?) {
+        val locked = isKeyguardLocked(context)
+        module.log(
+            Log.INFO,
+            TAG,
+            "onUserPresent locked=$locked wasShowing=$showing unlocking=$unlocking windowShown=$windowShown",
+        )
+        if (locked == true) return
+        showing = false
+        occluded = false
+        if (!enabled) {
+            hideNow()
+            return
+        }
+        if (unlocking) {
+            mainHandler.removeCallbacks(hardHide)
+            mainHandler.postDelayed(hardHide, HARD_HIDE_FALLBACK_MS)
+        } else if (windowShown) {
+            unlock()
+        } else {
+            hideNow()
         }
     }
 
@@ -329,6 +400,11 @@ class LockIslandHook(
         val pm = power
         if (pm == null || !pm.isInteractive || !portrait()) {
             hideNow()
+            return
+        }
+        if (isKeyguardLocked(app) == false) {
+            showing = false
+            if (windowShown) unlock() else hideNow()
             return
         }
         if (showing && !occluded) {
@@ -356,18 +432,29 @@ class LockIslandHook(
         val islandView = ensureWindow() ?: return
         val alreadyUnlocked = islandView.mode == LockIslandView.Mode.UNLOCKED
         unlocking = true
+        module.log(Log.INFO, TAG, "unlock animation started (alreadyUnlocked=$alreadyUnlocked)")
         islandView.show(LockIslandView.Mode.UNLOCKED)
         mainHandler.removeCallbacks(finishUnlock)
+        mainHandler.removeCallbacks(hardHide)
         mainHandler.postDelayed(finishUnlock, if (alreadyUnlocked) 325L else 650L)
+        mainHandler.postDelayed(hardHide, if (alreadyUnlocked) 1100L else 1450L)
     }
 
     private fun hideNow() {
         mainHandler.removeCallbacks(finishUnlock)
+        mainHandler.removeCallbacks(hardHide)
         mainHandler.removeCallbacks(faceFailUpdate)
+        if (unlocking || windowShown || view?.mode != LockIslandView.Mode.HIDDEN) {
+            module.log(Log.INFO, TAG, "hideNow (unlocking=$unlocking windowShown=$windowShown)")
+        }
         unlocking = false
         view?.reset()
         setWindowShown(false)
     }
+
+    private fun isKeyguardLocked(context: Context?): Boolean? = runCatching {
+        (context ?: app)?.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked
+    }.getOrNull()
 
     private fun portrait(): Boolean = runCatching {
         val manager = app?.getSystemService(DisplayManager::class.java)
@@ -414,6 +501,7 @@ class LockIslandHook(
             islandView.onHidden = {
                 unlocking = false
                 setWindowShown(false)
+                mainHandler.removeCallbacks(hardHide)
             }
             @Suppress("DEPRECATION")
             val params = WindowManager.LayoutParams(
@@ -495,5 +583,6 @@ class LockIslandHook(
         private const val FACE_SCANNING = 4
         private const val FACE_FAIL_ANIM = 5
         private const val FAIL_HOLD_MS = 650L
+        private const val HARD_HIDE_FALLBACK_MS = 600L
     }
 }

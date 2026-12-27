@@ -3,6 +3,7 @@ package com.originhooks.app.xposed.handlers
 import android.annotation.SuppressLint
 import android.app.AppOpsManager
 import android.app.Application
+import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -21,6 +22,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import com.originhooks.app.data.HookPreferences
@@ -67,6 +69,8 @@ class IslandSystemEventsHook(
     @Volatile private var micActive: Boolean = false
     @Volatile private var camActive: Boolean = false
     @Volatile private var lastPluggedState: Int = -1
+    @Volatile private var unlockGraceUntil: Long = 0L
+    @Volatile private var camSuppressedUntilInactive: Boolean = false
 
     // Merged ZeroXWare components, gated by this feature + their per-event toggle.
     private val flashlightHook = IslandFlashlightHook(module) { enabled && flashlightEnabled }
@@ -80,6 +84,7 @@ class IslandSystemEventsHook(
     private val cancelChargingRunnable = Runnable {
         cancelSysNotif(NOTIF_ID_CHARGING)
     }
+    private val privacyRefreshRunnable = Runnable { refreshPrivacyIsland() }
     private var pendingChargingIntent: Intent? = null
     private val delayedChargingRunnable = Runnable {
         val ctx = ensureContext() ?: return@Runnable
@@ -134,7 +139,7 @@ class IslandSystemEventsHook(
             mainHandler.removeCallbacks(delayedChargingRunnable)
             cancelSysNotif(NOTIF_ID_CHARGING)
         }
-        if (!enabled || !privacyEnabled) hidePrivacyIsland()
+        refreshPrivacyIsland()
         if (!wasChargingActive && enabled && chargingEnabled) {
             val ctx = ensureContext()
             if (ctx != null) {
@@ -153,6 +158,8 @@ class IslandSystemEventsHook(
         enabled = false
         pendingChargingIntent = null
         mainHandler.removeCallbacksAndMessages(null)
+        unlockGraceUntil = 0L
+        camSuppressedUntilInactive = false
         val ctx = context
         registeredReceiver?.let { r ->
             runCatching { ctx?.unregisterReceiver(r) }
@@ -279,6 +286,15 @@ class IslandSystemEventsHook(
                         }
                         lastPluggedState = plugged
                     }
+                    Intent.ACTION_SCREEN_OFF -> {
+                        unlockGraceUntil = 0L
+                        refreshPrivacyIsland()
+                    }
+                    Intent.ACTION_SCREEN_ON -> refreshPrivacyIsland()
+                    Intent.ACTION_USER_PRESENT -> {
+                        unlockGraceUntil = SystemClock.uptimeMillis() + UNLOCK_CAMERA_GRACE_MS
+                        refreshPrivacyIsland()
+                    }
                 }
             }
         }
@@ -291,6 +307,9 @@ class IslandSystemEventsHook(
             addAction(Intent.ACTION_POWER_CONNECTED)
             addAction(Intent.ACTION_POWER_DISCONNECTED)
             addAction(Intent.ACTION_BATTERY_CHANGED)
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(Intent.ACTION_USER_PRESENT)
         }
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -323,17 +342,7 @@ class IslandSystemEventsHook(
                 "android:camera",
                 "android:phone_call_camera" -> camActive = active
             }
-            mainHandler.post {
-                if (!enabled || !privacyEnabled) {
-                    hidePrivacyIsland()
-                    return@post
-                }
-                if (!micActive && !camActive) {
-                    hidePrivacyIsland()
-                } else {
-                    showPrivacyIsland(micActive, camActive)
-                }
-            }
+            mainHandler.post { refreshPrivacyIsland() }
         }
         val ops = arrayOf(
             "android:record_audio",
@@ -393,7 +402,7 @@ class IslandSystemEventsHook(
     private fun handlePrivacyControllerUpdate(controller: Any) {
         ensureContext()
         if (!enabled || !privacyEnabled) {
-            hidePrivacyIsland()
+            refreshPrivacyIsland()
             return
         }
         runCatching {
@@ -416,13 +425,7 @@ class IslandSystemEventsHook(
             if (hasMic != micActive || hasCam != camActive) {
                 micActive = hasMic
                 camActive = hasCam
-                mainHandler.post {
-                    if (!enabled || !privacyEnabled || (!micActive && !camActive)) {
-                        hidePrivacyIsland()
-                    } else {
-                        showPrivacyIsland(micActive, camActive)
-                    }
-                }
+                mainHandler.post { refreshPrivacyIsland() }
             }
         }
     }
@@ -481,6 +484,50 @@ class IslandSystemEventsHook(
         mainHandler.removeCallbacks(cancelChargingRunnable)
         mainHandler.postDelayed(cancelChargingRunnable, 5500L)
     }
+
+    private fun refreshPrivacyIsland() {
+        mainHandler.removeCallbacks(privacyRefreshRunnable)
+        if (!enabled || !privacyEnabled) {
+            hidePrivacyIsland()
+            return
+        }
+        if (!camActive) {
+            camSuppressedUntilInactive = false
+        } else if (cameraLockedNow()) {
+            camSuppressedUntilInactive = true
+        }
+        val camSuppressed = camActive && (camSuppressedUntilInactive || cameraLockedOrGraceNow())
+        if (camSuppressed && isKeyguardLockedNow().not()) {
+            val remaining = unlockGraceUntil - SystemClock.uptimeMillis()
+            if (remaining > 0L) {
+                mainHandler.postDelayed(privacyRefreshRunnable, remaining + 50L)
+            }
+        }
+        val showMic = micActive
+        val showCam = camActive && !camSuppressed
+        if (!showMic && !showCam) {
+            hidePrivacyIsland()
+        } else {
+            showPrivacyIsland(showMic, showCam)
+        }
+    }
+
+    private fun isKeyguardLockedNow(): Boolean = runCatching {
+        (context ?: ensureContext())?.getSystemService(KeyguardManager::class.java)
+            ?.isKeyguardLocked == true
+    }.getOrDefault(false)
+
+    private fun cameraLockedNow(): Boolean {
+        if (isKeyguardLockedNow()) return true
+        val ctx = context ?: ensureContext()
+        val interactive = runCatching {
+            ctx?.getSystemService(PowerManager::class.java)?.isInteractive ?: true
+        }.getOrDefault(true)
+        return !interactive
+    }
+
+    private fun cameraLockedOrGraceNow(): Boolean =
+        cameraLockedNow() || SystemClock.uptimeMillis() < unlockGraceUntil
 
     private fun showPrivacyIsland(mic: Boolean, cam: Boolean) {
         val ctx = ensureContext() ?: return
@@ -575,6 +622,7 @@ class IslandSystemEventsHook(
         private const val NOTIF_TAG = "originhooks_sys_island"
         private const val NOTIF_ID_CHARGING = 9802
         private const val NOTIF_ID_PRIVACY = 9805
+        private const val UNLOCK_CAMERA_GRACE_MS = 1500L
 
         private val PRIVACY_CONTROLLER_CLASSES = arrayOf(
             "com.android.systemui.privacy.PrivacyItemController",

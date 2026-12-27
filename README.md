@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# OriginHooks Fork v3.5.1.3
+# OriginHooks Fork v3.6.1.3
 
 > **[Tiếng Việt](README.md)** · **[English](README_EN.md)**
 
@@ -14,17 +14,35 @@
 
 **OriginHooks Fork** là bản fork cộng đồng của [OriginHooks](https://github.com/Doctor1911/OriginHooks) do **Vaccinator424** duy trì, dựa trên **OriginHooks 3.6.0**. Ứng dụng gom **67 tinh chỉnh cốt lõi**, các hook GameCube tích hợp (bao gồm **Ultra Game Mode Plus v7.4** cho OriginOS 7), 9 module TempRoot đi kèm và giao diện Miuix gọn đẹp, hỗ trợ **12 ngôn ngữ** (**Tiếng Việt, English, 简体中文, 繁體中文, Русский, Українська, Bahasa Indonesia, ภาษาไทย, Español, Português, 日本語, 한국어**) cùng LSPosed Hot Reload.
 
-## Điểm mới của bản Fork
+## Điểm mới của bản Fork (v3.6.1.3)
 
-- **Cập nhật nền tảng lên OriginHooks 3.6.0 & tương thích OriginOS 5/6/7:** tự động nhận diện OriginOS; trên OriginOS 5 dùng bộ hook fork đã kiểm chứng, trên OriginOS 6/7 dùng các hook upstream v3.6.0 (hỗ trợ OS 6/7 vẫn đang thử nghiệm). Bản 3.5.1.x sửa lỗi giao diện Material (cuộn hộp thoại thông tin, mở cửa sổ Xem trước), thêm tác giả fork **Vaccinator 424 (@Bridge_Rectifier)** và Telegram tác giả gốc **@The_Doctor_N**, sửa Đảo Island không còn đóng khi chuyển bài prev/next, và sửa dòng karaoke không còn giả lập tô sáng từng chữ khi phụ đề không có timing theo từ/ký tự.
+**Nền tảng & giao diện**
+- Cập nhật nền tảng lên OriginHooks 3.6.0; hỗ trợ OriginOS 5/6/7 (OS 6/7 vẫn thử nghiệm).
+- Thêm phong cách giao diện Material (chuyển đổi trong Cài đặt), vẫn giữ phong cách Miuix.
 
-- **Tích hợp sẵn Ultra Game Mode Plus v7.4 (OriginOS 7):** bộ hook GameCube / GameWatch cộng đồng của **Kishicaisei (@Kishicaisei)** — chuyển 3 chế độ Monster+ / KPL với giao diện KPL, nội suy khung hình Q2 và siêu phân giải 1.5K, bảng GPU Adreno, công cụ thanh bên và hiệu ứng kính mờ G2. Mặc định tắt.
-- **Phân chia rõ ràng cho GameCube:** **Mở khóa GameCube**, **Nhiệt độ trong bảng GameCube** và **Thống kê hiệu năng GameCube** được ghi rõ **chỉ dành cho OriginOS 5/6**. Trên OriginOS 7 hãy dùng Ultra Game Mode Plus. Khi bật Ultra Game Mode Plus, ba tính năng này sẽ tự động tắt.
-- **Bảo vệ OriginOS 7:** các hook GameCube tích hợp được bỏ qua an toàn trên OriginOS 7 để tránh xung đột với GameCube mới hơn.
-- **Cập nhật nền tảng lên OriginHooks 3.4.6:** Chạm đúp thanh trạng thái (Trái / Phải), dải chữ chạy Marquee, Dọn sạch trình cài đặt gốc, màn hình Gỡ lỗi & Chẩn đoán, các bản sửa lỗi Trợ năng và GameCube.
-- **Hiệu ứng hình ảnh mới:** Hiệu ứng tắt màn hình CRT, Hiệu ứng cửa sổ (13 hiệu ứng + 4 chủ đề theo mùa), Cuộn Settings kiểu Cask (14 kiểu), Vuốt trang chủ kiểu Cylinder (14 kiểu) và Graviboard Icons — có hiệu ứng/động tác do **bmquang (@bmquang)** đóng góp.
-- **Âm thanh & Đảo Nguyên Tử:** Mở khóa âm lượng media an toàn, Visualizer nhạc trên Đảo, Lật 3D ảnh bìa và Bảng nhạc mở rộng cho ứng dụng bên thứ 3.
-- **Tab Khác:** bổ sung module **Ultra Game Mode Plus Magisk v7.4** và **ViPER4Android HIDL v2.1.2 (Vivo/iQOO fix)** bên cạnh các module có sẵn.
+**Tính năng mới**
+- Hoạt ảnh Genie mở/đóng ứng dụng mượt mà (OriginOS 5/6).
+- Cài đặt ứng dụng: bỏ qua kiểm tra chữ ký và chặn hạ cấp (CorePatch, 13 tùy chọn), chọn trình cài đặt khi cài/gỡ ứng dụng (Installer Locker).
+- Âm thanh & nguồn: bảng âm lượng Android, menu nguồn Android, Menu nguồn+ (khởi động lại mềm) và tắt màn hình không ngủ (Extinguish).
+- Cá nhân hóa: quản lý font hệ thống, Google Feed, biểu tượng sóng 2 SIM, ẩn nút xoay màn hình, sửa khoảng trống thừa trong trung tâm thông báo, ẩn quản trị viên thiết bị theo ứng dụng, lối tắt OriginHooks trong Cài đặt hệ thống.
+- Mạng: mở khóa VoLTE/VoWiFi.
+- Đảo: gợi ý dẫn đường Yandex Maps, viền phát sáng, dòng karaoke dưới đảo, ảnh bìa nhạc trên AOD, thông báo LSPosed, sự kiện hệ thống (sạc, Bluetooth, đèn pin, mic/camera) và hiệu ứng khóa màn hình khóa.
+
+**Sửa lỗi & cải tiến**
+- Mô tả tính năng và cửa sổ xem trước không còn bị cắt; xem trước hoạt động lại trong giao diện Material.
+- Đảo đang mở không còn đóng khi chuyển bài trước/sau.
+- Dòng karaoke không còn tô sáng từng chữ khi phụ đề không có timing theo từ.
+- Phụ đề: ưu tiên file cục bộ, sửa lỗi mất lời ở Mornye, cải thiện tìm lời cho trình phát bên thứ ba.
+- Hiệu ứng CRT: tốc độ bật/tắt riêng, sắc sai màu tối đa 200%, đúng ở chế độ ngang.
+- Thêm nút khởi động lại giao diện cho các tính năng Đảo.
+- Mục Tác giả bổ sung Vaccinator 424 (@Bridge_Rectifier) và Telegram của tác giả gốc @The_Doctor_N.
+- Cập nhật Thermal Killer v2.9.12 (WebUI và công tắc tức thì), sửa bộ đếm tính năng ở trang chủ, cập nhật 12 ngôn ngữ.
+
+**Đã có từ trước**
+- Ultra Game Mode Plus v7.4 (OriginOS 7): bộ hook GameCube / GameWatch cộng đồng của **Kishicaisei (@Kishicaisei)** — Monster+ / KPL, nội suy khung hình Q2, siêu phân giải 1.5K, bảng GPU Adreno, công cụ thanh bên và hiệu ứng kính mờ G2. Mặc định tắt.
+- Hiệu ứng hình ảnh: CRT tắt màn hình, Hiệu ứng cửa sổ (13 hiệu ứng + 4 chủ đề theo mùa), Cuộn Settings kiểu Cask (14 kiểu), Vuốt trang chủ kiểu Cylinder (14 kiểu) và Graviboard Icons — có đóng góp của **bmquang (@bmquang)**.
+- Âm thanh & Đảo: Mở khóa âm lượng media an toàn, Visualizer nhạc trên Đảo, Lật 3D ảnh bìa và Bảng nhạc mở rộng cho ứng dụng bên thứ ba.
+- Tab Khác: module **Ultra Game Mode Plus Magisk v7.4**, **ViPER4Android HIDL v2.1.2 (Vivo/iQOO fix)** và các module TempRoot đi kèm.
 
 ## Ảnh xem trước
 

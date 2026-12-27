@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# OriginHooks Fork v3.5.1.3
+# OriginHooks Fork v3.6.1.3
 
 > **[Tiếng Việt](README.md)** · **[English](README_EN.md)**
 
@@ -14,17 +14,35 @@
 
 **OriginHooks Fork** is a community fork of [OriginHooks](https://github.com/Doctor1911/OriginHooks) by **Vaccinator424**, based on **OriginHooks 3.6.0**. It brings **67 core tweaks**, built-in GameCube hooks (including **Ultra Game Mode Plus v7.4** for OriginOS 7), 9 bundled TempRoot modules and a clean Miuix interface with **12 languages** (**Vietnamese, English, Simplified Chinese, Traditional Chinese, Russian, Ukrainian, Indonesian, Thai, Spanish, Portuguese, Japanese, Korean**) and LSPosed Hot Reload support.
 
-## Highlights of this Fork
+## Highlights of this Fork (v3.6.1.3)
 
-- **Rebased on OriginHooks 3.6.0 & OriginOS 5/6/7 compatibility:** automatic OriginOS detection; OriginOS 5 uses the live-tested fork hooks, while OriginOS 6/7 dispatches to the upstream v3.6.0 handlers (OS 6/7 support remains experimental). Build 3.5.1.x fixes the Material shell feature info dialog scrolling and Preview dialog, adds fork author **Vaccinator 424 (@Bridge_Rectifier)** with original author Telegram **@The_Doctor_N**, keeps the expanded island open when switching tracks prev/next, and removes fake word/letter karaoke highlighting on plain LRC without word timings.
+**Base & UI**
+- Rebased on OriginHooks 3.6.0; OriginOS 5/6/7 support (OS 6/7 support is experimental).
+- New Material interface style (switchable in settings), Miuix style is still available.
 
-- **Ultra Game Mode Plus v7.4 built in (OriginOS 7):** community GameCube / GameWatch hook suite by **Kishicaisei (@Kishicaisei)** — Monster+ / KPL 3-mode switch with KPL skin, Q2 frame interpolation and 1.5K super resolution, Adreno GPU panel, sidebar tools and G2 liquid-glass sidebar blur. Disabled by default.
-- **Clear OS split for GameCube features:** built-in **GameCube Unlock**, **GameCube Panel Temperatures** and **GameCube Perf Stats** are marked **OriginOS 5/6 only**. On OriginOS 7 use Ultra Game Mode Plus instead. Enabling Ultra Game Mode Plus automatically disables those three features.
-- **OriginOS 7 protection:** built-in GameCube hooks are safely skipped on OriginOS 7 so they do not conflict with newer GameCube builds.
-- **Base updated to OriginHooks 3.4.6:** Status Bar Double-Tap (Left / Right), status bar Marquee text, Clean Stock Package Installer, Debug & Diagnostics screen, accessibility and GameCube fixes.
-- **New visual effects:** CRT Screen-Off Animation, Window Style Effects (13 live effects + 4 season themes), Settings Cask Scroll (14 styles), Home Cylinder Swipe (14 styles) and Graviboard Icons — with fan-submitted effects and animations by **bmquang (@bmquang)**.
-- **Audio & Origin Island:** Unlock Safe Media Volume, Music Island Visualizer, 3D Cover Flip and Expanded Music Panel for third-party players.
-- **Extras:** added **Ultra Game Mode Plus Magisk v7.4** and **ViPER4Android HIDL v2.1.2 (Vivo/iQOO fix)** modules alongside the existing bundled extras.
+**New features**
+- Genie animation for smooth app open/close (OriginOS 5/6).
+- App installation: bypass signature checks and downgrade restrictions (CorePatch, 13 options) and choose the installer for installing/uninstalling apps (Installer Locker).
+- Sound & power: Android volume panel, Android power menu, Power menu+ with soft reboot, and screen-off without sleep (Extinguish).
+- Personalization: system font manager, Google Feed, dual-SIM stacked signal indicator, hide rotation suggestion and the extra notification shade gap, hide device admins per app, OriginHooks shortcut in system Settings.
+- Network: VoLTE/VoWiFi unlock.
+- Island: Yandex Maps navigation hints, glowing border, karaoke lyric strip under the island, music cover on Always-On Display, LSPosed notifications, system events (charging, Bluetooth, flashlight, mic/camera) and lock-screen island animation.
+
+**Fixes & improvements**
+- Feature descriptions and the preview window are no longer clipped; preview works again in the Material style.
+- The expanded island no longer closes when switching to the previous/next track.
+- Karaoke lyrics no longer highlight words/letters when subtitles have no word timing.
+- Subtitles: local files are now preferred, Mornye text disappearing is fixed, and lyric search for third-party players is improved.
+- CRT effect: separate on/off speed, chromatic aberration up to 200%, and correct landscape orientation.
+- Added a restart-UI button for island features.
+- Author section now includes Vaccinator 424 (@Bridge_Rectifier) and the original author's Telegram @The_Doctor_N.
+- Updated Thermal Killer v2.9.12 (WebUI and instant toggles), fixed the feature counter on the home screen, updated 12 languages.
+
+**Already included before**
+- Ultra Game Mode Plus v7.4 (OriginOS 7): community GameCube / GameWatch hooks by **Kishicaisei (@Kishicaisei)** — Monster+ / KPL modes, Q2 frame interpolation, 1.5K super resolution, Adreno GPU panel, sidebar tools and G2 liquid-glass blur. Disabled by default.
+- Visual effects: CRT Screen-Off Animation, Window Style Effects (13 live effects + 4 season themes), Settings Cask Scroll (14 styles), Home Cylinder Swipe (14 styles) and Graviboard Icons — with effects/animations contributed by **bmquang (@bmquang)**.
+- Audio & Origin Island: Unlock Safe Media Volume, Music Island Visualizer, 3D Cover Flip and Expanded Music Panel for third-party players.
+- Extras: **Ultra Game Mode Plus Magisk v7.4**, **ViPER4Android HIDL v2.1.2 (Vivo/iQOO fix)** and other bundled TempRoot modules.
 
 ## Previews
 

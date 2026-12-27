@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# OriginHooks Fork v3.6.1.3
+# OriginHooks Fork v3.6.1.8
 
 > **[Tiếng Việt](README.md)** · **[English](README_EN.md)**
 
@@ -14,7 +14,7 @@
 
 **OriginHooks Fork** is a community fork of [OriginHooks](https://github.com/Doctor1911/OriginHooks) by **Vaccinator424**, based on **OriginHooks 3.6.0**. It brings **67 core tweaks**, built-in GameCube hooks (including **Ultra Game Mode Plus v7.4** for OriginOS 7), 9 bundled TempRoot modules and a clean Miuix interface with **12 languages** (**Vietnamese, English, Simplified Chinese, Traditional Chinese, Russian, Ukrainian, Indonesian, Thai, Spanish, Portuguese, Japanese, Korean**) and LSPosed Hot Reload support.
 
-## Highlights of this Fork (v3.6.1.3)
+## Highlights of this Fork (v3.6.1.8)
 
 **Base & UI**
 - Rebased on OriginHooks 3.6.0; OriginOS 5/6/7 support (OS 6/7 support is experimental).

@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# OriginHooks Fork v3.6.1.3
+# OriginHooks Fork v3.6.1.8
 
 > **[Tiếng Việt](README.md)** · **[English](README_EN.md)**
 
@@ -14,7 +14,7 @@
 
 **OriginHooks Fork** là bản fork cộng đồng của [OriginHooks](https://github.com/Doctor1911/OriginHooks) do **Vaccinator424** duy trì, dựa trên **OriginHooks 3.6.0**. Ứng dụng gom **67 tinh chỉnh cốt lõi**, các hook GameCube tích hợp (bao gồm **Ultra Game Mode Plus v7.4** cho OriginOS 7), 9 module TempRoot đi kèm và giao diện Miuix gọn đẹp, hỗ trợ **12 ngôn ngữ** (**Tiếng Việt, English, 简体中文, 繁體中文, Русский, Українська, Bahasa Indonesia, ภาษาไทย, Español, Português, 日本語, 한국어**) cùng LSPosed Hot Reload.
 
-## Điểm mới của bản Fork (v3.6.1.3)
+## Điểm mới của bản Fork (v3.6.1.8)
 
 **Nền tảng & giao diện**
 - Cập nhật nền tảng lên OriginHooks 3.6.0; hỗ trợ OriginOS 5/6/7 (OS 6/7 vẫn thử nghiệm).
@@ -35,6 +35,8 @@
 - Phụ đề: ưu tiên file cục bộ, sửa lỗi mất lời ở Mornye, cải thiện tìm lời cho trình phát bên thứ ba.
 - Hiệu ứng CRT: tốc độ bật/tắt riêng, sắc sai màu tối đa 200%, đúng ở chế độ ngang.
 - Thêm nút khởi động lại giao diện cho các tính năng Đảo.
+- "Khóa trong Đảo" (Lock island): chỉ báo không còn sót sau khi mở khóa (kể cả mở khóa nhanh trong khi quét khuôn mặt).
+- "Camera hoạt động" (Camera active): huy hiệu trong Đảo không còn hiện khi bật màn hình/mở khóa (nhận dạng khuôn mặt); vẫn hiện khi dùng camera trong app đã mở khóa.
 - Mục Tác giả bổ sung Vaccinator 424 (@Bridge_Rectifier) và Telegram của tác giả gốc @The_Doctor_N.
 - Cập nhật Thermal Killer v2.9.12 (WebUI và công tắc tức thì), sửa bộ đếm tính năng ở trang chủ, cập nhật 12 ngôn ngữ.
 
